@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import ferrariMida from "@/imports/Ferrari-Mida2.jpg";
 
 type Page = "home" | "calendar" | "experiences" | "exhibition" | "crew" | "membership";
 type Level = 1 | 2 | 3;
@@ -350,13 +351,13 @@ function Home({ go }: { go: (p: Page) => void }) {
       </section>
 
       <section className="exhibition-feature">
-        <img src="/assets/countach-museum.png" alt="Countach: The Icon exhibition" />
+        <img src={ferrariMida} alt="Countach: The Icon exhibition" />
         <div className="exhibition-overlay">
-          <span className="section-index">CURRENT EXHIBITION / SALA GEN C</span>
+          <span className="section-index">CURRENT EXHIBITION / ACI CLUB MILANO / SALA GEN C</span>
           <h2>
-            LAMBORGHINI:
+            <em>CAR DESIGN:</em>
             <br />
-            <em>THE ICON</em>
+            SPEED IS A STYLE
           </h2>
           <p>Una mostra sulla forma che ha cambiato per sempre l'immaginario dell'automobile.</p>
           <Button onClick={() => go("exhibition")}>Enter the exhibition</Button>
