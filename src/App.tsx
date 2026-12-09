@@ -175,10 +175,11 @@ function Header({ page, go }: { page: Page; go: (p: Page) => void }) {
   );
 }
 
-function LevelTag({ level }: { level: Level }) {
+function LevelTag({ level, backgroundColor }: { level: Level; backgroundColor?: string }) {
   return (
     <div className={`level-tag l${level}`}>
-      <span>0{level}</span> {levelInfo[level].name}
+      <span style={backgroundColor ? { backgroundColor } : undefined}>0{level}</span>{" "}
+      {levelInfo[level].name}
     </div>
   );
 }
@@ -279,7 +280,9 @@ function Home({ go }: { go: (p: Page) => void }) {
       </section>
 
       <section className="manifesto">
-        <div className="section-index">01 / THIS IS GEN C</div>
+        <div style={{ background: "none" }} className="section-index">
+          01 / THIS IS GEN C
+        </div>
         <h2>
           NON UN CLUB
           <br />
@@ -375,16 +378,25 @@ function Home({ go }: { go: (p: Page) => void }) {
 }
 
 function EventPreview({ event, index }: { event: (typeof events)[number]; index: number }) {
+  const previewTitles = [
+    "Collectors Talk #01",
+    "Driving & Hot Lap Experience",
+    "Gen C Motorbike Summer Meet",
+    "Sim Racing Day #06",
+  ];
+  const previewDates = ["DATA 04/07/2027", "DATA 11/09/2027", "DATA 19/06/2027", "DATA 11/06/2027"];
+  const levelColors = ["var(--gold)", "var(--red)"];
+
   return (
     <article className="event-preview">
       <img src={event.image} alt="" />
       <div className="shade" />
       <div className="event-number">0{index + 1}</div>
       <div className="event-preview-copy">
-        <LevelTag level={event.level} />
-        <h3>{event.title}</h3>
+        <LevelTag level={event.level} backgroundColor={levelColors[index]} />
+        <h3>{previewTitles[index]}</h3>
         <div className="event-meta">
-          <span>DATA / —</span>
+          <span>{previewDates[index]}</span>
           <span>MILANO / IT</span>
         </div>
       </div>
