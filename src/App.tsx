@@ -230,19 +230,10 @@ function Home({ go }: { go: (p: Page) => void }) {
     <>
       <section className="hero">
         <div className="hero-glow" />
-        <div
-          className="hero-image"
-          style={{
-            transform: `translate3d(0, ${34 - scroll * 78}vh, 0) scale(${1.12 - scroll * 0.12})`,
-            opacity: 1 - scroll * 0.32,
-          }}
-        />
-        <div className="hero-copy">
+        <div className="hero-copy pb-[46px] pt-[0px] gap-[0px] gap-x-[0px] gap-y-[0px]">
           <div className="eyebrow">GEN C / GENERAZIONE COUNTACH</div>
           <h1>
-            THE PASSION
-            <br />
-            DOESN'T <em>PARK.</em>
+            GENERAZIONE <span className="fg-inline-italic">COUNTACH</span>
           </h1>
           <div className="hero-bottom">
             <p>
@@ -257,6 +248,14 @@ function Home({ go }: { go: (p: Page) => void }) {
             </div>
           </div>
         </div>
+        <div
+          className="hero-image"
+          style={{
+            top: "-199px",
+            transform: `translate3d(0, ${34 - scroll * 78}vh, 0) scale(${1.12 - scroll * 0.12})`,
+            opacity: 1 - scroll * 0.32,
+          }}
+        />
         <div className="scroll-indicator">
           <span>SCROLL TO ENTER</span>
           <i />
