@@ -116,7 +116,7 @@ function Arrow() {
 function Logo({ onClick }: { onClick: () => void }) {
   return (
     <button className="logo" onClick={onClick} aria-label="GEN C home">
-      GEN <span>C</span>
+      GEN C
     </button>
   );
 }
