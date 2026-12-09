@@ -234,8 +234,16 @@ function Home({ go }: { go: (p: Page) => void }) {
           className="hero-copy pb-[46px] pt-[0px] gap-[0px] gap-x-[0px] gap-y-[0px]"
           style={{ height: "920px" }}
         >
-          <div className="eyebrow" style={{ marginTop: "26px", marginBottom: "26px" }}>
-            GEN C / GENERAZIONE COUNTACH
+          <div
+            className="eyebrow"
+            style={{
+              marginTop: "26px",
+              marginRight: "0px",
+              marginBottom: "26px",
+              marginLeft: "0px",
+            }}
+          >
+            ACI CLUB MILANO / GENERAZIONE COUNTACH
           </div>
           <h1>
             GENERAZIONE <span className="fg-inline-italic">COUNTACH</span>
@@ -246,7 +254,7 @@ function Home({ go }: { go: (p: Page) => void }) {
               viverla.
             </p>
             <div className="button-row">
-              <Button onClick={() => go("experiences")}>Discover Gen C</Button>
+              <Button onClick={() => go("experiences")}>SCOPRI Gen C</Button>
               <Button variant="outline" onClick={() => go("membership")}>
                 Become a member
               </Button>
@@ -257,6 +265,9 @@ function Home({ go }: { go: (p: Page) => void }) {
           className="hero-image"
           style={{
             top: "-199px",
+            right: "0px",
+            bottom: "0px",
+            left: "0px",
             transform: `translate3d(0, ${34 - scroll * 78}vh, 0) scale(${1.12 - scroll * 0.12})`,
             opacity: 1 - scroll * 0.32,
           }}
