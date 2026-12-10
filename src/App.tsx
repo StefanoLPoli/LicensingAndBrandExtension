@@ -70,7 +70,7 @@ const events: { title: string; level: Level; category: string; image: string; po
 const exhibitions = [
   {
     year: "2026",
-    title: "COUNTACH: THE ICON",
+    title: "LAMBORGHINI: THE ICON",
     status: "ORA",
     image: "/assets/countach-museum.png",
   },
@@ -385,16 +385,18 @@ function EventPreview({ event, index }: { event: (typeof events)[number]; index:
     "Gen C Motorbike Summer Meet",
     "Sim Racing Day #06",
   ];
+  const previewLevels: Level[] = [2, 3, 1, 1];
   const previewDates = ["DATA 04/07/2027", "DATA 11/09/2027", "DATA 19/06/2027", "DATA 11/06/2027"];
   const levelColors = ["var(--red)", "var(--gold)"];
+  const previewLevel = previewLevels[index];
 
   return (
     <article className="event-preview">
       <img src={event.image} alt="" />
       <div className="shade" />
-      <div className="event-number">0{index + 1}</div>
+      <div className="event-number">previewLevels[index]</div>
       <div className="event-preview-copy">
-        <LevelTag level={event.level} backgroundColor={levelColors[index]} />
+        <LevelTag level={previewLevel} backgroundColor={levelColors[index]} />
         <h3>{previewTitles[index]}</h3>
         <div className="event-meta">
           <span>{previewDates[index]}</span>
