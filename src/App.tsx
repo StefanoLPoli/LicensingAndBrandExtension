@@ -10,6 +10,7 @@ import experienceImage from "@/imports/experience.jpg";
 import factoryImage from "@/imports/factory.jpg";
 import garageImage from "@/imports/garage.jpg";
 import guidedTourImage from "@/imports/visitaguidata.jpg";
+import membershipHeroImage from "@/imports/membership-countach.png";
 import miniatureEventImage from "@/imports/miniature.jpg";
 import motorbikeImage from "@/imports/motociclette.jpg";
 import meetImage from "@/imports/raduno.jpg";
@@ -908,6 +909,29 @@ function CrewPage() {
 function MembershipPage() {
   const [selected, setSelected] = useState<Level>(2);
   const [step, setStep] = useState(1);
+  const membershipTiers: Record<
+    Level,
+    { image: string; title: string; description: string; highlights: string[] }
+  > = {
+    1: {
+      image: meetImage,
+      title: "YOUR WAY IN",
+      description: "La porta d'ingresso alla community, agli incontri e alla Sala Gen C.",
+      highlights: ["Sala Gen C", "Common events", "Community access"],
+    },
+    2: {
+      image: drivingImage,
+      title: "CLOSER TO THE ACTION",
+      description: "Più accesso, più priorità e occasioni per vivere la cultura automotive.",
+      highlights: ["Special events", "Priority booking", "Exclusive gadgets"],
+    },
+    3: {
+      image: membershipHeroImage,
+      title: "BEYOND THE ROPE",
+      description: "Il livello più raro: esperienze private, opportunità limitate e racing suit.",
+      highlights: ["Exclusive experiences", "Limited opportunities", "Gen C racing suit"],
+    },
+  };
   const benefits = [
     "Sala Gen C",
     "Common events",
@@ -922,69 +946,109 @@ function MembershipPage() {
   const access: Record<Level, number> = { 1: 3, 2: 6, 3: 9 };
   return (
     <>
-      <PageHero
-        index="05"
-        kicker="MEMBERSHIP"
-        title={
-          <>
-            THREE LEVELS.
+      <section className="membership-hero">
+        <img src={membershipHeroImage} alt="Supercar in a dramatic gold-lit gallery" />
+        <div className="membership-hero-shade" />
+        <div className="membership-hero-copy">
+          <span>05 / MEMBERSHIP / ACI CLUB MILANO</span>
+          <h1>
+            BUILT FOR THE
             <br />
-            <em>ONE COMMUNITY.</em>
-          </>
-        }
-        intro="Scegli il tuo accesso alla nuova cultura automobilistica."
-      />
+            <em>ONES WHO SHOW UP.</em>
+          </h1>
+          <div>
+            <p>Tre modi di entrare. Una community da vivere, non soltanto da osservare.</p>
+            <span>COMMON / SPECIAL / EXCLUSIVE</span>
+          </div>
+        </div>
+      </section>
       {step === 1 && (
         <>
+          <section className="membership-intro">
+            <span>CHOOSE YOUR LINE</span>
+            <h2>
+              NOT A STATUS.
+              <br />
+              <em>A STARTING GRID.</em>
+            </h2>
+            <p>
+              Parti dal livello che ti rappresenta. Potrai evolvere insieme alla community e
+              accedere a esperienze sempre più rare.
+            </p>
+          </section>
           <section className="membership-cards">
-            {([1, 2, 3] as Level[]).map((l) => (
-              <button
-                className={`membership-card l${l} ${selected === l ? "selected" : ""}`}
-                onClick={() => setSelected(l)}
-                key={l}
-              >
-                <div className="membership-card-top">
-                  <span>LEVEL 0{l}</span>
-                  <span className="select-mark">{selected === l ? "SELECTED" : "SELECT"}</span>
-                </div>
-                <div>
-                  <span className="huge">0{l}</span>
-                  <h2>{levelInfo[l].name}</h2>
-                  <h3>
-                    {l === 1 ? "THE COMMUNITY" : l === 2 ? "THE EXPERIENCE" : "THE EXCLUSIVE"}
-                  </h3>
-                  <p>
-                    {l === 1
-                      ? "Accesso alla Sala Gen C, eventi Common e alla community."
-                      : l === 2
-                        ? "Tutto LP400, eventi Special, priorità e gadget esclusivi."
-                        : "Tutti i livelli, esperienze Exclusive e racing suit Gen C."}
-                  </p>
-                </div>
-              </button>
-            ))}
+            {([1, 2, 3] as Level[]).map((l) => {
+              const tier = membershipTiers[l];
+              return (
+                <button
+                  className={`membership-card l${l} ${selected === l ? "selected" : ""}`}
+                  onClick={() => setSelected(l)}
+                  aria-pressed={selected === l}
+                  key={l}
+                >
+                  <img src={tier.image} alt="" />
+                  <div className="membership-card-shade" />
+                  <div className="membership-card-top">
+                    <span>LEVEL 0{l}</span>
+                    <span className="select-mark">
+                      {selected === l ? "IN YOUR GARAGE" : "EXPLORE"}
+                    </span>
+                  </div>
+                  <div className="membership-card-content">
+                    <span className="huge">0{l}</span>
+                    <h2>{levelInfo[l].name}</h2>
+                    <h3>{tier.title}</h3>
+                    <p>{tier.description}</p>
+                    <ul>
+                      {tier.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <span className="membership-card-action">
+                    {selected === l ? "SELECTED" : "SELECT LEVEL"} <Arrow />
+                  </span>
+                </button>
+              );
+            })}
+          </section>
+          <section className="membership-promise">
+            <span>GEN C MEMBERSHIP</span>
+            <p>
+              Non devi possedere l'auto giusta.
+              <br />
+              Devi portare la <em>passione giusta.</em>
+            </p>
           </section>
           <section className="comparison">
             <div className="comparison-head">
               <span>BENEFIT COMPARISON</span>
               <h2>
-                WHAT'S
+                FIND YOUR
                 <br />
-                INCLUDED.
+                <em>APEX.</em>
               </h2>
+              <p>Confronta i livelli. Quello selezionato resta evidenziato mentre scegli.</p>
             </div>
             <div className="comparison-table">
               <div className="comparison-row heading">
                 <span>BENEFIT</span>
-                <span>LP400</span>
-                <span>Q.V.</span>
-                <span>ANNIV.</span>
+                {([1, 2, 3] as Level[]).map((l) => (
+                  <span className={selected === l ? "active-tier" : ""} key={l}>
+                    {levelInfo[l].name}
+                  </span>
+                ))}
               </div>
               {benefits.map((b, i) => (
                 <div className="comparison-row" key={b}>
                   <span>{b}</span>
                   {([1, 2, 3] as Level[]).map((l) => (
-                    <span key={l} className={i < access[l] ? "yes" : ""}>
+                    <span
+                      key={l}
+                      className={`${i < access[l] ? "yes" : ""} ${
+                        selected === l ? "active-tier" : ""
+                      }`}
+                    >
                       {i < access[l] ? "●" : "—"}
                     </span>
                   ))}
@@ -994,12 +1058,12 @@ function MembershipPage() {
           </section>
           <div className="join-bar">
             <div>
-              <span>YOUR SELECTION</span>
+              <span>READY TO JOIN THE CREW?</span>
               <b>
                 LEVEL 0{selected} — {levelInfo[selected].name}
               </b>
             </div>
-            <Button onClick={() => setStep(2)}>Join the crew</Button>
+            <Button onClick={() => setStep(2)}>Start your membership</Button>
           </div>
         </>
       )}

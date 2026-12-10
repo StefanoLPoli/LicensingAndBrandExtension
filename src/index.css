@@ -1240,33 +1240,178 @@ svg {
   margin-top: 30px;
 }
 
-.membership-cards {
-  padding: 12vh 4vw 6vh;
+.membership-hero {
+  min-height: 94vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #050505;
+}
+.membership-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: membership-reveal 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.membership-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #050505e8 0%, #05050555 52%, transparent 76%),
+    linear-gradient(0deg, #050505 0%, transparent 48%),
+    linear-gradient(180deg, #05050588 0%, transparent 35%);
+}
+.membership-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 18vh 4vw 7vh;
+}
+.membership-hero-copy > span,
+.membership-intro > span,
+.membership-promise > span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.membership-hero-copy h1 {
+  max-width: 1100px;
+  margin: 16vh 0 5vh;
+  font-size: clamp(62px, 9vw, 150px);
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+}
+.membership-hero-copy h1 em {
+  color: var(--gold);
+}
+.membership-hero-copy > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  border-top: 1px solid #ffffff44;
+  padding-top: 24px;
+}
+.membership-hero-copy p {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 21px);
+  line-height: 1.45;
+}
+.membership-hero-copy > div > span {
+  color: #bbb;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+@keyframes membership-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.membership-intro {
+  padding: 14vh 4vw 6vh;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 4vw;
+  align-items: end;
+}
+.membership-intro > span {
+  color: #999;
+  align-self: start;
+}
+.membership-intro h2 {
+  margin: 0;
+  font-size: clamp(48px, 6vw, 96px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+.membership-intro h2 em {
+  color: var(--yellow);
+}
+.membership-intro p {
+  margin: 0;
+  color: #aaa;
+  line-height: 1.6;
+}
+.membership-cards {
+  padding: 4vh 4vw 12vh;
+  display: flex;
+  gap: 10px;
 }
 .membership-card {
-  min-height: 620px;
+  min-width: 0;
+  min-height: 700px;
+  flex: 1 1 0;
   text-align: left;
+  color: var(--white);
   padding: 30px;
-  background: #151515;
-  border: 1px solid transparent;
+  border: 1px solid #ffffff20;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  transition: 0.3s;
+  transition:
+    flex 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.35s,
+    border-color 0.35s;
+}
+.membership-card.selected {
+  flex: 1.5 1 0;
+  border-color: #ffffff88;
+}
+.membership-card:hover {
+  transform: translateY(-8px);
+  border-color: #ffffff99;
+}
+.membership-card > img {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.72) brightness(0.68);
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.45s;
+}
+.membership-card.selected > img,
+.membership-card:hover > img {
+  transform: scale(1.045);
+  filter: saturate(1) brightness(0.82);
+}
+.membership-card-shade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #05050580 0%, transparent 36%),
+    linear-gradient(0deg, #050505f5 0%, #0505059e 46%, transparent 78%);
 }
 .membership-card::after {
   content: "";
   position: absolute;
-  bottom: -70px;
+  z-index: -1;
+  bottom: -88px;
   right: -35%;
-  width: 100%;
+  width: 110%;
   height: 150px;
   transform: skew(-40deg);
+  transition: bottom 0.45s;
+}
+.membership-card.selected::after {
+  bottom: -62px;
 }
 .membership-card.l1::after {
   background: var(--yellow);
@@ -1277,73 +1422,168 @@ svg {
 .membership-card.l3::after {
   background: var(--gold);
 }
-.membership-card:hover,
-.membership-card.selected {
-  transform: translateY(-10px);
-  border-color: #ffffff55;
-}
-.membership-card.selected {
-  background: #202020;
-}
 .membership-card-top {
   display: flex;
   justify-content: space-between;
+  gap: 20px;
   font-size: 9px;
   letter-spacing: 0.16em;
 }
 .select-mark {
   color: var(--yellow);
+  text-align: right;
+}
+.membership-card.l2 .select-mark {
+  color: #ff6a6a;
+}
+.membership-card.l3 .select-mark {
+  color: #e6c65f;
+}
+.membership-card-content {
+  margin-top: auto;
+  padding-bottom: 42px;
 }
 .membership-card .huge {
   position: absolute;
-  top: 30px;
-  right: -5px;
-  font-size: 190px;
+  top: 38px;
+  right: 18px;
+  font-size: clamp(120px, 13vw, 210px);
+  line-height: 1;
   font-weight: 850;
   letter-spacing: -0.1em;
-  color: #ffffff0b;
+  color: #ffffff12;
 }
 .membership-card h2 {
-  font-size: clamp(29px, 3vw, 46px);
-  letter-spacing: -0.045em;
-  margin: 18px 0 8px;
+  font-size: clamp(42px, 4.8vw, 76px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  margin: 18px 0 12px;
+  overflow-wrap: anywhere;
 }
 .membership-card h3 {
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 9px;
+  letter-spacing: 0.17em;
   color: var(--yellow);
-  margin-bottom: 25px;
+  margin: 0 0 20px;
+}
+.membership-card.l2 h3 {
+  color: #ff6a6a;
+}
+.membership-card.l3 h3 {
+  color: #e6c65f;
 }
 .membership-card p {
-  color: #aaa;
-  line-height: 1.6;
-  max-width: 310px;
+  color: #d0d0cb;
+  line-height: 1.55;
+  max-width: 390px;
+  margin: 0;
+}
+.membership-card ul {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition:
+    max-height 0.5s,
+    opacity 0.35s,
+    margin 0.5s;
+}
+.membership-card.selected ul {
+  max-height: 150px;
+  opacity: 1;
+  margin-top: 24px;
+}
+.membership-card li {
+  border-top: 1px solid #ffffff35;
+  padding: 9px 0;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.membership-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+.membership-card-action svg {
+  width: 25px;
+}
+.membership-promise {
+  min-height: 62vh;
+  margin: 0 4vw;
+  padding: 7vh 5vw;
+  background: var(--yellow);
+  color: #080808;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.membership-promise p {
+  margin: 12vh 0 0;
+  max-width: 1200px;
+  font-weight: 800;
+  font-size: clamp(46px, 7vw, 110px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.membership-promise em {
+  color: var(--red);
 }
 .comparison {
-  padding: 12vh 4vw;
+  padding: 14vh 4vw;
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 0.9fr 2fr;
   gap: 8vw;
+  background: #0d0d0d;
+}
+.comparison-head {
+  position: sticky;
+  top: 120px;
+  align-self: start;
 }
 .comparison-head h2 {
   font-size: clamp(50px, 6vw, 90px);
   line-height: 0.86;
   letter-spacing: -0.06em;
+  margin: 30px 0;
+}
+.comparison-head h2 em {
+  color: var(--gold);
 }
 .comparison-head > span {
   font-size: 9px;
   letter-spacing: 0.18em;
   color: #999;
 }
+.comparison-head p {
+  max-width: 330px;
+  color: #888;
+  line-height: 1.6;
+}
+.comparison-table {
+  border-top: 1px solid #444;
+}
 .comparison-row {
-  min-height: 55px;
+  min-height: 62px;
   display: grid;
   grid-template-columns: 2fr repeat(3, 1fr);
-  align-items: center;
+  align-items: stretch;
   border-bottom: 1px solid #333;
   font-size: 11px;
 }
+.comparison-row span {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
 .comparison-row span:not(:first-child) {
+  justify-content: center;
   text-align: center;
 }
 .comparison-row.heading {
@@ -1354,16 +1594,25 @@ svg {
 .comparison-row .yes {
   color: var(--yellow);
 }
+.comparison-row .active-tier {
+  background: #ffffff09;
+  box-shadow: inset 1px 0 #ffffff12, inset -1px 0 #ffffff12;
+}
+.comparison-row.heading .active-tier {
+  color: white;
+  background: var(--red);
+}
 .join-bar {
   position: sticky;
   bottom: 0;
   z-index: 20;
-  padding: 18px 4vw;
+  padding: 16px 4vw;
   background: #eeeeea;
   color: #080808;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 -18px 60px #00000055;
 }
 .join-bar > div {
   display: flex;
@@ -1711,14 +1960,28 @@ footer {
   .bring-friend {
     grid-template-columns: 1fr;
   }
-  .membership-cards {
+  .membership-hero-copy h1 {
+    margin-top: 20vh;
+  }
+  .membership-intro {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .membership-cards {
+    flex-direction: column;
   }
   .membership-card {
-    min-height: 440px;
+    flex: none;
+    min-height: 620px;
+  }
+  .membership-card.selected {
+    flex: none;
   }
   .comparison {
     grid-template-columns: 1fr;
+  }
+  .comparison-head {
+    position: static;
   }
 }
 
@@ -1860,6 +2123,60 @@ footer {
   .registration {
     padding-left: 20px;
     padding-right: 20px;
+  }
+  .membership-hero {
+    min-height: 86vh;
+  }
+  .membership-hero > img {
+    object-position: 62% center;
+  }
+  .membership-hero-copy {
+    padding: 110px 20px 40px;
+  }
+  .membership-hero-copy h1 {
+    margin: 22vh 0 5vh;
+    font-size: clamp(50px, 15vw, 76px);
+  }
+  .membership-hero-copy > div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .membership-intro {
+    padding: 10vh 20px 4vh;
+  }
+  .membership-intro h2 {
+    font-size: 50px;
+  }
+  .membership-cards {
+    padding-top: 3vh;
+    padding-bottom: 10vh;
+  }
+  .membership-card {
+    min-height: 600px;
+    padding: 24px;
+  }
+  .membership-card h2 {
+    font-size: 48px;
+  }
+  .membership-promise {
+    min-height: 58vh;
+    margin: 0 20px;
+    padding: 45px 25px;
+  }
+  .membership-promise p {
+    margin-top: 12vh;
+    font-size: 47px;
+  }
+  .comparison {
+    padding-top: 10vh;
+    padding-bottom: 10vh;
+  }
+  .comparison-row {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+  .comparison-row span {
+    padding: 0 5px;
+    font-size: 9px;
   }
   .experience-image,
   .current-show-image {
