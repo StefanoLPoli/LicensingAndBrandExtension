@@ -1227,10 +1227,6 @@ svg {
 .shop-manifesto em {
   color: var(--red);
 }
-.shop-collections {
-  padding: 10vh 4vw 14vh;
-  background: #111;
-}
 .shop-section-heading {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -1248,78 +1244,6 @@ svg {
 }
 .shop-section-heading h2 em {
   color: var(--red);
-}
-.collection-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-.collection-card {
-  min-height: 72vh;
-  position: relative;
-  overflow: hidden;
-  text-align: left;
-  color: var(--white);
-  border: 1px solid #ffffff18;
-}
-.collection-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.72) brightness(0.64);
-  transition:
-    transform 0.7s,
-    filter 0.5s;
-}
-.collection-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #050505f2 0%, #05050580 48%, transparent 78%);
-}
-.collection-card > div {
-  position: absolute;
-  z-index: 1;
-  inset: auto 0 0;
-  padding: 30px;
-}
-.collection-card span,
-.collection-card b {
-  font-size: 9px;
-  letter-spacing: 0.16em;
-}
-.collection-card h3 {
-  margin: 18px 0;
-  font-size: clamp(31px, 3vw, 49px);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-}
-.collection-card p {
-  min-height: 55px;
-  max-width: 360px;
-  color: #bbb;
-  line-height: 1.45;
-}
-.collection-card b {
-  display: block;
-  margin-top: 28px;
-  color: var(--yellow);
-}
-.collection-card.c2 b {
-  color: #ff6666;
-}
-.collection-card.c3 b {
-  color: #e1bd45;
-}
-.collection-card:hover img,
-.collection-card.active img {
-  transform: scale(1.045);
-  filter: saturate(1) brightness(0.8);
-}
-.collection-card.active {
-  border-color: var(--yellow);
 }
 .shop-catalog {
   padding: 14vh 4vw;
@@ -2520,12 +2444,6 @@ footer {
   .catalog-heading {
     grid-template-columns: 1fr;
   }
-  .collection-grid {
-    grid-template-columns: 1fr;
-  }
-  .collection-card {
-    min-height: 68vh;
-  }
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2723,7 +2641,6 @@ footer {
     gap: 22px;
   }
   .shop-manifesto,
-  .shop-collections,
   .shop-catalog {
     padding-left: 20px;
     padding-right: 20px;
@@ -2736,9 +2653,6 @@ footer {
   }
   .shop-section-heading h2 {
     font-size: 51px;
-  }
-  .collection-card {
-    min-height: 66vh;
   }
   .shop-controls {
     position: static;

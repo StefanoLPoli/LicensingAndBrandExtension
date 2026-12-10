@@ -970,7 +970,6 @@ function ProductCard({
 
 function ShopPage() {
   const [category, setCategory] = useState<"All" | ShopCategory>("All");
-  const [collection, setCollection] = useState<"All" | Product["collection"]>("All");
   const [sort, setSort] = useState("featured");
   const [detail, setDetail] = useState<Product | null>(null);
   const [quickView, setQuickView] = useState<Product | null>(null);
@@ -981,14 +980,12 @@ function ShopPage() {
 
   const visibleProducts = useMemo(() => {
     const filtered = shopProducts.filter(
-      (product) =>
-        (category === "All" || product.category === category) &&
-        (collection === "All" || product.collection === collection),
+      (product) => category === "All" || product.category === category,
     );
     if (sort === "low") return [...filtered].sort((a, b) => a.price - b.price);
     if (sort === "high") return [...filtered].sort((a, b) => b.price - a.price);
     return filtered;
-  }, [category, collection, sort]);
+  }, [category, sort]);
 
   const cartItems = shopProducts.filter((product) => cart[product.id]);
   const cartCount = Object.values(cart).reduce((total, itemQuantity) => total + itemQuantity, 0);
@@ -1055,54 +1052,6 @@ function ShopPage() {
               <br />
               Una collezione per chi vive la cultura automotive <em>ogni giorno.</em>
             </p>
-          </section>
-
-          <section className="shop-collections">
-            <div className="shop-section-heading">
-              <span>03 / SPECIAL COLLECTIONS</span>
-              <h2>
-                THREE ICONS.
-                <br />
-                <em>THREE CAPSULES.</em>
-              </h2>
-            </div>
-            <div className="collection-grid">
-              {[
-                {
-                  name: "LP400" as const,
-                  copy: "Essential forms. Minimal graphics. The original yellow line.",
-                  image: shopCollectibleImage,
-                },
-                {
-                  name: "Quattrovalvole" as const,
-                  copy: "Redline energy translated into racing-inspired streetwear.",
-                  image: drivingImage,
-                },
-                {
-                  name: "Anniversary" as const,
-                  copy: "Premium materials, gold details and objects made to be kept.",
-                  image: shopAccessoriesImage,
-                },
-              ].map((capsule, index) => (
-                <button
-                  className={`collection-card c${index + 1} ${
-                    collection === capsule.name ? "active" : ""
-                  }`}
-                  onClick={() =>
-                    setCollection(collection === capsule.name ? "All" : capsule.name)
-                  }
-                  key={capsule.name}
-                >
-                  <img src={capsule.image} alt="" />
-                  <div>
-                    <span>0{index + 1} / COLLECTION</span>
-                    <h3>{capsule.name.toUpperCase()}</h3>
-                    <p>{capsule.copy}</p>
-                    <b>{collection === capsule.name ? "SHOWING CAPSULE" : "EXPLORE CAPSULE"} →</b>
-                  </div>
-                </button>
-              ))}
-            </div>
           </section>
 
           <section className="shop-catalog">
