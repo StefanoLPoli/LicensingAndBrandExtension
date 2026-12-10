@@ -733,11 +733,7 @@ function ExhibitionPage() {
         </div>
         <div>
           <span className="section-index">CURRENT EXHIBITION</span>
-          <h2>
-            COUNTACH:
-            <br />
-            THE ICON
-          </h2>
+          <h2 />
           <p>
             Una retrospettiva dedicata all'auto che ha trasformato una parola piemontese in
             un'esclamazione globale. Disegni, modelli, materiali e immagini raccontano la nascita di
