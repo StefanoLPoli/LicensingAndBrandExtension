@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import currentExhibitionImage from "@/imports/cardes-2.jpg";
 import carDesignImage from "@/imports/cardes.jpg";
 import cultureImage from "@/imports/culture-1.jpg";
 import drivingImage from "@/imports/driving.jpg";
@@ -728,30 +729,30 @@ function ExhibitionPage() {
       />
       <section className="current-show">
         <div className="current-show-image">
-          <img src="/assets/countach-museum.png" alt="Countach exhibition" />
+          <img src={currentExhibitionImage} alt="Car Design: Speed is a Style exhibition" />
           <span>CURRENT / 2026</span>
         </div>
         <div>
           <span className="section-index">CURRENT EXHIBITION</span>
-          <h2 />
-          <p>
-            Una retrospettiva dedicata all'auto che ha trasformato una parola piemontese in
-            un'esclamazione globale. Disegni, modelli, materiali e immagini raccontano la nascita di
-            un'icona.
-          </p>
+          <h2>
+            Car Design:
+            <br />
+            Speed is a Style
+          </h2>
+          <p style={{ paddingRight: "17px" }} />
           <div className="show-info">
             <span>
               DATE
               <br />
-              <b>DEMO — 2026</b>
+              <b>01/06 — 31/06/2027</b>
             </span>
             <span>
               LOCATION
               <br />
-              <b>SALA GEN C / MILANO</b>
+              <b>SALA GEN C / ACI MILANO</b>
             </span>
           </div>
-          <Button>Exhibition details</Button>
+          <Button>DETTAGLI ESIBIZIONE</Button>
         </div>
       </section>
       <section className="guided">
