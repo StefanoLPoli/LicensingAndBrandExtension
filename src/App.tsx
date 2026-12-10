@@ -13,9 +13,9 @@ const navItems: { id: Page; label: string }[] = [
 ];
 
 const levelInfo = {
-  1: { name: "LP400", type: "Common", claim: "BE PART OF IT.", color: "yellow" },
-  2: { name: "QUATTROVALVOLE", type: "Special", claim: "GET CLOSER.", color: "red" },
-  3: { name: "ANNIVERSARY", type: "Exclusive", claim: "GO BEYOND.", color: "silver" },
+  1: { name: "COMMON", type: "Common", claim: "BE PART OF IT.", color: "yellow" },
+  2: { name: "SPECIAL", type: "Special", claim: "GET CLOSER.", color: "red" },
+  3: { name: "EXCLUSIVE", type: "Exclusive", claim: "GO BEYOND.", color: "gold" },
 };
 
 const events: { title: string; level: Level; category: string; image: string; pos?: string }[] = [
@@ -421,7 +421,12 @@ function MembershipPreview({ go }: { go: (p: Page) => void }) {
       </div>
       <div className="level-grid">
         {([1, 2, 3] as Level[]).map((l) => (
-          <button className={`level-panel l${l}`} key={l} onClick={() => go("membership")}>
+          <button
+            style={{ backgroundColor: "var(--ink)" }}
+            className={`level-panel l${l}`}
+            key={l}
+            onClick={() => go("membership")}
+          >
             <span className="big-number">0{l}</span>
             <div>
               <span>LEVEL 0{l}</span>
