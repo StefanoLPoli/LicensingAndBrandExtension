@@ -42,7 +42,7 @@ const events: { title: string; level: Level; category: string; image: string; po
   { title: "Guided Tours", level: 2, category: "Culture", image: "/assets/countach-museum.png" },
   {
     title: "Factory Experience",
-    level: 2,
+    level: 3,
     category: "Experiences",
     image: "/assets/countach-modern.png",
   },
@@ -251,7 +251,7 @@ function Home({ go }: { go: (p: Page) => void }) {
             GENERAZIONE <span className="fg-inline-italic">COUNTACH</span>
           </h1>
           <div className="hero-bottom">
-            <p>
+            <p className="pr-[36px] pt-[0px] pb-[0px] pl-[20px]">
               Una nuova generazione. Una nuova cultura automobilistica. Un unico luogo in cui
               viverla.
             </p>
@@ -386,7 +386,7 @@ function EventPreview({ event, index }: { event: (typeof events)[number]; index:
     "Sim Racing Day #06",
   ];
   const previewDates = ["DATA 04/07/2027", "DATA 11/09/2027", "DATA 19/06/2027", "DATA 11/06/2027"];
-  const levelColors = ["var(--gold)", "var(--red)"];
+  const levelColors = ["var(--red)", "var(--gold)"];
 
   return (
     <article className="event-preview">
