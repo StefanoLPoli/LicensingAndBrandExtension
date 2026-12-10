@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
-import ferrariMida from "@/imports/Ferrari-Mida2.jpg";
+import carDesignImage from "@/imports/cardes.jpg";
+import cultureImage from "@/imports/culture-1.jpg";
+import drivingImage from "@/imports/driving.jpg";
+import experienceImage from "@/imports/experience.jpg";
+import motorbikeImage from "@/imports/motociclette.jpg";
+import simRacingImage from "@/imports/simracing.jpg";
+import talksImage from "@/imports/talks-1.jpg";
 
 type Page = "home" | "calendar" | "experiences" | "exhibition" | "crew" | "membership";
 type Level = 1 | 2 | 3;
@@ -300,14 +306,14 @@ function Home({ go }: { go: (p: Page) => void }) {
           [
             "01",
             "THE CULTURE",
-            "Automotive design, storia, fotografia e arte.",
-            "/assets/miniature.png",
+            "Motori, auto, moto, gare, velocità",
+            cultureImage,
           ],
           [
             "02",
             "THE EXPERIENCE",
             "Eventi, track experience e attività esclusive.",
-            "/assets/countach-modern.png",
+            experienceImage,
           ],
           [
             "03",
@@ -345,13 +351,13 @@ function Home({ go }: { go: (p: Page) => void }) {
         </div>
         <div className="event-strip">
           {events.slice(0, 4).map((event, i) => (
-            <EventPreview event={event} index={i} key={event.title} />
+            <EventPreview index={i} key={event.title} />
           ))}
         </div>
       </section>
 
       <section className="exhibition-feature">
-        <img src={ferrariMida} alt="Countach: The Icon exhibition" />
+        <img src={carDesignImage} alt="Countach: The Icon exhibition" />
         <div className="exhibition-overlay">
           <span className="section-index">CURRENT EXHIBITION / ACI CLUB MILANO / SALA GEN C</span>
           <h2>
@@ -378,29 +384,34 @@ function Home({ go }: { go: (p: Page) => void }) {
   );
 }
 
-function EventPreview({ event, index }: { event: (typeof events)[number]; index: number }) {
+function EventPreview({ index }: { index: number }) {
   const previewTitles = [
     "Collectors Talk #01",
     "Driving & Hot Lap Experience",
     "Gen C Motorbike Summer Meet",
     "Sim Racing Day #06",
   ];
+  const previewImages = [talksImage, drivingImage, motorbikeImage, simRacingImage];
   const previewLevels: Level[] = [2, 3, 1, 1];
   const previewDates = ["DATA 04/07/2027", "DATA 11/09/2027", "DATA 19/06/2027", "DATA 11/06/2027"];
+  const previewLocations = ["MILANO / IT", "MILANO / IT", "MONZA / IT", "MILANO / IT"];
   const levelColors = ["var(--red)", "var(--gold)"];
   const previewLevel = previewLevels[index];
 
   return (
     <article className="event-preview">
-      <img src={event.image} alt="" />
+      <img
+        src={previewImages[index]}
+        alt={previewTitles[index]}
+        style={index === 0 ? { width: "398px", height: "570px" } : undefined}
+      />
       <div className="shade" />
-      <div className="event-number">previewLevels[index]</div>
       <div className="event-preview-copy">
         <LevelTag level={previewLevel} backgroundColor={levelColors[index]} />
         <h3>{previewTitles[index]}</h3>
         <div className="event-meta">
           <span>{previewDates[index]}</span>
-          <span>MILANO / IT</span>
+          <span>{previewLocations[index]}</span>
         </div>
       </div>
     </article>
