@@ -3,6 +3,8 @@ import currentExhibitionImage from "@/imports/cardes-2.jpg";
 import carDesignImage from "@/imports/cardes.jpg";
 import cinemaImage from "@/imports/cinema.jpg";
 import collectorsTalkImage from "@/imports/talks.jpg";
+import contestDesignImage from "@/imports/contest-design.png";
+import contestPhotographyImage from "@/imports/contest-photography.png";
 import cultureImage from "@/imports/culture-1.jpg";
 import designLabImage from "@/imports/designlab-1.jpg";
 import drivingImage from "@/imports/driving.jpg";
@@ -24,9 +26,32 @@ import shopCollectibleImage from "@/imports/shop-collectible.png";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
 
-type Page = "home" | "calendar" | "experiences" | "exhibition" | "shop" | "membership";
+type Page =
+  | "home"
+  | "calendar"
+  | "experiences"
+  | "exhibition"
+  | "contest"
+  | "shop"
+  | "membership";
 type Level = 1 | 2 | 3;
 type ShopCategory = "Apparel" | "Accessories" | "Collectibles" | "Lifestyle" | "Limited Editions";
+type ContestCategory =
+  | "Photography"
+  | "Design"
+  | "Graphic Design"
+  | "Video"
+  | "Fashion"
+  | "Creative Art";
+
+type Contest = {
+  id: string;
+  title: string;
+  category: ContestCategory;
+  status: "OPEN" | "COMING SOON" | "CLOSED";
+  description: string;
+  image: string;
+};
 
 type Product = {
   id: string;
@@ -45,8 +70,8 @@ const navItems: { id: Page; label: string }[] = [
   { id: "calendar", label: "Calendar" },
   { id: "experiences", label: "Experiences" },
   { id: "exhibition", label: "Exhibition Space" },
+  { id: "contest", label: "Contest" },
   { id: "shop", label: "Shop" },
-  { id: "membership", label: "Membership" },
 ];
 
 const levelInfo = {
@@ -160,6 +185,63 @@ const exhibitions = [
     title: "BEHIND THE LENS",
     status: "ARCHIVIO",
     image: "/assets/countach-modern.png",
+  },
+];
+
+const contests: Contest[] = [
+  {
+    id: "gen-c-open-call",
+    title: "GEN C OPEN CALL",
+    category: "Photography",
+    status: "OPEN",
+    description:
+      "Racconta l'energia della cultura automotive attraverso un'immagine capace di fermare il movimento.",
+    image: contestPhotographyImage,
+  },
+  {
+    id: "next-gen-design",
+    title: "NEXT GEN DESIGN",
+    category: "Design",
+    status: "OPEN",
+    description:
+      "Immagina nuove forme, interazioni e rituali per la prossima generazione automotive.",
+    image: contestDesignImage,
+  },
+  {
+    id: "redline-poster",
+    title: "REDLINE POSTER",
+    category: "Graphic Design",
+    status: "COMING SOON",
+    description:
+      "Trasforma velocità, suono e tensione meccanica in un manifesto grafico radicale.",
+    image: cultureImage,
+  },
+  {
+    id: "60-seconds-of-speed",
+    title: "60 SECONDS OF SPEED",
+    category: "Video",
+    status: "COMING SOON",
+    description:
+      "Un minuto per costruire un racconto di ritmo, strada e cultura del movimento.",
+    image: drivingImage,
+  },
+  {
+    id: "drive-your-style",
+    title: "DRIVE YOUR STYLE",
+    category: "Fashion",
+    status: "OPEN",
+    description:
+      "Un editoriale fotografico dove abbigliamento, identità e automobile condividono la scena.",
+    image: shopApparelImage,
+  },
+  {
+    id: "miniature-worlds",
+    title: "MINIATURE WORLDS",
+    category: "Creative Art",
+    status: "CLOSED",
+    description:
+      "Costruisci un universo automotive in scala attraverso set, oggetti e narrazione visiva.",
+    image: miniatureEventImage,
   },
 ];
 
@@ -320,11 +402,11 @@ function Header({ page, go }: { page: Page; go: (p: Page) => void }) {
           </button>
         ))}
         <button className="mobile-join" onClick={() => go("membership")}>
-          Join GEN C
+          JOIN
         </button>
       </nav>
       <button className="header-cta" onClick={() => go("membership")}>
-        Join <Arrow />
+        JOIN <Arrow />
       </button>
       <button
         className={`menu ${open ? "active" : ""}`}
@@ -933,6 +1015,310 @@ function ExhibitionPage() {
   );
 }
 
+function ContestPage() {
+  const [category, setCategory] = useState<"All" | ContestCategory>("All");
+  const [detail, setDetail] = useState<Contest | null>(null);
+  const [submissionOpen, setSubmissionOpen] = useState(false);
+  const featured = contests[0];
+  const visibleContests = useMemo(
+    () =>
+      contests.filter((contest) => category === "All" || contest.category === category),
+    [category],
+  );
+
+  const openContest = (contest: Contest) => {
+    setDetail(contest);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <>
+      {!detail ? (
+        <>
+          <section className="contest-hero">
+            <img src={contestPhotographyImage} alt="Young automotive photographer at work" />
+            <div className="contest-hero-shade" />
+            <div className="contest-hero-copy">
+              <span>04 / CONTEST / CREATIVE PLATFORM</span>
+              <h1>
+                YOUR VISION.
+                <br />
+                YOUR CREATION.
+                <br />
+                <em>YOUR GENERATION.</em>
+              </h1>
+              <p>
+                Discover, create and share your vision of automotive culture. Gen C gives a voice
+                to the next generation of creative minds.
+              </p>
+            </div>
+          </section>
+
+          <section className="featured-contest">
+            <img src={featured.image} alt="" />
+            <div className="featured-contest-shade" />
+            <div className="featured-contest-copy">
+              <div className="featured-contest-meta">
+                <span>FEATURED CONTEST / {featured.status}</span>
+                <span>{featured.category}</span>
+              </div>
+              <h2>{featured.title}</h2>
+              <p>{featured.description}</p>
+              <div className="contest-deadline">
+                <span>SUBMISSION DEADLINE</span>
+                <b>TO BE ANNOUNCED / DEMO</b>
+              </div>
+              <div className="featured-contest-actions">
+                <Button onClick={() => openContest(featured)}>Discover the contest</Button>
+                <Button variant="outline" onClick={() => setSubmissionOpen(true)}>
+                  Submit your project
+                </Button>
+              </div>
+            </div>
+          </section>
+
+          <section className="all-contests">
+            <div className="contest-section-heading">
+              <span>ALL CONTESTS / OPEN CALLS</span>
+              <h2>
+                MAKE IT.
+                <br />
+                <em>MAKE IT YOURS.</em>
+              </h2>
+              <p>
+                Photography, objects, film and graphic culture. Choose the format that best carries
+                your point of view.
+              </p>
+            </div>
+            <div className="contest-filters">
+              {([
+                "All",
+                "Photography",
+                "Design",
+                "Graphic Design",
+                "Video",
+                "Fashion",
+                "Creative Art",
+              ] as const).map((item) => (
+                <button
+                  className={category === item ? "active" : ""}
+                  onClick={() => setCategory(item)}
+                  key={item}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+            <div className="contest-grid">
+              {visibleContests.map((contest, index) => (
+                <article className="contest-card" key={contest.id}>
+                  <button className="contest-card-image" onClick={() => openContest(contest)}>
+                    <img src={contest.image} alt="" />
+                    <span>0{index + 1}</span>
+                    <b className={`status ${contest.status.toLowerCase().replace(" ", "-")}`}>
+                      {contest.status}
+                    </b>
+                  </button>
+                  <div>
+                    <span>{contest.category}</span>
+                    <h3>{contest.title}</h3>
+                    <p>{contest.description}</p>
+                    <button onClick={() => openContest(contest)}>
+                      VIEW CONTEST <Arrow />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="contest-process">
+            <div className="contest-section-heading">
+              <span>HOW IT WORKS</span>
+              <h2>
+                FROM IDEA
+                <br />
+                <em>TO THE WALL.</em>
+              </h2>
+            </div>
+            <div className="process-grid">
+              {[
+                ["01", "DISCOVER", "Find your creative challenge."],
+                ["02", "CREATE", "Develop your project."],
+                ["03", "SUBMIT", "Send your work to Gen C."],
+                ["04", "GET FEATURED", "Selected projects are showcased by Gen C."],
+              ].map((step) => (
+                <article key={step[0]}>
+                  <span>{step[0]}</span>
+                  <h3>{step[1]}</h3>
+                  <p>{step[2]}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="hall-of-fame">
+            <div className="contest-section-heading">
+              <span>HALL OF FAME / EDITORIAL ARCHIVE</span>
+              <h2>
+                SELECTED
+                <br />
+                <em>VOICES.</em>
+              </h2>
+              <p>Demo archive layout for previous winners and selected creative projects.</p>
+            </div>
+            <div className="hall-grid">
+              {[
+                {
+                  image: contestDesignImage,
+                  title: "FORM FOLLOWS SPEED",
+                  author: "AUTHOR NAME / DEMO",
+                  edition: "REDLINE POSTER / DEMO EDITION",
+                },
+                {
+                  image: contestPhotographyImage,
+                  title: "AFTER THE APEX",
+                  author: "AUTHOR NAME / DEMO",
+                  edition: "GEN C OPEN CALL / DEMO EDITION",
+                },
+                {
+                  image: miniatureEventImage,
+                  title: "SMALL SCALE, BIG PASSION",
+                  author: "AUTHOR NAME / DEMO",
+                  edition: "MINIATURE WORLDS / DEMO EDITION",
+                },
+                {
+                  image: shopApparelImage,
+                  title: "UNIFORM OF MOTION",
+                  author: "AUTHOR NAME / DEMO",
+                  edition: "DRIVE YOUR STYLE / DEMO EDITION",
+                },
+              ].map((project, index) => (
+                <article className={`hall-project h${index + 1}`} key={project.title}>
+                  <img src={project.image} alt="" />
+                  <div>
+                    <span>{project.edition}</span>
+                    <h3>{project.title}</h3>
+                    <p>{project.author}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="contest-detail">
+          <div className="contest-detail-nav">
+            <button onClick={() => setDetail(null)}>← ALL CONTESTS</button>
+            <span>
+              {detail.status} / {detail.category}
+            </span>
+          </div>
+          <div className="contest-detail-hero">
+            <img src={detail.image} alt="" />
+            <div>
+              <span>GEN C CREATIVE PLATFORM</span>
+              <h1>{detail.title}</h1>
+              <p>{detail.description}</p>
+            </div>
+          </div>
+          <div className="contest-brief">
+            <aside>
+              <span>CONTEST FILE / EDITABLE DEMO</span>
+              <div>
+                <small>DEADLINE</small>
+                <b>TO BE ANNOUNCED</b>
+              </div>
+              <div>
+                <small>STATUS</small>
+                <b>{detail.status}</b>
+              </div>
+              <div>
+                <small>CATEGORY</small>
+                <b>{detail.category}</b>
+              </div>
+              <Button onClick={() => setSubmissionOpen(true)}>Submit your project</Button>
+            </aside>
+            <div className="brief-sections">
+              {[
+                {
+                  label: "01 / INTRODUCTION",
+                  title: "THE CHALLENGE",
+                  copy: `${detail.description} This introduction is editable concept copy for the university prototype.`,
+                },
+                {
+                  label: "02 / CREATIVE BRIEF",
+                  title: "YOUR POINT OF VIEW",
+                  copy: "Develop a personal response to the theme through the language of your chosen discipline. Final brief details are to be defined.",
+                },
+                {
+                  label: "03 / THEME & OBJECTIVES",
+                  title: "AUTOMOTIVE CULTURE, REFRAMED",
+                  copy: "Explore how a new generation experiences movement, identity, design and community. Objectives shown here are demo placeholders.",
+                },
+                {
+                  label: "04 / PARTICIPATION RULES",
+                  title: "RULES / TBA",
+                  copy: "Eligibility, usage rights and official participation rules have not been defined. This prototype does not accept real entries.",
+                },
+                {
+                  label: "05 / SUBMISSION REQUIREMENTS",
+                  title: "FORMAT / TBA",
+                  copy: "Demo fields may include a project statement, media files and credits. Final file formats, dimensions and limits are to be announced.",
+                },
+                {
+                  label: "06 / JURY & RECOGNITION",
+                  title: "TO BE ANNOUNCED",
+                  copy: "No judges, prizes or official recognition have been appointed. This area demonstrates the intended editorial structure only.",
+                },
+              ].map((section) => (
+                <article key={section.label}>
+                  <span>{section.label}</span>
+                  <h2>{section.title}</h2>
+                  <p>{section.copy}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="contest-submit-band">
+            <span>READY WHEN YOU ARE.</span>
+            <h2>
+              SHOW US
+              <br />
+              <em>WHAT'S NEXT.</em>
+            </h2>
+            <Button onClick={() => setSubmissionOpen(true)}>Submit your project</Button>
+          </div>
+        </section>
+      )}
+
+      {submissionOpen && (
+        <div className="submission-modal" role="dialog" aria-modal="true">
+          <button
+            className="modal-backdrop"
+            onClick={() => setSubmissionOpen(false)}
+            aria-label="Close submission prototype"
+          />
+          <div>
+            <button onClick={() => setSubmissionOpen(false)}>CLOSE ×</button>
+            <span>SUBMISSION PROTOTYPE</span>
+            <h2>
+              YOUR IDEA
+              <br />
+              STARTS HERE.
+            </h2>
+            <p>
+              This is a university design prototype. No files or personal data are collected.
+              Submission requirements and dates are still to be defined.
+            </p>
+            <Button onClick={() => setSubmissionOpen(false)}>Return to contest</Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
 function ProductCard({
   product,
   onOpen,
@@ -1030,7 +1416,7 @@ function ShopPage() {
             <img src={shopApparelImage} alt="GEN C motorsport-inspired apparel" />
             <div className="shop-hero-shade" />
             <div className="shop-hero-copy">
-              <span>04 / SHOP / GEN C STORE</span>
+              <span>05 / SHOP / GEN C STORE</span>
               <h1>
                 GEN C. GOODS FOR THE
                 <br />
@@ -1043,15 +1429,6 @@ function ShopPage() {
                 </button>
               </div>
             </div>
-          </section>
-
-          <section className="shop-manifesto">
-            <span>GEN C / OBJECTS IN MOTION</span>
-            <p>
-              Dal garage alla strada.
-              <br />
-              Una collezione per chi vive la cultura automotive <em>ogni giorno.</em>
-            </p>
           </section>
 
           <section className="shop-catalog">
@@ -1069,17 +1446,24 @@ function ShopPage() {
             </div>
             <div className="shop-controls">
               <div className="shop-filters">
-                {(["All", "Apparel", "Accessories", "Collectibles", "Lifestyle", "Limited Editions"] as const).map(
-                  (item) => (
-                    <button
-                      className={category === item ? "active" : ""}
-                      onClick={() => setCategory(item)}
-                      key={item}
-                    >
-                      {item}
-                    </button>
-                  ),
-                )}
+                {(
+                  [
+                    "All",
+                    "Apparel",
+                    "Accessories",
+                    "Collectibles",
+                    "Lifestyle",
+                    "Limited Editions",
+                  ] as const
+                ).map((item) => (
+                  <button
+                    className={category === item ? "active" : ""}
+                    onClick={() => setCategory(item)}
+                    key={item}
+                  >
+                    {item}
+                  </button>
+                ))}
               </div>
               <label>
                 SORT
@@ -1233,7 +1617,9 @@ function ShopPage() {
             <span>SUBTOTAL / DEMO</span>
             <b>€{subtotal}</b>
           </div>
-          <button disabled={cartItems.length === 0}>CHECKOUT PROTOTYPE <Arrow /></button>
+          <button disabled={cartItems.length === 0}>
+            CHECKOUT PROTOTYPE <Arrow />
+          </button>
           <small>No real payment, inventory or commercial transaction.</small>
         </div>
       </aside>
@@ -1292,7 +1678,7 @@ function MembershipPage() {
         <img src={membershipHeroImage} alt="Supercar in a dramatic gold-lit gallery" />
         <div className="membership-hero-shade" />
         <div className="membership-hero-copy">
-          <span>05 / MEMBERSHIP / ACI CLUB MILANO</span>
+          <span>06 / MEMBERSHIP / ACI CLUB MILANO</span>
           <h1>
             BUILT FOR THE
             <br />
@@ -1353,14 +1739,6 @@ function MembershipPage() {
                 </button>
               );
             })}
-          </section>
-          <section className="membership-promise">
-            <span>GEN C MEMBERSHIP</span>
-            <p>
-              Non devi possedere l'auto giusta.
-              <br />
-              Devi portare la <em>passione giusta.</em>
-            </p>
           </section>
           <section className="comparison">
             <div className="comparison-head">
@@ -1561,6 +1939,7 @@ export default function App() {
         {page === "calendar" && <CalendarPage />}
         {page === "experiences" && <ExperiencesPage />}
         {page === "exhibition" && <ExhibitionPage />}
+        {page === "contest" && <ContestPage />}
         {page === "shop" && <ShopPage />}
         {page === "membership" && <MembershipPage />}
       </main>
