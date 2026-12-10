@@ -4,6 +4,7 @@ import cultureImage from "@/imports/culture-1.jpg";
 import drivingImage from "@/imports/driving.jpg";
 import experienceImage from "@/imports/experience.jpg";
 import motorbikeImage from "@/imports/motociclette.jpg";
+import meetImage from "@/imports/raduno.jpg";
 import safeDrivingImage from "@/imports/safedriving-1.jpg";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
@@ -32,45 +33,65 @@ const events: { title: string; level: Level; category: string; image: string; po
     category: "Community",
     image: "/assets/countach-museum.png",
   },
-  { title: "Sim Racing Day", level: 1, category: "Motorsport", image: "/assets/moodboard.png" },
-  { title: "Exhibition Space", level: 1, category: "Culture", image: "/assets/sala-gen-c.png" },
-  { title: "Miniature Club", level: 1, category: "Culture", image: "/assets/miniature.png" },
-  { title: "Gen C Open Call", level: 1, category: "Design", image: "/assets/social-board.png" },
+  {
+    title: "Sim Racing Day",
+    level: 1,
+    category: "Motorsport",
+    image: "/src/imports/simracing.jpg",
+  },
+  { title: "Exhibition Space", level: 1, category: "Culture", image: "/src/imports/cardes.jpg" },
+  { title: "Miniature Club", level: 1, category: "Culture", image: "/src/imports/miniature.jpg" },
+  { title: "Gen C Open Call", level: 1, category: "Design", image: "/src/imports/open_call.jpg" },
   {
     title: "Gen C Day/Night Meet",
     level: 1,
     category: "Community",
-    image: "/assets/countach-modern.png",
+    image: meetImage,
   },
-  { title: "Design Lab", level: 2, category: "Design", image: "/assets/moodboard.png" },
-  { title: "Garage Session", level: 2, category: "Experiences", image: "/assets/social-board.png" },
-  { title: "Collectors Talk", level: 2, category: "Culture", image: "/assets/countach-museum.png" },
-  { title: "Gen C Cinema", level: 2, category: "Culture", image: "/assets/sala-gen-c.png" },
-  { title: "Guided Tours", level: 2, category: "Culture", image: "/assets/countach-museum.png" },
-  { title: "Guida Sicura", level: 2, category: "Motorsport", image: safeDrivingImage },
+  { title: "Design Lab", level: 2, category: "Design", image: "/src/imports/designlab-1.jpg" },
+  { title: "Garage Session", level: 2, category: "Experiences", image: "/src/imports/garage.jpg" },
+  {
+    title: "Collectors Talk",
+    level: 2,
+    category: "Culture",
+    image: "/src/imports/talks.jpg",
+  },
+  { title: "Gen C Cinema", level: 2, category: "Culture", image: "/src/imports/cinema.jpg" },
+  {
+    title: "Guided Tours",
+    level: 2,
+    category: "Culture",
+    image: "/src/imports/visitaguidata.jpg",
+  },
+  {
+    title: "Guida Sicura",
+    level: 2,
+    category: "Motorsport",
+    image: "/src/imports/safedriving.jpg",
+  },
   {
     title: "Factory Experience",
     level: 3,
     category: "Experiences",
-    image: "/assets/countach-modern.png",
+    image: "/src/imports/factory.jpg",
   },
   {
     title: "Pit Lane Experience",
     level: 3,
     category: "Motorsport",
-    image: "/assets/moodboard.png",
+    image: "/src/imports/pitlane.jpg",
   },
   {
     title: "Private Collection Tour",
     level: 3,
     category: "Experiences",
-    image: "/assets/membership.png",
+    image: "/src/imports/privatecoll.jpg",
   },
   {
     title: "Driving & Hot Lap Experience",
     level: 3,
     category: "Motorsport",
-    image: "/assets/countach-modern.png",
+    image: "/src/imports/driving.jpg",
   },
 ];
 
