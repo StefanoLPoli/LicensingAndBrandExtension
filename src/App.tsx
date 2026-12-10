@@ -1,11 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
 import currentExhibitionImage from "@/imports/cardes-2.jpg";
 import carDesignImage from "@/imports/cardes.jpg";
+import cinemaImage from "@/imports/cinema.jpg";
+import collectorsTalkImage from "@/imports/talks.jpg";
 import cultureImage from "@/imports/culture-1.jpg";
+import designLabImage from "@/imports/designlab-1.jpg";
 import drivingImage from "@/imports/driving.jpg";
 import experienceImage from "@/imports/experience.jpg";
+import factoryImage from "@/imports/factory.jpg";
+import garageImage from "@/imports/garage.jpg";
+import guidedTourImage from "@/imports/visitaguidata.jpg";
+import miniatureEventImage from "@/imports/miniature.jpg";
 import motorbikeImage from "@/imports/motociclette.jpg";
 import meetImage from "@/imports/raduno.jpg";
+import openCallImage from "@/imports/open_call.jpg";
+import pitLaneImage from "@/imports/pitlane.jpg";
+import privateCollectionImage from "@/imports/privatecoll.jpg";
 import safeDrivingImage from "@/imports/safedriving-1.jpg";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
@@ -38,61 +48,61 @@ const events: { title: string; level: Level; category: string; image: string; po
     title: "Sim Racing Day",
     level: 1,
     category: "Motorsport",
-    image: "/src/imports/simracing.jpg",
+    image: simRacingImage,
   },
-  { title: "Exhibition Space", level: 1, category: "Culture", image: "/src/imports/cardes.jpg" },
-  { title: "Miniature Club", level: 1, category: "Culture", image: "/src/imports/miniature.jpg" },
-  { title: "Gen C Open Call", level: 1, category: "Design", image: "/src/imports/open_call.jpg" },
+  { title: "Exhibition Space", level: 1, category: "Culture", image: carDesignImage },
+  { title: "Miniature Club", level: 1, category: "Culture", image: miniatureEventImage },
+  { title: "Gen C Open Call", level: 1, category: "Design", image: openCallImage },
   {
     title: "Gen C Day/Night Meet",
     level: 1,
     category: "Community",
     image: meetImage,
   },
-  { title: "Design Lab", level: 2, category: "Design", image: "/src/imports/designlab-1.jpg" },
-  { title: "Garage Session", level: 2, category: "Experiences", image: "/src/imports/garage.jpg" },
+  { title: "Design Lab", level: 2, category: "Design", image: designLabImage },
+  { title: "Garage Session", level: 2, category: "Experiences", image: garageImage },
   {
     title: "Collectors Talk",
     level: 2,
     category: "Culture",
-    image: "/src/imports/talks.jpg",
+    image: collectorsTalkImage,
   },
-  { title: "Gen C Cinema", level: 2, category: "Culture", image: "/src/imports/cinema.jpg" },
+  { title: "Gen C Cinema", level: 2, category: "Culture", image: cinemaImage },
   {
     title: "Guided Tours",
     level: 2,
     category: "Culture",
-    image: "/src/imports/visitaguidata.jpg",
+    image: guidedTourImage,
   },
   {
     title: "Guida Sicura",
     level: 2,
     category: "Motorsport",
-    image: "/src/imports/safedriving.jpg",
+    image: safeDrivingImage,
   },
   {
     title: "Factory Experience",
     level: 3,
     category: "Experiences",
-    image: "/src/imports/factory.jpg",
+    image: factoryImage,
   },
   {
     title: "Pit Lane Experience",
     level: 3,
     category: "Motorsport",
-    image: "/src/imports/pitlane.jpg",
+    image: pitLaneImage,
   },
   {
     title: "Private Collection Tour",
     level: 3,
     category: "Experiences",
-    image: "/src/imports/privatecoll.jpg",
+    image: privateCollectionImage,
   },
   {
     title: "Driving & Hot Lap Experience",
     level: 3,
     category: "Motorsport",
-    image: "/src/imports/driving.jpg",
+    image: drivingImage,
   },
 ];
 
