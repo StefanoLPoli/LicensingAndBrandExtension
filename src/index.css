@@ -485,7 +485,7 @@ svg {
   color: white;
 }
 .level-tag.l3 span {
-  background: white;
+  background: var(--gold);
 }
 
 .exhibition-feature {
