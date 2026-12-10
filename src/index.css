@@ -565,7 +565,7 @@ svg {
   background: var(--red);
 }
 .level-panel.l3::after {
-  background: white;
+  background: var(--gold);
 }
 .level-panel:hover {
   transform: translateY(-12px);
@@ -833,7 +833,7 @@ svg {
   background: var(--red);
 }
 .card-face.back.l3::after {
-  background: white;
+  background: var(--gold);
 }
 .card-face.back > div:first-child {
   display: flex;
@@ -1275,7 +1275,7 @@ svg {
   background: var(--red);
 }
 .membership-card.l3::after {
-  background: white;
+  background: var(--gold);
 }
 .membership-card:hover,
 .membership-card.selected {
@@ -1482,7 +1482,7 @@ svg {
   background: var(--red);
 }
 .review-card.l3::after {
-  background: white;
+  background: var(--gold);
 }
 .review-card > span,
 .review-card button {
