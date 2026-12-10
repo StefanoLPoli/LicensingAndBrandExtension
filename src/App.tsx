@@ -4,6 +4,7 @@ import cultureImage from "@/imports/culture-1.jpg";
 import drivingImage from "@/imports/driving.jpg";
 import experienceImage from "@/imports/experience.jpg";
 import motorbikeImage from "@/imports/motociclette.jpg";
+import safeDrivingImage from "@/imports/safedriving-1.jpg";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
 
@@ -46,6 +47,7 @@ const events: { title: string; level: Level; category: string; image: string; po
   { title: "Collectors Talk", level: 2, category: "Culture", image: "/assets/countach-museum.png" },
   { title: "Gen C Cinema", level: 2, category: "Culture", image: "/assets/sala-gen-c.png" },
   { title: "Guided Tours", level: 2, category: "Culture", image: "/assets/countach-museum.png" },
+  { title: "Guida Sicura", level: 2, category: "Motorsport", image: safeDrivingImage },
   {
     title: "Factory Experience",
     level: 3,
@@ -70,7 +72,6 @@ const events: { title: string; level: Level; category: string; image: string; po
     category: "Motorsport",
     image: "/assets/countach-modern.png",
   },
-  { title: "Guida Sicura", level: 3, category: "Motorsport", image: "/assets/countach-museum.png" },
 ];
 
 const exhibitions = [
@@ -303,12 +304,7 @@ function Home({ go }: { go: (p: Page) => void }) {
 
       <section className="editorial-blocks">
         {[
-          [
-            "01",
-            "THE CULTURE",
-            "Motori, auto, moto, gare, velocità",
-            cultureImage,
-          ],
+          ["01", "THE CULTURE", "Motori, auto, moto, gare, velocità", cultureImage],
           [
             "02",
             "THE EXPERIENCE",
