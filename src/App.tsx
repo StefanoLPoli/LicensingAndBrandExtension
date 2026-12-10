@@ -18,17 +18,34 @@ import openCallImage from "@/imports/open_call.jpg";
 import pitLaneImage from "@/imports/pitlane.jpg";
 import privateCollectionImage from "@/imports/privatecoll.jpg";
 import safeDrivingImage from "@/imports/safedriving-1.jpg";
+import shopAccessoriesImage from "@/imports/shop-accessories.png";
+import shopApparelImage from "@/imports/shop-apparel.png";
+import shopCollectibleImage from "@/imports/shop-collectible.png";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
 
-type Page = "home" | "calendar" | "experiences" | "exhibition" | "crew" | "membership";
+type Page = "home" | "calendar" | "experiences" | "exhibition" | "shop" | "membership";
 type Level = 1 | 2 | 3;
+type ShopCategory = "Apparel" | "Accessories" | "Collectibles" | "Lifestyle" | "Limited Editions";
+
+type Product = {
+  id: string;
+  name: string;
+  category: ShopCategory;
+  collection: "LP400" | "Quattrovalvole" | "Anniversary";
+  price: number;
+  image: string;
+  alternateImage: string;
+  description: string;
+  sizes?: string[];
+};
 
 const navItems: { id: Page; label: string }[] = [
+  { id: "home", label: "Home" },
   { id: "calendar", label: "Calendar" },
   { id: "experiences", label: "Experiences" },
   { id: "exhibition", label: "Exhibition Space" },
-  { id: "crew", label: "The Crew" },
+  { id: "shop", label: "Shop" },
   { id: "membership", label: "Membership" },
 ];
 
@@ -146,6 +163,111 @@ const exhibitions = [
   },
 ];
 
+const shopProducts: Product[] = [
+  {
+    id: "apex-hoodie",
+    name: "Apex Heavyweight Hoodie",
+    category: "Apparel",
+    collection: "LP400",
+    price: 128,
+    image: shopApparelImage,
+    alternateImage: membershipHeroImage,
+    description:
+      "Felpa heavyweight in cotone, fit rilassato e grafica wedge minimale. Pensata per il paddock, costruita per la città.",
+    sizes: ["XS", "S", "M", "L", "XL"],
+  },
+  {
+    id: "wedge-tee",
+    name: "Wedge Line Tee",
+    category: "Apparel",
+    collection: "LP400",
+    price: 58,
+    image: shopApparelImage,
+    alternateImage: cultureImage,
+    description:
+      "T-shirt boxy in jersey compatto con stampa tecnica ispirata alle proporzioni radicali del design italiano.",
+    sizes: ["XS", "S", "M", "L", "XL"],
+  },
+  {
+    id: "qv-track-jacket",
+    name: "QV Track Jacket",
+    category: "Limited Editions",
+    collection: "Quattrovalvole",
+    price: 189,
+    image: shopApparelImage,
+    alternateImage: drivingImage,
+    description:
+      "Giacca racing leggera con dettagli rossi, costruzione tecnica e patch GEN C tono su tono.",
+    sizes: ["S", "M", "L", "XL"],
+  },
+  {
+    id: "paddock-cap",
+    name: "Paddock Cap 01",
+    category: "Accessories",
+    collection: "LP400",
+    price: 42,
+    image: shopAccessoriesImage,
+    alternateImage: meetImage,
+    description:
+      "Cap destrutturato con ricamo GEN C e accento giallo. Un essential quotidiano a tiratura demo limitata.",
+  },
+  {
+    id: "utility-sling",
+    name: "Pit Lane Utility Sling",
+    category: "Accessories",
+    collection: "Quattrovalvole",
+    price: 76,
+    image: shopAccessoriesImage,
+    alternateImage: garageImage,
+    description:
+      "Borsa crossbody compatta con tasche modulari e dettagli ispirati all'equipaggiamento da pit lane.",
+  },
+  {
+    id: "lp400-scale",
+    name: "LP400 Design Study 1:18",
+    category: "Collectibles",
+    collection: "LP400",
+    price: 145,
+    image: shopCollectibleImage,
+    alternateImage: carDesignImage,
+    description:
+      "Modello da collezione in scala con display case trasparente. Oggetto concept per questo prototipo universitario.",
+  },
+  {
+    id: "speed-poster",
+    name: "Speed Is a Style Poster",
+    category: "Lifestyle",
+    collection: "Quattrovalvole",
+    price: 35,
+    image: currentExhibitionImage,
+    alternateImage: carDesignImage,
+    description:
+      "Poster editoriale numerato, stampato su carta materica. Grafica dedicata alla mostra Car Design.",
+  },
+  {
+    id: "anniversary-bottle",
+    name: "Anniversary Steel Bottle",
+    category: "Lifestyle",
+    collection: "Anniversary",
+    price: 38,
+    image: shopAccessoriesImage,
+    alternateImage: membershipHeroImage,
+    description:
+      "Borraccia termica nera con marcature tecniche oro. Disegnata per accompagnare ogni partenza.",
+  },
+  {
+    id: "anniversary-object",
+    name: "Anniversary Object 01",
+    category: "Limited Editions",
+    collection: "Anniversary",
+    price: 220,
+    image: shopCollectibleImage,
+    alternateImage: privateCollectionImage,
+    description:
+      "Oggetto da collezione premium con finitura oro e display dedicato. Concept edition, non disponibile alla vendita.",
+  },
+];
+
 function Arrow() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -198,7 +320,7 @@ function Header({ page, go }: { page: Page; go: (p: Page) => void }) {
           </button>
         ))}
         <button className="mobile-join" onClick={() => go("membership")}>
-          Join the crew
+          Join GEN C
         </button>
       </nav>
       <button className="header-cta" onClick={() => go("membership")}>
@@ -407,7 +529,7 @@ function Home({ go }: { go: (p: Page) => void }) {
           <br />
           HAS A <em>NEW HOME.</em>
         </h2>
-        <Button onClick={() => go("membership")}>Join the crew</Button>
+        <Button onClick={() => go("membership")}>Join GEN C</Button>
       </section>
     </>
   );
@@ -811,97 +933,368 @@ function ExhibitionPage() {
   );
 }
 
-function CrewPage() {
+function ProductCard({
+  product,
+  onOpen,
+  onQuickView,
+}: {
+  product: Product;
+  onOpen: (product: Product) => void;
+  onQuickView: (product: Product) => void;
+}) {
+  return (
+    <article className="product-card">
+      <button
+        className="product-card-image"
+        onClick={() => onOpen(product)}
+        aria-label={`View ${product.name}`}
+      >
+        <img src={product.image} alt={product.name} />
+        <img src={product.alternateImage} alt="" />
+        <span>{product.collection}</span>
+      </button>
+      <div className="product-card-info">
+        <span>{product.category}</span>
+        <button onClick={() => onOpen(product)}>{product.name}</button>
+        <div>
+          <b>€{product.price} — DEMO</b>
+          {product.sizes && <span>{product.sizes.join(" / ")}</span>}
+        </div>
+      </div>
+      <button className="quick-view-button" onClick={() => onQuickView(product)}>
+        QUICK VIEW <Arrow />
+      </button>
+    </article>
+  );
+}
+
+function ShopPage() {
+  const [category, setCategory] = useState<"All" | ShopCategory>("All");
+  const [collection, setCollection] = useState<"All" | Product["collection"]>("All");
+  const [sort, setSort] = useState("featured");
+  const [detail, setDetail] = useState<Product | null>(null);
+  const [quickView, setQuickView] = useState<Product | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [selectedSize, setSelectedSize] = useState("M");
+  const [quantity, setQuantity] = useState(1);
+
+  const visibleProducts = useMemo(() => {
+    const filtered = shopProducts.filter(
+      (product) =>
+        (category === "All" || product.category === category) &&
+        (collection === "All" || product.collection === collection),
+    );
+    if (sort === "low") return [...filtered].sort((a, b) => a.price - b.price);
+    if (sort === "high") return [...filtered].sort((a, b) => b.price - a.price);
+    return filtered;
+  }, [category, collection, sort]);
+
+  const cartItems = shopProducts.filter((product) => cart[product.id]);
+  const cartCount = Object.values(cart).reduce((total, itemQuantity) => total + itemQuantity, 0);
+  const subtotal = cartItems.reduce(
+    (total, product) => total + product.price * cart[product.id],
+    0,
+  );
+
+  const addToCart = (product: Product, amount = 1) => {
+    setCart((current) => ({
+      ...current,
+      [product.id]: (current[product.id] || 0) + amount,
+    }));
+    setCartOpen(true);
+  };
+
+  const updateCart = (product: Product, amount: number) => {
+    setCart((current) => {
+      const next = { ...current };
+      if (amount <= 0) delete next[product.id];
+      else next[product.id] = amount;
+      return next;
+    });
+  };
+
+  const openProduct = (product: Product) => {
+    setDetail(product);
+    setSelectedSize(product.sizes?.[2] || "");
+    setQuantity(1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const relatedProducts = detail
+    ? shopProducts.filter((product) => product.id !== detail.id).slice(0, 3)
+    : [];
+
   return (
     <>
-      <PageHero
-        index="04"
-        kicker="THE CREW"
-        title={
-          <>
-            NOT JUST PEOPLE
-            <br />
-            WHO LOVE CARS.
-            <br />
-            <em>PEOPLE WHO LIVE THEM.</em>
-          </>
-        }
-        intro="Volti, idee e storie dalla nuova cultura automotive."
-        image="/assets/countach-museum.png"
-      />
-      <section className="crew-intro">
-        <span>GEN C / COMMUNITY</span>
-        <p>
-          Non serve possedere una supercar.
-          <br />
-          Serve avere qualcosa da dire.
-        </p>
-      </section>
-      <section className="crew-grid">
-        <article className="crew-card featured">
-          <img src="/assets/countach-museum.png" alt="" />
-          <div>
-            <span>EVENT RECAP / 01</span>
-            <h2>
-              OPENING
-              <br />
-              NIGHT
-            </h2>
-            <p>La prima notte della nuova generazione automotive.</p>
-          </div>
-        </article>
-        <article className="crew-card">
-          <img src="/assets/miniature.png" alt="" />
-          <div>
-            <span>MEMBER PROJECT</span>
-            <h3>
-              SMALL SCALE,
-              <br />
-              BIG PASSION
-            </h3>
-          </div>
-        </article>
-        <article className="crew-card red">
-          <div>
-            <span>OPEN CALL / WINNER 01</span>
-            <h3>
-              FORM FOLLOWS
-              <br />
-              SPEED.
-            </h3>
+      {!detail ? (
+        <>
+          <section className="shop-hero">
+            <img src={shopApparelImage} alt="GEN C motorsport-inspired apparel" />
+            <div className="shop-hero-shade" />
+            <div className="shop-hero-copy">
+              <span>04 / SHOP / GEN C STORE</span>
+              <h1>
+                GEN C. GOODS FOR THE
+                <br />
+                <em>AUTOMOTIVE GENERATION.</em>
+              </h1>
+              <div>
+                <p>WEAR THE PASSION. TAKE IT EVERYWHERE.</p>
+                <button className="shop-cart-trigger" onClick={() => setCartOpen(true)}>
+                  CART / {String(cartCount).padStart(2, "0")}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="shop-manifesto">
+            <span>GEN C / OBJECTS IN MOTION</span>
             <p>
-              Il progetto di Giulia racconta il movimento attraverso una serie di poster
-              tipografici.
-            </p>
-            <Arrow />
-          </div>
-        </article>
-        <article className="crew-card">
-          <img src="/assets/social-board.png" alt="" />
-          <div>
-            <span>DESIGN LAB / RECAP</span>
-            <h3>
-              THE GARAGE
+              Dal garage alla strada.
               <br />
-              AS A STUDIO
-            </h3>
+              Una collezione per chi vive la cultura automotive <em>ogni giorno.</em>
+            </p>
+          </section>
+
+          <section className="shop-collections">
+            <div className="shop-section-heading">
+              <span>03 / SPECIAL COLLECTIONS</span>
+              <h2>
+                THREE ICONS.
+                <br />
+                <em>THREE CAPSULES.</em>
+              </h2>
+            </div>
+            <div className="collection-grid">
+              {[
+                {
+                  name: "LP400" as const,
+                  copy: "Essential forms. Minimal graphics. The original yellow line.",
+                  image: shopCollectibleImage,
+                },
+                {
+                  name: "Quattrovalvole" as const,
+                  copy: "Redline energy translated into racing-inspired streetwear.",
+                  image: drivingImage,
+                },
+                {
+                  name: "Anniversary" as const,
+                  copy: "Premium materials, gold details and objects made to be kept.",
+                  image: shopAccessoriesImage,
+                },
+              ].map((capsule, index) => (
+                <button
+                  className={`collection-card c${index + 1} ${
+                    collection === capsule.name ? "active" : ""
+                  }`}
+                  onClick={() =>
+                    setCollection(collection === capsule.name ? "All" : capsule.name)
+                  }
+                  key={capsule.name}
+                >
+                  <img src={capsule.image} alt="" />
+                  <div>
+                    <span>0{index + 1} / COLLECTION</span>
+                    <h3>{capsule.name.toUpperCase()}</h3>
+                    <p>{capsule.copy}</p>
+                    <b>{collection === capsule.name ? "SHOWING CAPSULE" : "EXPLORE CAPSULE"} →</b>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="shop-catalog">
+            <div className="shop-section-heading catalog-heading">
+              <span>ALL GOODS / DEMO CATALOGUE</span>
+              <h2>
+                BUILT TO
+                <br />
+                <em>MOVE.</em>
+              </h2>
+              <p>
+                Concept products and editable demo prices. No items on this page are offered for
+                commercial sale.
+              </p>
+            </div>
+            <div className="shop-controls">
+              <div className="shop-filters">
+                {(["All", "Apparel", "Accessories", "Collectibles", "Lifestyle", "Limited Editions"] as const).map(
+                  (item) => (
+                    <button
+                      className={category === item ? "active" : ""}
+                      onClick={() => setCategory(item)}
+                      key={item}
+                    >
+                      {item}
+                    </button>
+                  ),
+                )}
+              </div>
+              <label>
+                SORT
+                <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                  <option value="featured">Featured</option>
+                  <option value="low">Price: low to high</option>
+                  <option value="high">Price: high to low</option>
+                </select>
+              </label>
+            </div>
+            <div className="product-grid">
+              {visibleProducts.map((product) => (
+                <ProductCard
+                  product={product}
+                  onOpen={openProduct}
+                  onQuickView={setQuickView}
+                  key={product.id}
+                />
+              ))}
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="product-detail">
+          <div className="product-detail-nav">
+            <button onClick={() => setDetail(null)}>← BACK TO SHOP</button>
+            <button onClick={() => setCartOpen(true)}>
+              CART / {String(cartCount).padStart(2, "0")}
+            </button>
           </div>
-        </article>
-      </section>
-      <section className="bring-friend">
-        <div>
-          <span>PORTA UN AMICO</span>
-          <h2>
-            PASSION IS
-            <br />
-            BETTER <em>SHARED.</em>
-          </h2>
+          <div className="product-gallery">
+            <img src={detail.image} alt={detail.name} />
+            <img src={detail.alternateImage} alt={`${detail.name} detail`} />
+          </div>
+          <div className="product-detail-info">
+            <span>
+              {detail.category} / {detail.collection} COLLECTION
+            </span>
+            <h1>{detail.name}</h1>
+            <b>€{detail.price} — DEMO PRICE</b>
+            <p>{detail.description}</p>
+            {detail.sizes && (
+              <div className="size-selector">
+                <span>SELECT SIZE</span>
+                <div>
+                  {detail.sizes.map((size) => (
+                    <button
+                      className={selectedSize === size ? "active" : ""}
+                      onClick={() => setSelectedSize(size)}
+                      key={size}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="product-buy-row">
+              <div className="quantity-selector">
+                <button onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
+                <span>{quantity}</span>
+                <button onClick={() => setQuantity(quantity + 1)}>+</button>
+              </div>
+              <Button onClick={() => addToCart(detail, quantity)}>Add to cart</Button>
+            </div>
+            <small>University design prototype. No payment or order will be processed.</small>
+          </div>
+          <div className="related-products">
+            <span>YOU MAY ALSO LIKE</span>
+            <h2>RELATED GOODS.</h2>
+            <div className="product-grid">
+              {relatedProducts.map((product) => (
+                <ProductCard
+                  product={product}
+                  onOpen={openProduct}
+                  onQuickView={setQuickView}
+                  key={product.id}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {quickView && (
+        <div className="quick-view-overlay" role="dialog" aria-modal="true">
+          <button
+            className="modal-backdrop"
+            onClick={() => setQuickView(null)}
+            aria-label="Close quick view"
+          />
+          <div className="quick-view-panel">
+            <button className="panel-close" onClick={() => setQuickView(null)}>
+              CLOSE ×
+            </button>
+            <img src={quickView.image} alt={quickView.name} />
+            <div>
+              <span>
+                {quickView.category} / {quickView.collection}
+              </span>
+              <h2>{quickView.name}</h2>
+              <b>€{quickView.price} — DEMO</b>
+              <p>{quickView.description}</p>
+              <Button
+                onClick={() => {
+                  setQuickView(null);
+                  openProduct(quickView);
+                }}
+              >
+                View product
+              </Button>
+            </div>
+          </div>
         </div>
-        <div>
-          <p>Invita una persona della tua crew a vivere un evento Common con te.</p>
-          <Button>How it works</Button>
+      )}
+
+      <aside className={`cart-drawer ${cartOpen ? "open" : ""}`} aria-hidden={!cartOpen}>
+        <div className="cart-head">
+          <div>
+            <span>GEN C STORE</span>
+            <h2>YOUR CART.</h2>
+          </div>
+          <button onClick={() => setCartOpen(false)}>CLOSE ×</button>
         </div>
-      </section>
+        <div className="cart-items">
+          {cartItems.length === 0 && (
+            <div className="empty-cart">
+              <span>00 ITEMS</span>
+              <p>Your garage is empty.</p>
+            </div>
+          )}
+          {cartItems.map((product) => (
+            <article className="cart-item" key={product.id}>
+              <img src={product.image} alt="" />
+              <div>
+                <span>{product.category}</span>
+                <h3>{product.name}</h3>
+                <b>€{product.price * cart[product.id]}</b>
+                <div>
+                  <button onClick={() => updateCart(product, cart[product.id] - 1)}>−</button>
+                  <span>{cart[product.id]}</span>
+                  <button onClick={() => updateCart(product, cart[product.id] + 1)}>+</button>
+                  <button onClick={() => updateCart(product, 0)}>REMOVE</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="cart-footer">
+          <div>
+            <span>SUBTOTAL / DEMO</span>
+            <b>€{subtotal}</b>
+          </div>
+          <button disabled={cartItems.length === 0}>CHECKOUT PROTOTYPE <Arrow /></button>
+          <small>No real payment, inventory or commercial transaction.</small>
+        </div>
+      </aside>
+      {cartOpen && (
+        <button
+          className="cart-backdrop"
+          onClick={() => setCartOpen(false)}
+          aria-label="Close cart"
+        />
+      )}
     </>
   );
 }
@@ -1058,7 +1451,7 @@ function MembershipPage() {
           </section>
           <div className="join-bar">
             <div>
-              <span>READY TO JOIN THE CREW?</span>
+              <span>READY TO JOIN GEN C?</span>
               <b>
                 LEVEL 0{selected} — {levelInfo[selected].name}
               </b>
@@ -1175,7 +1568,7 @@ function Registration({
           <h2>
             YOU'RE PART
             <br />
-            OF THE <em>CREW.</em>
+            OF <em>GEN C.</em>
           </h2>
           <p>
             La tua passione ha una nuova casa.
@@ -1201,7 +1594,8 @@ export default function App() {
   };
   useEffect(() => {
     const handler = () => {
-      const next = (window.location.hash.replace("#/", "") || "home") as Page;
+      const requested = (window.location.hash.replace("#/", "") || "home") as Page;
+      const next = navItems.some((item) => item.id === requested) ? requested : "home";
       if (next !== page) {
         setPage(next);
         window.scrollTo(0, 0);
@@ -1218,7 +1612,7 @@ export default function App() {
         {page === "calendar" && <CalendarPage />}
         {page === "experiences" && <ExperiencesPage />}
         {page === "exhibition" && <ExhibitionPage />}
-        {page === "crew" && <CrewPage />}
+        {page === "shop" && <ShopPage />}
         {page === "membership" && <MembershipPage />}
       </main>
       <Footer go={go} />
