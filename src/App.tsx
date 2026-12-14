@@ -65,6 +65,26 @@ type Product = {
   crewLevel?: Level;
 };
 
+type ArchiveCategory =
+  | "Events"
+  | "Exhibitions"
+  | "Garage Sessions"
+  | "Collectors Talks"
+  | "Community";
+
+type ArchiveEntry = {
+  id: string;
+  title: string;
+  date: string;
+  category: ArchiveCategory;
+  location: string;
+  summary: string;
+  description: string;
+  image: string;
+  gallery: string[];
+  featured?: boolean;
+};
+
 const navItems: { id: Page; label: string }[] = [
   { id: "calendar", label: "Calendar" },
   { id: "experiences", label: "Experiences" },
@@ -485,42 +505,152 @@ const events: CalendarEvent[] = [
   },
 ];
 
-const exhibitions = [
+const archiveEntries: ArchiveEntry[] = [
   {
-    year: "2026",
-    title: "LAMBORGHINI: THE ICON",
-    status: "ORA",
-    image: "/assets/countach-museum.png",
+    id: "closing-party-2027",
+    title: "THE CLOSING SESSION",
+    date: "2027-12-19",
+    category: "Community",
+    location: "MILANO / IT",
+    summary: "The crew comes together for the final gathering of Season One.",
+    description:
+      "A final evening dedicated to the people, cars and shared experiences that shaped the first GEN C season.",
+    image: meetImage,
+    gallery: [meetImage, cultureImage, homeCountachImage],
+    featured: true,
   },
   {
-    year: "2026",
-    title: "RACING THROUGH TIME",
-    status: "PROSSIMAMENTE",
-    image: "/assets/moodboard.png",
+    id: "factory-experience-2027",
+    title: "INSIDE THE FACTORY",
+    date: "2027-12-11",
+    category: "Events",
+    location: "LOCATION TBA",
+    summary: "A close look at the craft, process and people behind an icon.",
+    description:
+      "From raw materials to final assembly, this private session explored the precision and human knowledge behind automotive production.",
+    image: factoryImage,
+    gallery: [factoryImage, carDesignImage, guidedTourImage],
   },
   {
-    year: "2025",
-    title: "FROM SKETCH TO SUPERCAR",
-    status: "ARCHIVIO",
-    image: "/assets/miniature.png",
+    id: "open-call-exhibition-2027",
+    title: "GEN C OPEN CALL",
+    date: "2027-12-01",
+    category: "Exhibitions",
+    location: "SALA GEN C / MILANO",
+    summary: "The community's view of contemporary automotive culture.",
+    description:
+      "A collective exhibition bringing together selected photography, graphic design and moving image from the GEN C Open Call.",
+    image: openCallImage,
+    gallery: [openCallImage, contestPhotographyImage, contestDesignImage],
+    featured: true,
   },
   {
-    year: "2025",
-    title: "MONZA: TEMPLE OF SPEED",
-    status: "ARCHIVIO",
-    image: "/assets/social-board.png",
+    id: "collectors-talk-02",
+    title: "THE COLLECTOR'S EYE",
+    date: "2027-10-23",
+    category: "Collectors Talks",
+    location: "MILANO / IT",
+    summary: "A conversation about provenance, emotion and living with machines.",
+    description:
+      "Collectors and designers discuss the personal decisions, research and memories that give a significant car its meaning.",
+    image: collectorsTalkImage,
+    gallery: [collectorsTalkImage, privateCollectionImage, talksImage],
   },
   {
-    year: "2024",
-    title: "THE ART OF AUTOMOTIVE",
-    status: "ARCHIVIO",
-    image: "/assets/sala-gen-c.png",
+    id: "garage-session-02",
+    title: "GARAGE SESSION 02",
+    date: "2027-07-17",
+    category: "Garage Sessions",
+    location: "MILANO / IT",
+    summary: "An open workshop around maintenance, detail and mechanical culture.",
+    description:
+      "A practical community session where owners, technicians and enthusiasts shared knowledge around preservation and use.",
+    image: garageImage,
+    gallery: [garageImage, shopAccessoriesImage, privateCollectionImage],
   },
   {
-    year: "2024",
-    title: "BEHIND THE LENS",
-    status: "ARCHIVIO",
-    image: "/assets/countach-modern.png",
+    id: "monza-temple-of-speed",
+    title: "MONZA — TEMPLE OF SPEED",
+    date: "2027-07-01",
+    category: "Exhibitions",
+    location: "SALA GEN C / MILANO",
+    summary: "The people, machines and visual language of Italy's fastest circuit.",
+    description:
+      "An editorial exhibition tracing the enduring relationship between Monza, Italian design and the pursuit of speed.",
+    image: pitLaneImage,
+    gallery: [pitLaneImage, calendarHeroImage, drivingImage],
+  },
+  {
+    id: "day-night-meet-02",
+    title: "DAY / NIGHT MEET 02",
+    date: "2027-05-29",
+    category: "Community",
+    location: "MILANO / IT",
+    summary: "Cars and conversations from daylight into the Milan night.",
+    description:
+      "A relaxed gathering built around the ritual of arrival, the exchange of stories and a shared drive after dark.",
+    image: meetImage,
+    gallery: [meetImage, drivingImage, cultureImage],
+  },
+  {
+    id: "speed-is-a-style",
+    title: "SPEED IS A STYLE",
+    date: "2027-05-01",
+    category: "Exhibitions",
+    location: "SALA GEN C / MILANO",
+    summary: "How velocity became a language across design, image and culture.",
+    description:
+      "A visual study of speed as an aesthetic code, bringing together automotive form, photography and graphic communication.",
+    image: currentExhibitionImage,
+    gallery: [currentExhibitionImage, carDesignImage, cultureImage],
+  },
+  {
+    id: "private-collection-2026",
+    title: "A PRIVATE COLLECTION",
+    date: "2026-11-14",
+    category: "Collectors Talks",
+    location: "MILANO / IT",
+    summary: "Objects, stories and the instinct behind a personal collection.",
+    description:
+      "An intimate conversation about collecting as a long-term relationship with design, history and personal memory.",
+    image: privateCollectionImage,
+    gallery: [privateCollectionImage, collectorsTalkImage, miniatureEventImage],
+  },
+  {
+    id: "garage-session-01",
+    title: "GARAGE SESSION 01",
+    date: "2026-09-19",
+    category: "Garage Sessions",
+    location: "MILANO / IT",
+    summary: "The first GEN C workshop dedicated to the culture of the garage.",
+    description:
+      "Owners and specialists opened a practical dialogue around tools, care and the everyday rituals that keep cars alive.",
+    image: garageImage,
+    gallery: [garageImage, shopApparelFlatlayImage, shopAccessoriesImage],
+  },
+  {
+    id: "countach-origin-story",
+    title: "COUNTACH: ORIGIN STORY",
+    date: "2026-06-06",
+    category: "Exhibitions",
+    location: "SALA GEN C / MILANO",
+    summary: "A focused study of the shape that changed the supercar.",
+    description:
+      "Drawings, details and archival imagery reveal how an uncompromising idea became a lasting cultural symbol.",
+    image: homeCountachImage,
+    gallery: [homeCountachImage, carDesignImage, miniatureEventImage],
+  },
+  {
+    id: "first-gathering-2026",
+    title: "THE FIRST GATHERING",
+    date: "2026-03-21",
+    category: "Community",
+    location: "MILANO / IT",
+    summary: "The first meeting of the community that became GEN C.",
+    description:
+      "A morning of introductions, unexpected cars and conversations that established the open spirit of the crew.",
+    image: cultureImage,
+    gallery: [cultureImage, meetImage, drivingImage],
   },
 ];
 
@@ -1244,35 +1374,254 @@ function ExperiencesPage() {
 }
 
 function ExhibitionPage() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<ArchiveCategory | "All">("All");
+  const [year, setYear] = useState("All");
+  const [selected, setSelected] = useState<ArchiveEntry | null>(null);
+  const categoryFilters: (ArchiveCategory | "All")[] = [
+    "All",
+    "Events",
+    "Exhibitions",
+    "Garage Sessions",
+    "Collectors Talks",
+    "Community",
+  ];
+
+  const filteredEntries = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    return [...archiveEntries]
+      .filter((entry) => category === "All" || entry.category === category)
+      .filter((entry) => year === "All" || entry.date.startsWith(year))
+      .filter(
+        (entry) =>
+          !normalizedQuery ||
+          `${entry.title} ${entry.summary} ${entry.description} ${entry.category} ${entry.location}`
+            .toLowerCase()
+            .includes(normalizedQuery),
+      )
+      .sort((a, b) => b.date.localeCompare(a.date));
+  }, [category, query, year]);
+
+  const formatArchiveDate = (date: string) =>
+    new Intl.DateTimeFormat("en", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })
+      .format(new Date(`${date}T12:00:00`))
+      .toUpperCase();
+
+  if (selected) {
+    const related = archiveEntries
+      .filter(
+        (entry) =>
+          entry.id !== selected.id &&
+          (entry.category === selected.category ||
+            entry.date.slice(0, 4) === selected.date.slice(0, 4)),
+      )
+      .slice(0, 3);
+
+    return (
+      <main className="archive-detail">
+        <button className="archive-back" onClick={() => setSelected(null)}>
+          ← BACK TO ARCHIVE
+        </button>
+        <header className="archive-detail-header">
+          <div>
+            <span>{selected.category}</span>
+            <h1>{selected.title}</h1>
+          </div>
+          <dl>
+            <div>
+              <dt>DATE</dt>
+              <dd>{formatArchiveDate(selected.date)}</dd>
+            </div>
+            <div>
+              <dt>LOCATION</dt>
+              <dd>{selected.location}</dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure className="archive-detail-lead">
+          <img src={selected.image} alt={selected.title} />
+        </figure>
+
+        <section className="archive-detail-intro">
+          <span>THE STORY</span>
+          <p>{selected.description}</p>
+        </section>
+
+        <section className="archive-gallery">
+          <div className="archive-section-label">
+            <span>GALLERY</span>
+            <b>{String(selected.gallery.length).padStart(2, "0")} IMAGES</b>
+          </div>
+          <div>
+            {selected.gallery.map((image, index) => (
+              <figure key={`${selected.id}-${index}`}>
+                <img src={image} alt={`${selected.title}, archive image ${index + 1}`} />
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        {related.length > 0 && (
+          <section className="archive-related">
+            <div className="archive-section-label">
+              <span>RELATED STORIES</span>
+            </div>
+            <div>
+              {related.map((entry) => (
+                <button key={entry.id} onClick={() => setSelected(entry)}>
+                  <img src={entry.image} alt="" />
+                  <span>{entry.category}</span>
+                  <h3>{entry.title}</h3>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+    );
+  }
+
   return (
-    <>
-      <section className="refined-archive-hero">
-        <img src={currentExhibitionImage} alt="Car Design exhibition" />
-        <div className="refined-hero-shade" />
+    <main className="archive-page">
+      <section className="archive-intro">
         <div>
-          <span>03 / ARCHIVE / CURRENT</span>
-          <h1>
-            CAR DESIGN:
-            <br />
-            <em>SPEED IS A STYLE.</em>
-          </h1>
-          <p>01.06 — 31.06.27 / SALA GEN C</p>
+          <span>GEN C / DIGITAL MEMORY</span>
+          <h1>THE ARCHIVE.</h1>
+          <h2>EVERY SESSION. EVERY STORY. EVERY MOMENT.</h2>
+          <p>Explore the moments, experiences and stories that define the GEN C community.</p>
+        </div>
+        <img src={homeCountachImage} alt="" />
+      </section>
+
+      <section className="archive-tools" aria-label="Archive search and filters">
+        <div className="archive-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search events, collections, cars or moments..."
+            aria-label="Search the archive"
+          />
+          {query && <button onClick={() => setQuery("")}>CLEAR</button>}
+        </div>
+        <div className="archive-filter-row">
+          <div className="archive-category-filters">
+            {categoryFilters.map((item) => (
+              <button
+                className={category === item ? "active" : ""}
+                onClick={() => setCategory(item)}
+                key={item}
+              >
+                {item.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <label>
+            <span>SEASON</span>
+            <select value={year} onChange={(event) => setYear(event.target.value)}>
+              <option value="All">ALL YEARS</option>
+              <option value="2027">2027</option>
+              <option value="2026">2026</option>
+            </select>
+          </label>
         </div>
       </section>
-      <section className="refined-archive-list">
-        {exhibitions.map((show, index) => (
-          <article key={show.title}>
-            <img src={show.image} alt="" />
-            <div>
-              <span>
-                {show.year} / {String(index + 1).padStart(2, "0")}
-              </span>
-              <h2>{show.title}</h2>
-            </div>
-          </article>
-        ))}
+
+      {query === "" && category === "All" && year === "All" && (
+        <section className="archive-featured">
+          <div className="archive-section-label">
+            <span>FROM THE ARCHIVE</span>
+            <b>SELECTED STORIES</b>
+          </div>
+          <div>
+            {archiveEntries
+              .filter((entry) => entry.featured)
+              .map((entry) => (
+                <button key={entry.id} onClick={() => setSelected(entry)}>
+                  <img src={entry.image} alt="" />
+                  <div>
+                    <span>
+                      {entry.category} / {formatArchiveDate(entry.date)}
+                    </span>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.summary}</p>
+                  </div>
+                </button>
+              ))}
+          </div>
+        </section>
+      )}
+
+      <section className="archive-index">
+        {filteredEntries.length === 0 ? (
+          <div className="archive-empty">
+            <h2>NO STORIES FOUND.</h2>
+            <p>Try a different search, category or season.</p>
+            <button
+              onClick={() => {
+                setQuery("");
+                setCategory("All");
+                setYear("All");
+              }}
+            >
+              RESET FILTERS
+            </button>
+          </div>
+        ) : (
+          ["2027", "2026"].map((entryYear) => {
+            const yearEntries = filteredEntries.filter((entry) =>
+              entry.date.startsWith(entryYear),
+            );
+            if (yearEntries.length === 0) return null;
+
+            return (
+              <section className="archive-year" key={entryYear}>
+                <header>
+                  <h2>{entryYear}</h2>
+                  <span>{entryYear === "2027" ? "SEASON ONE" : "PREVIOUS SEASONS"}</span>
+                  <b>{String(yearEntries.length).padStart(2, "0")} STORIES</b>
+                </header>
+                <div className="archive-grid">
+                  {yearEntries.map((entry) => (
+                    <button
+                      className="archive-card"
+                      key={entry.id}
+                      onClick={() => setSelected(entry)}
+                    >
+                      <img src={entry.image} alt="" />
+                      <div>
+                        <span>
+                          {entry.category} / {formatArchiveDate(entry.date)}
+                        </span>
+                        <h3>{entry.title}</h3>
+                        <p>{entry.summary}</p>
+                        <b>
+                          VIEW STORY <Arrow />
+                        </b>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            );
+          })
+        )}
       </section>
-    </>
+
+      <footer className="archive-footer">
+        <h2>THE MOMENTS THAT MAKE THE CREW.</h2>
+        <span>GEN C · ACM MILANO</span>
+      </footer>
+    </main>
   );
 }
 
