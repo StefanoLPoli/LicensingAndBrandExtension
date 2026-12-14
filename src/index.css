@@ -6380,6 +6380,487 @@ html {
   .garage-buy-row {
     flex-direction: column;
   }
+  /* Contest aligned with Archive & Calendar */
+  .contest-card-top-meta strong {
+    color: var(--yellow);
+    font-weight: 700;
+  }
+
+  .contest-aligned-card.status-coming-soon .contest-card-top-meta strong {
+    color: #ff6a6a;
+  }
+
+  .contest-aligned-card.status-closed .contest-card-top-meta strong {
+    color: #cfcfc9;
+  }
+  /* Shop aligned with Archive & Calendar while preserving Garage cards */
+  .shop-page-aligned {
+    background: #0b0b0b;
+  }
+
+  .shop-tools-aligned {
+    padding-bottom: 24px;
+  }
+
+  .shop-filter-selects {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .shop-filter-selects label {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #777;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .shop-filter-selects select {
+    min-width: 132px;
+    padding: 10px 28px 10px 12px;
+    color: #eee;
+    background: #111;
+    border: 1px solid #ffffff26;
+    outline: none;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .shop-index-aligned {
+    padding-top: 70px;
+    padding-bottom: 80px;
+  }
+
+  .shop-aligned-grid {
+    gap: 18px;
+  }
+
+  .shop-crew-aligned {
+    width: min(1440px, 92vw);
+    margin: 0 auto 80px;
+    padding: 64px 0 0;
+    background: transparent;
+    border-top: 1px solid #ffffff1f;
+  }
+
+  @media (max-width: 900px) {
+    .shop-filter-selects {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .shop-index-aligned {
+      padding-top: 54px;
+    }
+    .shop-filter-selects {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .shop-filter-selects label,
+    .shop-filter-selects select,
+    .shop-filter-selects .garage-cart-trigger {
+      width: 100%;
+    }
+  }
+  /* Experiences & Membership aligned with Archive & Calendar */
+  .experiences-page-aligned,
+  .membership-page-aligned {
+    background: #0b0b0b;
+  }
+
+  .aligned-tier-list {
+    margin: 18px 0 22px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .aligned-tier-list li {
+    padding: 9px 0;
+    border-top: 1px solid #ffffff1a;
+    color: #b5b5b0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .aligned-card-footer-btn {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff1f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #d8d8d3;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .aligned-card-footer-btn:hover {
+    color: var(--yellow);
+  }
+
+  .aligned-card-footer-btn svg {
+    width: 18px;
+  }
+
+  .membership-aligned-card.selected {
+    border-color: var(--yellow);
+    background: #121212;
+  }
+
+  .membership-aligned-card.l2.selected {
+    border-color: var(--red);
+  }
+
+  .membership-aligned-card.l3.selected {
+    border-color: var(--gold);
+  }
+
+  .membership-aligned-card.selected > div > b {
+    color: var(--yellow);
+  }
+
+  .membership-aligned-card.l2.selected > div > b {
+    color: #ff5656;
+  }
+
+  .membership-aligned-card.l3.selected > div > b {
+    color: #d9b541;
+  }
+
+  .membership-aligned-confirm {
+    margin-top: 72px;
+    padding: 36px 0;
+    border-top: 1px solid #ffffff2b;
+    border-bottom: 1px solid #ffffff2b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .membership-aligned-confirm span {
+    color: #81817d;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .membership-aligned-confirm h2 {
+    margin: 12px 0 8px;
+    font-size: clamp(28px, 3.2vw, 46px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+  }
+
+  .membership-aligned-confirm p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+  }
+
+  .registration-aligned {
+    width: min(1440px, 92vw);
+    margin: 0 auto;
+    padding: 48px 0 110px;
+  }
+
+  @media (max-width: 700px) {
+    .membership-aligned-confirm {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  /* GEN C News editorial magazine */
+  .news-page-aligned,
+  .news-detail-aligned {
+    background: #0b0b0b;
+  }
+
+  .news-hero-featured {
+    min-height: 82vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    border-bottom: 1px solid #ffffff1f;
+  }
+
+  .news-hero-featured > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .news-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: min(1440px, 92vw);
+    margin: 0 auto;
+    padding: clamp(110px, 14vh, 170px) 0 56px;
+  }
+
+  .news-hero-copy > span {
+    color: #cfcfc9;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .news-hero-copy h1 {
+    max-width: 1120px;
+    margin: 22px 0 18px;
+    font-size: clamp(46px, 7.2vw, 108px);
+    line-height: 0.84;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+  }
+
+  .news-hero-copy > p {
+    max-width: 600px;
+    margin: 0 0 28px;
+    color: #d0d0cb;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .news-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .news-manager-toggle {
+    min-height: 50px;
+    padding: 0 20px;
+    border: 1px solid #ffffff44;
+    background: #0b0b0bcc;
+    color: #f4f4f1;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .news-manager-toggle:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  .news-admin-panel {
+    width: min(1440px, 92vw);
+    margin: 36px auto 0;
+    padding: 28px;
+    border: 1px solid #ffffff2b;
+    background: #101010;
+  }
+
+  .news-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .news-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #9a9a96;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .news-form-grid label.full {
+    grid-column: 1 / -1;
+  }
+
+  .news-form-grid input,
+  .news-form-grid select,
+  .news-form-grid textarea {
+    padding: 12px 14px;
+    color: #f4f4f1;
+    background: #0b0b0b;
+    border: 1px solid #ffffff26;
+    font-size: 12px;
+  }
+
+  .news-form-grid textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .news-form-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #ffffff1a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .news-featured-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--yellow);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .news-form-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .news-secondary-btn {
+    padding: 14px 18px;
+    border: 1px solid #ffffff30;
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+
+  .news-admin-list {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff1a;
+    display: grid;
+    gap: 10px;
+  }
+
+  .news-admin-row {
+    padding: 12px 14px;
+    border: 1px solid #ffffff14;
+    background: #0b0b0b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .news-admin-row span {
+    display: block;
+    color: #888;
+    font-size: 8px;
+    letter-spacing: 0.13em;
+  }
+
+  .news-admin-row strong {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .news-admin-row-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .news-admin-row-actions button {
+    padding: 8px 12px;
+    border: 1px solid #ffffff2b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .news-admin-row-actions button.danger {
+    border-color: #f2050566;
+    color: #ff6a6a;
+  }
+
+  .news-detail-body {
+    padding: 0 8vw 84px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .news-detail-body p {
+    margin: 0 0 22px;
+    color: #c8c8c3;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .news-updates-section {
+    margin-top: 96px;
+  }
+
+  .news-updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .news-update-card {
+    padding: 22px;
+    border: 1px solid #ffffff1f;
+    border-top: 2px solid var(--yellow);
+    background: #101010;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+  }
+
+  .news-update-card > span {
+    color: var(--yellow);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .news-update-card h3 {
+    margin: 14px 0 10px;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+
+  .news-update-card p {
+    margin: 0 0 18px;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .news-updates-grid,
+    .news-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .news-hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .news-admin-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
 }
 
 /* Keep the minimal calendar rhythm above legacy calendar rules. */

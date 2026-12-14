@@ -31,7 +31,7 @@ import shopGarageHeroImage from "@/imports/shop-garage-hero.png";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
 
-type Page = "home" | "calendar" | "experiences" | "archive" | "contest" | "shop" | "membership";
+type Page = "home" | "calendar" | "news" | "archive" | "contest" | "shop" | "membership";
 type Level = 1 | 2 | 3;
 type ShopCategory = "Apparel" | "Accessories" | "Collectibles" | "Limited Editions";
 type ContestCategory =
@@ -87,7 +87,7 @@ type ArchiveEntry = {
 
 const navItems: { id: Page; label: string }[] = [
   { id: "calendar", label: "Calendar" },
-  { id: "experiences", label: "Experiences" },
+  { id: "news", label: "News" },
   { id: "archive", label: "Archive" },
   { id: "contest", label: "Contest" },
   { id: "shop", label: "Shop" },
@@ -917,6 +917,131 @@ const shopProducts: Product[] = [
   },
 ];
 
+//per le news
+type NewsCategory =
+  | "AUTOMOTIVE"
+  | "MOTORSPORT"
+  | "EVENTS"
+  | "DESIGN"
+  | "CULTURE"
+  | "GEN C UPDATES";
+
+type NewsArticle = {
+  id: string;
+  title: string;
+  category: NewsCategory;
+  date: string; // YYYY-MM-DD
+  excerpt: string;
+  content: string[];
+  image: string;
+  gallery: string[];
+  featured?: boolean;
+  isDemo?: boolean;
+};
+
+const newsCategories: NewsCategory[] = [
+  "AUTOMOTIVE",
+  "MOTORSPORT",
+  "EVENTS",
+  "DESIGN",
+  "CULTURE",
+  "GEN C UPDATES",
+];
+
+const initialNewsArticles: NewsArticle[] = [
+  {
+    id: "monza-pit-lane-season-2027",
+    title: "PIT LANE ACCESS & SEASON 2027 CALENDAR REVEAL",
+    category: "GEN C UPDATES",
+    date: "2027-02-10",
+    excerpt:
+      "Annunciate le prime date della stagione 2027 a Milano e Monza, con priorità di prenotazione per i livelli Crew.",
+    content: [
+      "La stagione 2027 di GEN C entra nel vivo con un calendario costruito attorno a tre direttrici: cultura visiva in Sala Gen C, sessioni in pista e incontri ravvicinati con progettisti e collezionisti.",
+      "I membri dei livelli LP400, Quattrovalvole e Anniversary avranno finestre dedicate per le sessioni in garage, le visite guidate alle mostre e le esperienze pit lane.",
+    ],
+    image: calendarHeroImage,
+    gallery: [calendarHeroImage, pitLaneImage, meetImage],
+    featured: true,
+    isDemo: true,
+  },
+  {
+    id: "v12-analogue-era-editorial",
+    title: "WHY ANALOGUE DRIVETRAINS STILL SET THE PULSE",
+    category: "AUTOMOTIVE",
+    date: "2027-01-28",
+    excerpt:
+      "Uno sguardo tecnico ed editoriale su aspirazione naturale, risposta dell'acceleratore e peso percepito.",
+    content: [
+      "Nell'era dell'elettrificazione spinta, il fascino delle architetture termiche più pure non nasce dalla nostalgia ma dalla linearità del rapporto tra input umano e risposta meccanica.",
+      "Dalle curve di coppia fino all'acustica in abitacolo, analizziamo cosa rende un'auto memorabile su strada aperta e in circuito.",
+    ],
+    image: homeCountachImage,
+    gallery: [homeCountachImage, carDesignImage, drivingImage],
+    isDemo: true,
+  },
+  {
+    id: "monza-telemetry-and-aero",
+    title: "HIGH SPEED IN MONZA: AERO BALANCE & BRAKING ZONES",
+    category: "MOTORSPORT",
+    date: "2027-01-19",
+    excerpt:
+      "Dalla Variante del Rettifilo all'Ascari: come cambiano assetti, carichi aerodinamici e staccate sul tempio della velocità.",
+    content: [
+      "Monza resta il banco di prova più severo per efficienza aerodinamica e stabilità in frenata ad alta velocità.",
+      "Approfondiamo il lavoro su ali, flussi nel sottoscocca e gestione termica durante i weekend di gara.",
+    ],
+    image: pitLaneImage,
+    gallery: [pitLaneImage, drivingImage, simRacingImage],
+    isDemo: true,
+  },
+  {
+    id: "sketch-to-supercar-proportions",
+    title: "FROM SKETCH TO SUPERCAR: PROPORTIONS & STANCE",
+    category: "DESIGN",
+    date: "2027-01-12",
+    excerpt:
+      "Come una singola linea di cintura e uno sbalzo ridotto definiscono la presenza scenica prima ancora dei dettagli.",
+    content: [
+      "Il design automobilistico inizia spesso con un tratto rapido su carta o tavoletta per fissare baricentro visivo, passo e rapporto tra superfici tese e volumi.",
+      "Nella nostra rubrica dedicata al design esploriamo come i concetti passano dal tratto iniziale al modello in scala.",
+    ],
+    image: carDesignImage,
+    gallery: [carDesignImage, designLabImage, miniatureEventImage],
+    isDemo: true,
+  },
+  {
+    id: "milan-night-meet-and-cinema",
+    title: "NIGHT DRIVES & OPEN GARAGE: MILAN COMMUNITY NOTES",
+    category: "EVENTS",
+    date: "2026-12-22",
+    excerpt:
+      "Resoconto del format serale tra raduni urbani, proiezioni a tema automotive e chiacchiere tra appassionati.",
+    content: [
+      "Le serate GEN C nascono per unire fotografia, suono dei motori e conversazioni informali senza il formalismo dei grandi saloni.",
+      "Ecco cosa aspettarsi dai prossimi appuntamenti in programma a Milano.",
+    ],
+    image: meetImage,
+    gallery: [meetImage, cinemaImage, cultureImage],
+    isDemo: true,
+  },
+  {
+    id: "print-zines-and-automotive-culture",
+    title: "ZINES, POSTERS & GRAPHIC CODES OF CAR CULTURE",
+    category: "CULTURE",
+    date: "2026-12-05",
+    excerpt:
+      "Tipografia condensata, stampe d'archivio e estetica underground tra motorsport e cultura visuale.",
+    content: [
+      "Dalle fanzine indipendenti ai manifesti da officina, la grafica ha sempre amplificato l'identità delle sottoculture legate ai motori.",
+      "Un viaggio tra estetica editoriale, collezionismo cartaceo e linguaggi visivi contemporanei.",
+    ],
+    image: openCallImage,
+    gallery: [openCallImage, contestDesignImage, contestPhotographyImage],
+    isDemo: true,
+  },
+];
+
 function Arrow() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1078,7 +1203,7 @@ function Home({ go }: { go: (p: Page) => void }) {
           </h1>
           <div>
             <p>Una nuova generazione. Una nuova cultura automobilistica.</p>
-            <Button onClick={() => go("experiences")}>Discover GEN C</Button>
+            <Button onClick={() => go("news")}>Discover GEN C</Button>
           </div>
         </div>
       </section>
@@ -1369,55 +1494,489 @@ function CalendarPage() {
   );
 }
 
-function ExperiencesPage() {
-  const levels = [
-    {
-      name: "LP400",
-      claim: "BE PART OF IT.",
-      copy: "The community, the space and the first line on the starting grid.",
-      image: meetImage,
-      level: 1 as Level,
-    },
-    {
-      name: "QUATTROVALVOLE",
-      claim: "GET CLOSER.",
-      copy: "Priority access to people, places and automotive culture.",
-      image: drivingImage,
-      level: 2 as Level,
-    },
-    {
-      name: "ANNIVERSARY",
-      claim: "GO BEYOND.",
-      copy: "The rarest experiences. Closer to the action than ever.",
-      image: membershipHeroImage,
-      level: 3 as Level,
-    },
-  ];
+function NewsPage() {
+  const [articles, setArticles] = useState<NewsArticle[]>(initialNewsArticles);
+  const [query, setQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<"ALL NEWS" | NewsCategory>("ALL NEWS");
+  const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const [formTitle, setFormTitle] = useState("");
+  const [formCategory, setFormCategory] = useState<NewsCategory>("AUTOMOTIVE");
+  const [formDate, setFormDate] = useState("2027-02-15");
+  const [formExcerpt, setFormExcerpt] = useState("");
+  const [formContent, setFormContent] = useState("");
+  const [formImage, setFormImage] = useState<string>(homeCountachImage);
+  const [formFeatured, setFormFeatured] = useState(false);
+
+  const sortedArticles = useMemo(
+    () => [...articles].sort((a, b) => b.date.localeCompare(a.date)),
+    [articles],
+  );
+
+  const featuredArticle = useMemo(
+    () => sortedArticles.find((item) => item.featured) || sortedArticles[0] || null,
+    [sortedArticles],
+  );
+
+  const genCUpdates = useMemo(
+    () => sortedArticles.filter((item) => item.category === "GEN C UPDATES"),
+    [sortedArticles],
+  );
+
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const filteredArticles = useMemo(
+    () =>
+      sortedArticles.filter((article) => {
+        const matchesCategory =
+          selectedCategory === "ALL NEWS" || article.category === selectedCategory;
+        const matchesQuery =
+          !normalizedQuery ||
+          `${article.title} ${article.category} ${article.excerpt} ${article.content.join(" ")}`
+            .toLowerCase()
+            .includes(normalizedQuery);
+        return matchesCategory && matchesQuery;
+      }),
+    [normalizedQuery, selectedCategory, sortedArticles],
+  );
+
+  const formatNewsDate = (date: string) =>
+    new Intl.DateTimeFormat("en", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    })
+      .format(new Date(`${date}T12:00:00`))
+      .toUpperCase();
+
+  const resetForm = () => {
+    setEditingId(null);
+    setFormTitle("");
+    setFormCategory("AUTOMOTIVE");
+    setFormDate("2027-02-15");
+    setFormExcerpt("");
+    setFormContent("");
+    setFormImage(homeCountachImage);
+    setFormFeatured(false);
+  };
+
+  const openCreateForm = () => {
+    resetForm();
+    setAdminOpen(true);
+  };
+
+  const openEditForm = (article: NewsArticle) => {
+    setEditingId(article.id);
+    setFormTitle(article.title);
+    setFormCategory(article.category);
+    setFormDate(article.date);
+    setFormExcerpt(article.excerpt);
+    setFormContent(article.content.join("\n\n"));
+    setFormImage(article.image);
+    setFormFeatured(Boolean(article.featured));
+    setAdminOpen(true);
+  };
+
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setFormImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSaveArticle = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!formTitle.trim()) return;
+
+    const paragraphs = formContent
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean);
+
+    const payload: NewsArticle = {
+      id: editingId || `${formTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`,
+      title: formTitle.trim().toUpperCase(),
+      category: formCategory,
+      date: formDate || "2027-01-01",
+      excerpt:
+        formExcerpt.trim() ||
+        paragraphs[0] ||
+        "Demo editorial story for the GEN C digital magazine.",
+      content:
+        paragraphs.length > 0
+          ? paragraphs
+          : [
+              formExcerpt.trim() ||
+                "Demo editorial story created in the GEN C News prototype manager.",
+            ],
+      image: formImage || homeCountachImage,
+      gallery: [formImage || homeCountachImage, carDesignImage, meetImage],
+      featured: formFeatured,
+      isDemo: !editingId,
+    };
+
+    setArticles((prev) => {
+      const updatedBase = formFeatured
+        ? prev.map((item) => ({ ...item, featured: false }))
+        : prev;
+
+      if (editingId) {
+        return updatedBase.map((item) => (item.id === editingId ? payload : item));
+      }
+      return [payload, ...updatedBase];
+    });
+
+    if (selectedArticle?.id === editingId) {
+      setSelectedArticle(payload);
+    }
+
+    setAdminOpen(false);
+    resetForm();
+  };
+
+  const handleDeleteArticle = (id: string) => {
+    setArticles((prev) => prev.filter((item) => item.id !== id));
+    if (selectedArticle?.id === id) {
+      setSelectedArticle(null);
+    }
+    if (editingId === id) {
+      resetForm();
+    }
+  };
+
+  if (selectedArticle) {
+    const related = sortedArticles
+      .filter((item) => item.id !== selectedArticle.id)
+      .slice(0, 3);
+
+    return (
+      <main className="archive-detail news-detail-aligned">
+        <button className="archive-back" onClick={() => setSelectedArticle(null)}>
+          ← BACK TO NEWS
+        </button>
+
+        <header className="archive-detail-header">
+          <div>
+            <span>
+              {selectedArticle.category}
+              {selectedArticle.isDemo ? " · DEMO STORY" : ""}
+            </span>
+            <h1>{selectedArticle.title}</h1>
+          </div>
+          <dl>
+            <div>
+              <dt>PUBLISHED</dt>
+              <dd>{formatNewsDate(selectedArticle.date)}</dd>
+            </div>
+            <div>
+              <dt>SECTION</dt>
+              <dd>GEN C MAGAZINE · {selectedArticle.category}</dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure className="archive-detail-lead">
+          <img src={selectedArticle.image} alt={selectedArticle.title} />
+        </figure>
+
+        <section className="archive-detail-intro">
+          <span>LEAD</span>
+          <p>{selectedArticle.excerpt}</p>
+        </section>
+
+        <section className="news-detail-body">
+          {selectedArticle.content.map((paragraph, index) => (
+            <p key={`${selectedArticle.id}-p-${index}`}>{paragraph}</p>
+          ))}
+        </section>
+
+        {selectedArticle.gallery.length > 0 && (
+          <section className="archive-gallery">
+            <div className="archive-section-label">
+              <span>ADDITIONAL PHOTOGRAPHS</span>
+              <b>{String(selectedArticle.gallery.length).padStart(2, "0")} FRAMES</b>
+            </div>
+            <div>
+              {selectedArticle.gallery.map((photo, index) => (
+                <figure key={`${selectedArticle.id}-g-${index}`}>
+                  <img src={photo} alt={`${selectedArticle.title}, frame ${index + 1}`} />
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section className="archive-related">
+            <div className="archive-section-label">
+              <span>RELATED ARTICLES</span>
+              <b>LATEST DISPATCHES</b>
+            </div>
+            <div>
+              {related.map((item) => (
+                <button key={item.id} onClick={() => setSelectedArticle(item)}>
+                  <img src={item.image} alt="" />
+                  <span>
+                    {item.category} / {formatNewsDate(item.date)}
+                  </span>
+                  <h3>{item.title}</h3>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+    );
+  }
 
   return (
-    <>
-      <section className="refined-page-intro experiences-intro">
-        <span>02 / EXPERIENCES</span>
-        <h1>
-          THREE WAYS
-          <br />
-          TO <em>LIVE IT.</em>
-        </h1>
-      </section>
-      <section className="refined-levels">
-        {levels.map((item, index) => (
-          <article className={index % 2 ? "reverse" : ""} key={item.name}>
-            <img src={item.image} alt="" />
-            <div>
-              <LevelTag level={item.level} />
-              <h2>{item.name}</h2>
-              <h3>{item.claim}</h3>
-              <p>{item.copy}</p>
+    <main className="archive-page news-page-aligned">
+      {adminOpen && (
+        <section className="news-admin-panel" aria-label="News article manager">
+          <div className="archive-section-label">
+            <span>{editingId ? "EDIT ARTICLE" : "CREATE NEW ARTICLE"}</span>
+            <b>LOCAL DEMO EDITOR</b>
+          </div>
+
+          <form className="news-admin-form" onSubmit={handleSaveArticle}>
+            <div className="news-form-grid">
+              <label>
+                HEADLINE
+                <input
+                  value={formTitle}
+                  onChange={(e) => setFormTitle(e.target.value)}
+                  placeholder="Enter article headline..."
+                  required
+                />
+              </label>
+
+              <label>
+                CATEGORY
+                <select
+                  value={formCategory}
+                  onChange={(e) => setFormCategory(e.target.value as NewsCategory)}
+                >
+                  {newsCategories.map((cat) => (
+                    <option value={cat} key={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                PUBLICATION DATE
+                <input
+                  type="date"
+                  value={formDate}
+                  onChange={(e) => setFormDate(e.target.value)}
+                  required
+                />
+              </label>
+
+              <label>
+                COVER IMAGE UPLOAD
+                <input type="file" accept="image/*" onChange={handleImageUpload} />
+              </label>
+
+              <label className="full">
+                SHORT SUMMARY / EXCERPT
+                <input
+                  value={formExcerpt}
+                  onChange={(e) => setFormExcerpt(e.target.value)}
+                  placeholder="Short introductory text..."
+                />
+              </label>
+
+              <label className="full">
+                EDITORIAL BODY (SEPARATE PARAGRAPHS WITH A BLANK LINE)
+                <textarea
+                  value={formContent}
+                  onChange={(e) => setFormContent(e.target.value)}
+                  placeholder="Write the main editorial article content..."
+                />
+              </label>
             </div>
-          </article>
-        ))}
+
+            <div className="news-form-footer">
+              <label className="news-featured-check">
+                <input
+                  type="checkbox"
+                  checked={formFeatured}
+                  onChange={(e) => setFormFeatured(e.target.checked)}
+                />
+                <span>SET AS HERO FEATURED STORY</span>
+              </label>
+
+              <div className="news-form-buttons">
+                <button
+                  type="button"
+                  className="news-secondary-btn"
+                  onClick={() => {
+                    resetForm();
+                    setAdminOpen(false);
+                  }}
+                >
+                  CANCEL
+                </button>
+                <Button type="submit">{editingId ? "Save changes" : "Publish article"}</Button>
+              </div>
+            </div>
+          </form>
+
+          <div className="news-admin-list">
+            {sortedArticles.map((item) => (
+              <div className="news-admin-row" key={item.id}>
+                <div>
+                  <span>
+                    {item.category} · {formatNewsDate(item.date)}
+                  </span>
+                  <strong>{item.title}</strong>
+                </div>
+                <div className="news-admin-row-actions">
+                  <button type="button" onClick={() => openEditForm(item)}>
+                    EDIT
+                  </button>
+                  <button
+                    type="button"
+                    className="danger"
+                    onClick={() => handleDeleteArticle(item.id)}
+                  >
+                    DELETE
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="archive-tools calendar-tools" aria-label="News search and category filters">
+        <div className="archive-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search news by title, topic or editorial content..."
+            aria-label="Search news"
+          />
+          {query && <button onClick={() => setQuery("")}>CLEAR</button>}
+        </div>
+
+        <div className="archive-filter-row">
+          <div className="archive-category-filters calendar-level-filters-minimal">
+            {(["ALL NEWS", ...newsCategories] as const).map((cat) => (
+              <button
+                className={selectedCategory === cat ? "active" : ""}
+                onClick={() => setSelectedCategory(cat)}
+                key={cat}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <label>
+            <span>NEWEST FIRST</span>
+          </label>
+        </div>
       </section>
-    </>
+
+      <section className="archive-index calendar-index">
+        {filteredArticles.length === 0 ? (
+          <div className="archive-empty">
+            <h2>NO STORIES FOUND.</h2>
+            <p>Try a different search query or category filter.</p>
+            <button
+              onClick={() => {
+                setQuery("");
+                setSelectedCategory("ALL NEWS");
+              }}
+            >
+              RESET FILTERS
+            </button>
+          </div>
+        ) : (
+          <section className="archive-year">
+            <header>
+              <h2>LATEST NEWS</h2>
+              <span>{selectedCategory} · CHRONOLOGICAL</span>
+              <b>{String(filteredArticles.length).padStart(2, "0")} ARTICLES</b>
+            </header>
+
+            <div className="calendar-card-grid">
+              {filteredArticles.map((article) => (
+                <article className="calendar-archive-card news-aligned-card" key={article.id}>
+                  <img src={article.image} alt={article.title} />
+                  <div>
+                    <div className="calendar-card-meta">
+                      <span>{article.category}</span>
+                      <span>{article.isDemo ? "DEMO" : "EDITORIAL"}</span>
+                    </div>
+                    <span className="calendar-card-date">{formatNewsDate(article.date)}</span>
+                    <h3>{article.title}</h3>
+                    <p className="calendar-card-description">{article.excerpt}</p>
+                    <button
+                      type="button"
+                      className="aligned-card-footer-btn"
+                      onClick={() => setSelectedArticle(article)}
+                    >
+                      <span>READ MORE</span>
+                      <Arrow />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {genCUpdates.length > 0 && (
+          <section className="archive-year news-updates-section">
+            <header>
+              <h2>GEN C UPDATES</h2>
+              <span>COMMUNITY · BOOKING · DROPS · MEMBERSHIP</span>
+              <b>{String(genCUpdates.length).padStart(2, "0")} UPDATES</b>
+            </header>
+
+            <div className="news-updates-grid">
+              {genCUpdates.map((update) => (
+                <article className="news-update-card" key={`upd-${update.id}`}>
+                  <span>
+                    {formatNewsDate(update.date)} · {update.category}
+                  </span>
+                  <h3>{update.title}</h3>
+                  <p>{update.excerpt}</p>
+                  <button
+                    type="button"
+                    className="aligned-card-footer-btn"
+                    onClick={() => setSelectedArticle(update)}
+                  >
+                    <span>READ MORE</span>
+                    <Arrow />
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </section>
+
+      <footer className="archive-footer">
+        <h2>GEN C MAGAZINE · GENERAZIONE COUNTACH.</h2>
+        <span>GEN C · ACM MILANO</span>
+      </footer>
+    </main>
   );
 }
 
@@ -1674,40 +2233,115 @@ function ExhibitionPage() {
 }
 
 function ContestPage() {
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"ALL" | Contest["status"]>("ALL");
+  const [categoryFilter, setCategoryFilter] = useState<"All" | ContestCategory>("All");
   const [detail, setDetail] = useState<Contest | null>(null);
   const [submissionOpen, setSubmissionOpen] = useState(false);
-  const featured = contests[0];
+
+  const categories = useMemo(
+    () => Array.from(new Set(contests.map((item) => item.category))).sort(),
+    [],
+  );
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredContests = useMemo(
+    () =>
+      contests.filter((contest) => {
+        const matchesStatus = statusFilter === "ALL" || contest.status === statusFilter;
+        const matchesCategory = categoryFilter === "All" || contest.category === categoryFilter;
+        const matchesQuery =
+          !normalizedQuery ||
+          `${contest.title} ${contest.category} ${contest.status} ${contest.description}`
+            .toLowerCase()
+            .includes(normalizedQuery);
+        return matchesStatus && matchesCategory && matchesQuery;
+      }),
+    [categoryFilter, normalizedQuery, statusFilter],
+  );
+
+  const featuredContests = useMemo(
+    () => contests.filter((contest) => contest.status === "OPEN").slice(0, 2),
+    [],
+  );
 
   if (detail) {
+    const related = contests
+      .filter((item) => item.id !== detail.id)
+      .slice(0, 3);
+
     return (
       <>
-        <section className="refined-contest-detail">
-          <img src={detail.image} alt="" />
-          <div className="refined-hero-shade" />
-          <div>
-            <button onClick={() => setDetail(null)}>← ALL CONTESTS</button>
-            <span>
-              {detail.status} / {detail.category}
-            </span>
-            <h1>{detail.title}</h1>
-            <p>{detail.description}</p>
+        <main className="archive-detail contest-detail-aligned">
+          <button
+            className="archive-back"
+            onClick={() => {
+              setDetail(null);
+              setSubmissionOpen(false);
+            }}
+          >
+            ← ALL CONTESTS
+          </button>
+
+          <header className="archive-detail-header">
+            <div>
+              <span>
+                {detail.status} / {detail.category}
+              </span>
+              <h1>{detail.title}</h1>
+            </div>
             <dl>
               <div>
                 <dt>DEADLINE</dt>
                 <dd>TO BE ANNOUNCED / DEMO</dd>
               </div>
               <div>
-                <dt>BRIEF</dt>
-                <dd>EDITABLE PROTOTYPE INFORMATION</dd>
-              </div>
-              <div>
-                <dt>JURY & AWARDS</dt>
-                <dd>TO BE ANNOUNCED</dd>
+                <dt>BRIEF & JURY</dt>
+                <dd>PROTOTYPE BRIEF · JURY TBA</dd>
               </div>
             </dl>
-            <Button onClick={() => setSubmissionOpen(true)}>Submit your project</Button>
-          </div>
-        </section>
+          </header>
+
+          <figure className="archive-detail-lead">
+            <img src={detail.image} alt={detail.title} />
+          </figure>
+
+          <section className="archive-detail-intro">
+            <span>THE BRIEF</span>
+            <p>{detail.description}</p>
+          </section>
+
+          <section className="calendar-detail-access">
+            <div>
+              <span>SUBMISSION STATUS</span>
+              <p>{detail.status} · {detail.category.toUpperCase()}</p>
+            </div>
+            <div>
+              <span>PARTICIPATION</span>
+              <Button onClick={() => setSubmissionOpen(true)}>Submit your project</Button>
+            </div>
+          </section>
+
+          {related.length > 0 && (
+            <section className="archive-related">
+              <div className="archive-section-label">
+                <span>OTHER OPEN CALLS</span>
+                <b>{String(related.length).padStart(2, "0")} CONTESTS</b>
+              </div>
+              <div>
+                {related.map((item) => (
+                  <button key={item.id} onClick={() => setDetail(item)}>
+                    <img src={item.image} alt="" />
+                    <span>
+                      {item.category} / {item.status}
+                    </span>
+                    <h3>{item.title}</h3>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </main>
         {submissionOpen && <SubmissionNotice onClose={() => setSubmissionOpen(false)} />}
       </>
     );
@@ -1715,37 +2349,121 @@ function ContestPage() {
 
   return (
     <>
-      <section className="refined-contest-hero">
-        <img src={contestPhotographyImage} alt="Automotive photographer at work" />
-        <div className="refined-hero-shade" />
-        <div>
-          <span>04 / CONTEST / {featured.status}</span>
-          <h1>
-            YOUR VISION.
-            <br />
-            <em>YOUR GENERATION.</em>
-          </h1>
-          <p>Gen C gives a voice to the next generation of creative minds.</p>
+      <main className="archive-page contest-page-aligned">
+        <section className="archive-intro">
           <div>
-            <Button onClick={() => setDetail(featured)}>Discover the contest</Button>
-            <Button variant="outline" onClick={() => setSubmissionOpen(true)}>
-              Submit your project
-            </Button>
+            <span>GEN C / OPEN CALLS</span>
+            <h1>THE CONTESTS.</h1>
+            <h2>YOUR VISION. YOUR GENERATION.</h2>
+            <p>
+              Gen C gives a voice to the next generation of creative minds across photography,
+              design, video and visual culture.
+            </p>
           </div>
-        </div>
-      </section>
-      <section className="refined-contest-index">
-        <span>OPEN CALLS / ARCHIVE</span>
-        {contests.map((contest, index) => (
-          <button onClick={() => setDetail(contest)} key={contest.id}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <h2>{contest.title}</h2>
-            <span>{contest.category}</span>
-            <b>{contest.status}</b>
-            <Arrow />
-          </button>
-        ))}
-      </section>
+          <img src={contestPhotographyImage} alt="Automotive photographer at work" />
+        </section>
+
+        <section className="archive-tools" aria-label="Contest search and filters">
+          <div className="archive-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search contests, disciplines or briefs..."
+              aria-label="Search contests"
+            />
+            {query && <button onClick={() => setQuery("")}>CLEAR</button>}
+          </div>
+
+          <div className="archive-filter-row">
+            <div className="archive-category-filters">
+              {(["ALL", "OPEN", "COMING SOON", "CLOSED"] as const).map((status) => (
+                <button
+                  className={statusFilter === status ? "active" : ""}
+                  onClick={() => setStatusFilter(status)}
+                  key={status}
+                >
+                  {status === "ALL" ? "ALL STATUS" : status}
+                </button>
+              ))}
+            </div>
+            <label>
+              <span>CATEGORY</span>
+              <select
+                value={categoryFilter}
+                onChange={(event) => setCategoryFilter(event.target.value as "All" | ContestCategory)}
+              >
+                <option value="All">ALL CATEGORIES</option>
+                {categories.map((item) => (
+                  <option value={item} key={item}>
+                    {item.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </section>
+
+
+
+        <section className="archive-index">
+          {filteredContests.length === 0 ? (
+            <div className="archive-empty">
+              <h2>NO CONTESTS FOUND.</h2>
+              <p>Try a different search, status or category.</p>
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setStatusFilter("ALL");
+                  setCategoryFilter("All");
+                }}
+              >
+                RESET FILTERS
+              </button>
+            </div>
+          ) : (
+            <section className="archive-year">
+              <header>
+                <h2>OPEN CALLS</h2>
+                <span>SEASON 2027</span>
+                <b>{String(filteredContests.length).padStart(2, "0")} CONTESTS</b>
+              </header>
+              <div className="archive-grid">
+                {filteredContests.map((contest) => (
+                  <button
+                    className={`archive-card contest-aligned-card status-${contest.status
+                      .toLowerCase()
+                      .replace(/\s+/g, "-")}`}
+                    key={contest.id}
+                    onClick={() => setDetail(contest)}
+                  >
+                    <img src={contest.image} alt="" />
+                    <div>
+                      <span className="contest-card-top-meta">
+                        {contest.category} · <strong>{contest.status}</strong>
+                      </span>
+                      <h3>{contest.title}</h3>
+                      <p>{contest.description}</p>
+                      <b>
+                        VIEW CONTEST <Arrow />
+                      </b>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+        </section>
+
+        <footer className="archive-footer">
+          <h2>SUBMIT YOUR VISION. SHAPE THE CREW.</h2>
+          <span>GEN C · ACM MILANO</span>
+        </footer>
+      </main>
       {submissionOpen && <SubmissionNotice onClose={() => setSubmissionOpen(false)} />}
     </>
   );
@@ -1770,9 +2488,17 @@ function SubmissionNotice({ onClose }: { onClose: () => void }) {
   );
 }
 
-function GarageProductCard({ product, onOpen }: { product: Product; onOpen: (product: Product) => void }) {
+function GarageProductCard({
+  product,
+  onOpen,
+}: {
+  product: Product;
+  onOpen: (product: Product) => void;
+}) {
   return (
-    <article className={`garage-product-card ${product.category === "Limited Editions" ? "limited" : ""}`}>
+    <article
+      className={`garage-product-card ${product.category === "Limited Editions" ? "limited" : ""}`}
+    >
       <button onClick={() => onOpen(product)} aria-label={`View ${product.name}`}>
         <img src={product.image} alt={product.name} />
         <img src={product.alternateImage} alt="" />
@@ -1796,7 +2522,10 @@ function GarageProductCard({ product, onOpen }: { product: Product; onOpen: (pro
 }
 
 function ShopPage() {
+  const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | ShopCategory>("All");
+  const [crewFilter, setCrewFilter] = useState<0 | Level>(0);
+  const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">("featured");
   const [detail, setDetail] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -1804,9 +2533,25 @@ function ShopPage() {
   const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
 
-  const visibleProducts = shopProducts.filter(
-    (product) => category === "All" || product.category === category,
-  );
+  const normalizedQuery = query.trim().toLowerCase();
+
+  const visibleProducts = useMemo(() => {
+    const base = shopProducts.filter((product) => {
+      const matchesCategory = category === "All" || product.category === category;
+      const matchesCrew = !crewFilter || product.crewLevel === crewFilter;
+      const matchesQuery =
+        !normalizedQuery ||
+        `${product.name} ${product.category} ${product.description} ${product.badge || ""}`
+          .toLowerCase()
+          .includes(normalizedQuery);
+      return matchesCategory && matchesCrew && matchesQuery;
+    });
+
+    if (sortBy === "price-asc") return [...base].sort((a, b) => a.price - b.price);
+    if (sortBy === "price-desc") return [...base].sort((a, b) => b.price - a.price);
+    return base;
+  }, [category, crewFilter, normalizedQuery, sortBy]);
+
   const cartItems = shopProducts.filter((product) => cart[product.id]);
   const cartCount = Object.values(cart).reduce((total, itemQuantity) => total + itemQuantity, 0);
   const subtotal = cartItems.reduce(
@@ -1840,116 +2585,192 @@ function ShopPage() {
   };
 
   const relatedProducts = detail
-    ? shopProducts.filter((product) => product.id !== detail.id && product.category === detail.category).slice(0, 3)
+    ? shopProducts
+        .filter((product) => product.id !== detail.id && product.category === detail.category)
+        .slice(0, 3)
     : [];
+
+  const isDefaultFilterState =
+    query === "" && category === "All" && crewFilter === 0 && sortBy === "featured";
 
   return (
     <>
       {!detail ? (
-        <>
-          <section className="garage-hero">
+        <main className="archive-page shop-page-aligned">
+          <section className="archive-intro">
+            <div>
+              <span>GEN C / OFFICIAL COLLECTION</span>
+              <h1>THE GARAGE.</h1>
+              <h2>GEAR UP. REPRESENT THE CREW.</h2>
+              <p>
+                Explore official apparel, pit-lane accessories, collectibles and limited concept
+                editions built around GEN C culture.
+              </p>
+            </div>
             <img src={shopGarageHeroImage} alt="GEN C motorsport apparel in a dark pit garage" />
-            <div className="garage-hero-shade" />
-            <div className="garage-hero-copy">
-              <span>GEN C · OFFICIAL COLLECTION</span>
-              <h1>THE GEN C<br />GARAGE.</h1>
-              <div>
-                <p>GEAR UP. REPRESENT THE CREW.</p>
-                <Button onClick={() => document.getElementById("garage-collection")?.scrollIntoView({ behavior: "smooth" })}>
-                  Explore the collection
-                </Button>
+          </section>
+
+          <section className="archive-tools shop-tools-aligned" aria-label="Shop search and filters">
+            <div className="archive-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search pieces, editions, accessories or collectibles..."
+                aria-label="Search the shop"
+              />
+              {query && <button onClick={() => setQuery("")}>CLEAR</button>}
+            </div>
+
+            <div className="archive-filter-row">
+              <div className="archive-category-filters">
+                {(["All", "Apparel", "Accessories", "Collectibles", "Limited Editions"] as const).map(
+                  (item) => (
+                    <button
+                      className={category === item ? "active" : ""}
+                      onClick={() => setCategory(item)}
+                      key={item}
+                    >
+                      {item === "All" ? "ALL PRODUCTS" : item.toUpperCase()}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <div className="shop-filter-selects">
+                <label>
+                  <span>CREW LEVEL</span>
+                  <select
+                    value={crewFilter}
+                    onChange={(event) => setCrewFilter(Number(event.target.value) as 0 | Level)}
+                  >
+                    <option value={0}>ALL LEVELS</option>
+                    <option value={1}>LEVEL 01</option>
+                    <option value={2}>LEVEL 02</option>
+                    <option value={3}>LEVEL 03</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span>SORT</span>
+                  <select
+                    value={sortBy}
+                    onChange={(event) =>
+                      setSortBy(event.target.value as "featured" | "price-asc" | "price-desc")
+                    }
+                  >
+                    <option value="featured">FEATURED</option>
+                    <option value="price-asc">PRICE: LOW TO HIGH</option>
+                    <option value="price-desc">PRICE: HIGH TO LOW</option>
+                  </select>
+                </label>
+
+                <button className="garage-cart-trigger" onClick={() => setCartOpen(true)}>
+                  CART / {String(cartCount).padStart(2, "0")}
+                </button>
               </div>
             </div>
           </section>
 
-          <section className="garage-catalog" id="garage-collection">
-            <div className="garage-section-heading">
-              <span>OFFICIAL GOODS / CONCEPT STORE</span>
-              <h2>BUILT FOR<br /><em>THE CREW.</em></h2>
-              <button className="garage-cart-trigger" onClick={() => setCartOpen(true)}>
-                CART / {String(cartCount).padStart(2, "0")}
-              </button>
-            </div>
-            <div className="garage-filters">
-              {(["All", "Apparel", "Accessories", "Collectibles", "Limited Editions"] as const).map((item) => (
+          <section className="archive-index shop-index-aligned" id="garage-collection">
+            {visibleProducts.length === 0 ? (
+              <div className="archive-empty">
+                <h2>NO PIECES FOUND.</h2>
+                <p>Try a different search, category or crew level filter.</p>
                 <button
-                  className={category === item ? "active" : ""}
-                  onClick={() => setCategory(item)}
-                  key={item}
+                  onClick={() => {
+                    setQuery("");
+                    setCategory("All");
+                    setCrewFilter(0);
+                    setSortBy("featured");
+                  }}
                 >
-                  {item === "All" ? "ALL PRODUCTS" : item.toUpperCase()}
+                  RESET FILTERS
                 </button>
-              ))}
-            </div>
-            <div className="garage-product-grid">
-              {visibleProducts.map((product) => (
-                <GarageProductCard product={product} onOpen={openProduct} key={product.id} />
-              ))}
-            </div>
+              </div>
+            ) : (
+              <section className="archive-year">
+                <header>
+                  <h2>
+                    {category === "All"
+                      ? "COLLECTION"
+                      : category.toUpperCase()}
+                  </h2>
+                  <span>SEASON 2027 · CONCEPT STORE</span>
+                  <b>{String(visibleProducts.length).padStart(2, "0")} ITEMS</b>
+                </header>
+                <div className="garage-product-grid shop-aligned-grid">
+                  {visibleProducts.map((product) => (
+                    <GarageProductCard product={product} onOpen={openProduct} key={product.id} />
+                  ))}
+                </div>
+              </section>
+            )}
           </section>
 
-          <section className="crew-only">
-            <div className="garage-section-heading">
-              <span>MEMBERSHIP EXCLUSIVES</span>
-              <h2>CREW<br /><em>ONLY.</em></h2>
-              <p>Objects reserved for those who choose to get closer.</p>
-            </div>
-            <div className="crew-only-grid">
-              {([
-                { level: 1 as Level, name: "LP400", image: shopAccessoriesImage },
-                { level: 2 as Level, name: "QUATTROVALVOLE", image: shopApparelFlatlayImage },
-                { level: 3 as Level, name: "ANNIVERSARY", image: shopCollectiblesDisplayImage },
-              ]).map((group) => {
-                const levelProducts = shopProducts.filter((product) => product.crewLevel === group.level);
-                return (
-                  <article className={`crew-only-card l${group.level}`} key={group.level}>
-                    <img src={group.image} alt="" />
-                    <div className="crew-only-shade" />
-                    <div>
-                      <span>LEVEL 0{group.level}</span>
-                      <h3>{group.name}</h3>
-                      <ul>{levelProducts.map((product) => <li key={product.id}>{product.name}</li>)}</ul>
-                      {levelProducts[0] && (
-                        <button onClick={() => openProduct(levelProducts[0])}>VIEW CREW GOODS <Arrow /></button>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
+          {isDefaultFilterState && (
+            <section className="crew-only shop-crew-aligned">
+              <div className="garage-section-heading">
+                <span>MEMBERSHIP EXCLUSIVES</span>
+                <h2>
+                  CREW
+                  <br />
+                  <em>ONLY.</em>
+                </h2>
+                <p>Objects reserved for those who choose to get closer.</p>
+              </div>
+              <div className="crew-only-grid">
+                {(
+                  [
+                    { level: 1 as Level, name: "LP400", image: shopAccessoriesImage },
+                    { level: 2 as Level, name: "QUATTROVALVOLE", image: shopApparelFlatlayImage },
+                    { level: 3 as Level, name: "ANNIVERSARY", image: shopCollectiblesDisplayImage },
+                  ] as const
+                ).map((group) => {
+                  const levelProducts = shopProducts.filter(
+                    (product) => product.crewLevel === group.level,
+                  );
+                  return (
+                    <article className={`crew-only-card l${group.level}`} key={group.level}>
+                      <img src={group.image} alt="" />
+                      <div className="crew-only-shade" />
+                      <div>
+                        <span>LEVEL 0{group.level}</span>
+                        <h3>{group.name}</h3>
+                        <ul>
+                          {levelProducts.map((product) => (
+                            <li key={product.id}>{product.name}</li>
+                          ))}
+                        </ul>
+                        {levelProducts[0] && (
+                          <button onClick={() => openProduct(levelProducts[0])}>
+                            VIEW CREW GOODS <Arrow />
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-          <section className="next-drop">
-            <img src={homeCountachImage} alt="Countach-inspired limited collection" />
-            <div className="next-drop-shade" />
-            <div>
-              <span>LIMITED RELEASE / DROP DATE TBA</span>
-              <h2>THE NEXT<br /><em>DROP.</em></h2>
-              <p>COUNTACH EDITION · MONZA EDITION · PIT LANE EDITION · ROAD TRIP EDITION</p>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setCategory("Limited Editions");
-                  document
-                    .getElementById("garage-collection")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                Discover the editions
-              </Button>
-            </div>
-          </section>
-
-          <section className="garage-footer-statement">
+          <footer className="archive-footer">
+            <h2>WEAR THE PASSION. REPRESENT THE CREW.</h2>
             <span>GEN C · ACM MILANO</span>
-            <h2>WEAR THE PASSION.<br /><em>REPRESENT THE CREW.</em></h2>
-          </section>
-        </>
+          </footer>
+        </main>
       ) : (
         <section className="garage-product-detail">
           <div className="garage-detail-nav">
             <button onClick={() => setDetail(null)}>← BACK TO THE GARAGE</button>
-            <button onClick={() => setCartOpen(true)}>CART / {String(cartCount).padStart(2, "0")}</button>
+            <button onClick={() => setCartOpen(true)}>
+              CART / {String(cartCount).padStart(2, "0")}
+            </button>
           </div>
           <div className="garage-detail-gallery">
             <img src={detail.image} alt={detail.name} />
@@ -1966,17 +2787,33 @@ function ShopPage() {
             {detail.sizes && (
               <div className="garage-option-selector">
                 <span>SELECT SIZE</span>
-                <div>{detail.sizes.map((size) => (
-                  <button className={selectedSize === size ? "active" : ""} onClick={() => setSelectedSize(size)} key={size}>{size}</button>
-                ))}</div>
+                <div>
+                  {detail.sizes.map((size) => (
+                    <button
+                      className={selectedSize === size ? "active" : ""}
+                      onClick={() => setSelectedSize(size)}
+                      key={size}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             {detail.colors && (
               <div className="garage-option-selector color-selector">
                 <span>SELECT COLOR</span>
-                <div>{detail.colors.map((color) => (
-                  <button className={selectedColor === color ? "active" : ""} onClick={() => setSelectedColor(color)} key={color}>{color}</button>
-                ))}</div>
+                <div>
+                  {detail.colors.map((color) => (
+                    <button
+                      className={selectedColor === color ? "active" : ""}
+                      onClick={() => setSelectedColor(color)}
+                      key={color}
+                    >
+                      {color}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             <div className="garage-availability">
@@ -2008,16 +2845,26 @@ function ShopPage() {
 
       <aside className={`cart-drawer ${cartOpen ? "open" : ""}`} aria-hidden={!cartOpen}>
         <div className="cart-head">
-          <div><span>GEN C GARAGE</span><h2>YOUR CART.</h2></div>
+          <div>
+            <span>GEN C GARAGE</span>
+            <h2>YOUR CART.</h2>
+          </div>
           <button onClick={() => setCartOpen(false)}>CLOSE ×</button>
         </div>
         <div className="cart-items">
-          {cartItems.length === 0 && <div className="empty-cart"><span>00 ITEMS</span><p>Your garage is empty.</p></div>}
+          {cartItems.length === 0 && (
+            <div className="empty-cart">
+              <span>00 ITEMS</span>
+              <p>Your garage is empty.</p>
+            </div>
+          )}
           {cartItems.map((product) => (
             <article className="cart-item" key={product.id}>
               <img src={product.image} alt="" />
               <div>
-                <span>{product.category}</span><h3>{product.name}</h3><b>€{product.price * cart[product.id]}</b>
+                <span>{product.category}</span>
+                <h3>{product.name}</h3>
+                <b>€{product.price * cart[product.id]}</b>
                 <div>
                   <button onClick={() => updateCart(product, cart[product.id] - 1)}>−</button>
                   <span>{cart[product.id]}</span>
@@ -2029,12 +2876,23 @@ function ShopPage() {
           ))}
         </div>
         <div className="cart-footer">
-          <div><span>SUBTOTAL</span><b>€{subtotal}</b></div>
-          <button disabled={cartItems.length === 0}>CHECKOUT PROTOTYPE <Arrow /></button>
+          <div>
+            <span>SUBTOTAL</span>
+            <b>€{subtotal}</b>
+          </div>
+          <button disabled={cartItems.length === 0}>
+            CHECKOUT PROTOTYPE <Arrow />
+          </button>
           <small>No real payment, inventory or commercial transaction.</small>
         </div>
       </aside>
-      {cartOpen && <button className="cart-backdrop" onClick={() => setCartOpen(false)} aria-label="Close cart" />}
+      {cartOpen && (
+        <button
+          className="cart-backdrop"
+          onClick={() => setCartOpen(false)}
+          aria-label="Close cart"
+        />
+      )}
     </>
   );
 }
@@ -2042,6 +2900,7 @@ function ShopPage() {
 function MembershipPage() {
   const [selected, setSelected] = useState<Level>(2);
   const [step, setStep] = useState(1);
+
   const membershipTiers: Record<
     Level,
     { image: string; name: string; claim: string; description: string; highlights: string[] }
@@ -2069,68 +2928,90 @@ function MembershipPage() {
     },
   };
 
+  if (step > 1) {
+    return (
+      <main className="archive-page membership-page-aligned">
+        <Registration selected={selected} setSelected={setSelected} step={step} setStep={setStep} />
+      </main>
+    );
+  }
+
   return (
-    <>
-      {step === 1 && (
-        <>
-          <section className="refined-join-hero">
-            <img src={membershipHeroImage} alt="Supercar in a gold-lit gallery" />
-            <div className="refined-hero-shade" />
-            <div>
-              <span>06 / JOIN</span>
-              <h1>
-                JOIN THE
-                <br />
-                <em>GENERATION.</em>
-              </h1>
-              <p>Three levels. One culture. Choose how close you want to get.</p>
-            </div>
-          </section>
-          <section className="refined-membership-select">
+    <main className="archive-page membership-page-aligned">
+      <section className="archive-intro">
+        <div>
+          <span>GEN C / MEMBERSHIP</span>
+          <h1>THE MEMBERSHIP.</h1>
+          <h2>JOIN THE GENERATION.</h2>
+          <p>Three levels. One culture. Choose how close you want to get to the crew.</p>
+        </div>
+        <img src={membershipHeroImage} alt="Supercar in a gold-lit gallery" />
+      </section>
+
+      <section className="archive-index calendar-index">
+        <section className="archive-year">
+          <header>
+            <h2>SELECT LEVEL</h2>
+            <span>SEASON 2027 · CREW ACCESS</span>
+            <b>ACTIVE: LEVEL 0{selected}</b>
+          </header>
+
+          <div className="calendar-card-grid">
             {([1, 2, 3] as Level[]).map((level) => {
               const tier = membershipTiers[level];
+              const isSelected = selected === level;
               return (
                 <button
-                  className={`refined-tier l${level} ${selected === level ? "selected" : ""}`}
+                  className={`calendar-archive-card membership-aligned-card l${level} ${
+                    isSelected ? "selected" : ""
+                  }`}
                   onClick={() => setSelected(level)}
-                  aria-pressed={selected === level}
+                  aria-pressed={isSelected}
                   key={level}
                 >
-                  <img src={tier.image} alt="" />
-                  <div className="refined-tier-shade" />
+                  <img src={tier.image} alt={tier.name} />
                   <div>
-                    <span>LEVEL 0{level}</span>
-                    <h2>{tier.name}</h2>
-                    <h3>{tier.claim}</h3>
-                    <p>{tier.description}</p>
-                    {selected === level && (
-                      <ul>
-                        {tier.highlights.map((benefit) => (
-                          <li key={benefit}>{benefit}</li>
-                        ))}
-                      </ul>
-                    )}
+                    <div className="calendar-card-meta">
+                      <span>{isSelected ? "SELECTED TIER" : "CLICK TO SELECT"}</span>
+                      <LevelTag level={level} />
+                    </div>
+                    <span className="calendar-card-date">{tier.claim}</span>
+                    <h3>{tier.name}</h3>
+                    <p className="calendar-card-description">{tier.description}</p>
+                    <ul className="aligned-tier-list">
+                      {tier.highlights.map((benefit) => (
+                        <li key={benefit}>{benefit}</li>
+                      ))}
+                    </ul>
+                    <b>
+                      {isSelected ? "SELECTED LEVEL" : `SELECT LEVEL 0${level}`} <Arrow />
+                    </b>
                   </div>
                 </button>
               );
             })}
-          </section>
-          <section className="refined-membership-cta">
-            <div>
-              <span>YOUR LEVEL</span>
-              <h2>{membershipTiers[selected].name}</h2>
-            </div>
-            <Button onClick={() => setStep(2)}>Join the crew</Button>
-          </section>
-        </>
-      )}
-      {step > 1 && (
-        <Registration selected={selected} setSelected={setSelected} step={step} setStep={setStep} />
-      )}
-    </>
+          </div>
+        </section>
+
+        <section className="membership-aligned-confirm">
+          <div>
+            <span>YOUR SELECTED LEVEL</span>
+            <h2>
+              LEVEL 0{selected} · {membershipTiers[selected].name}
+            </h2>
+            <p>{membershipTiers[selected].description}</p>
+          </div>
+          <Button onClick={() => setStep(2)}>Join the crew</Button>
+        </section>
+      </section>
+
+      <footer className="archive-footer">
+        <h2>ONE CULTURE. THREE WAYS IN.</h2>
+        <span>GEN C · ACM MILANO</span>
+      </footer>
+    </main>
   );
 }
-
 function Registration({
   selected,
   setSelected,
@@ -2143,7 +3024,7 @@ function Registration({
   setStep: (n: number) => void;
 }) {
   return (
-    <section className="registration">
+    <section className="registration registration-aligned">
       <div className="steps">
         {[1, 2, 3, 4].map((n) => (
           <div className={step >= n ? "active" : ""} key={n}>
@@ -2281,7 +3162,7 @@ export default function App() {
       <main className="page" key={page}>
         {page === "home" && <Home go={go} />}
         {page === "calendar" && <CalendarPage />}
-        {page === "experiences" && <ExperiencesPage />}
+        {page === "news" && <NewsPage />}
         {page === "archive" && <ExhibitionPage />}
         {page === "contest" && <ContestPage />}
         {page === "shop" && <ShopPage />}
