@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import calendarHeroImage from "@/imports/calendar-pitlane-2027.png";
 import currentExhibitionImage from "@/imports/cardes-2.jpg";
 import carDesignImage from "@/imports/cardes.jpg";
 import cinemaImage from "@/imports/cinema.jpg";
@@ -78,54 +79,55 @@ type CalendarEvent = {
   category: string;
   image: string;
   start: string;
+  end?: string;
   date: string;
-  phase: string;
   location: string;
+  registrationOpen?: boolean;
 };
 
 const events: CalendarEvent[] = [
-  { title: "Gen C Opening Party", level: 1, category: "Community", image: meetImage, start: "2027-01-15", date: "VENERDÌ 15 GENNAIO 2027", phase: "START THE ENGINE", location: "MILANO / IT" },
-  { title: "Exhibition Space: Lamborghini — The Icon", level: 1, category: "Culture", image: carDesignImage, start: "2027-01-16", date: "16 GENNAIO — 7 FEBBRAIO 2027", phase: "START THE ENGINE", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Lamborghini — The Icon", level: 2, category: "Culture", image: guidedTourImage, start: "2027-01-16", date: "16 GENNAIO — 7 FEBBRAIO 2027", phase: "START THE ENGINE", location: "SALA GEN C / MILANO" },
-  { title: "Sim Racing Day #01", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-01-23", date: "SABATO 23 GENNAIO 2027", phase: "START THE ENGINE", location: "MILANO / IT" },
-  { title: "Sim Racing Day #02", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-02-13", date: "SABATO 13 FEBBRAIO 2027", phase: "START THE ENGINE", location: "MILANO / IT" },
-  { title: "Gen C Day Meet #01", level: 1, category: "Community", image: meetImage, start: "2027-02-27", date: "SABATO 27 FEBBRAIO 2027", phase: "START THE ENGINE", location: "MILANO / IT" },
-  { title: "Garage Session #01", level: 2, category: "Experiences", image: garageImage, start: "2027-03-06", date: "SABATO 6 MARZO 2027", phase: "START THE ENGINE", location: "MILANO / IT" },
-  { title: "Sim Racing Day #03", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-03-20", date: "SABATO 20 MARZO 2027", phase: "START THE ENGINE", location: "MILANO / IT" },
-  { title: "Exhibition Space: From Sketch to Supercar", level: 1, category: "Culture", image: miniatureEventImage, start: "2027-04-01", date: "1 — 30 APRILE 2027", phase: "FULL THROTTLE", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: From Sketch to Supercar", level: 2, category: "Culture", image: guidedTourImage, start: "2027-04-01", date: "1 — 30 APRILE 2027", phase: "FULL THROTTLE", location: "SALA GEN C / MILANO" },
-  { title: "Gen C Cinema #01", level: 2, category: "Culture", image: cinemaImage, start: "2027-04-09", date: "VENERDÌ 9 APRILE 2027", phase: "FULL THROTTLE", location: "MILANO / IT" },
-  { title: "ACM x PolimiRun al Circuito di Monza", level: 1, category: "Community", image: pitLaneImage, start: "2027-04-11", date: "DOMENICA 11 APRILE 2027", phase: "FULL THROTTLE", location: "MONZA / IT" },
-  { title: "Sim Racing Day #04", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-04-17", date: "SABATO 17 APRILE 2027", phase: "FULL THROTTLE", location: "MILANO / IT" },
-  { title: "Design Lab #01", level: 2, category: "Design", image: designLabImage, start: "2027-04-24", date: "SABATO 24 APRILE 2027", phase: "FULL THROTTLE", location: "MILANO / IT" },
-  { title: "Sim Racing Day #05", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-05-15", date: "SABATO 15 MAGGIO 2027", phase: "FULL THROTTLE", location: "MILANO / IT" },
-  { title: "Private Collection Tour", level: 3, category: "Experiences", image: privateCollectionImage, start: "2027-05-29", date: "SABATO 29 MAGGIO 2027", phase: "FULL THROTTLE", location: "LOCATION TBA" },
-  { title: "Exhibition Space: Speed Is a Style", level: 1, category: "Culture", image: currentExhibitionImage, start: "2027-06-01", date: "1 — 30 GIUGNO 2027", phase: "SUMMER BREAK", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Speed Is a Style", level: 2, category: "Culture", image: guidedTourImage, start: "2027-06-01", date: "1 — 30 GIUGNO 2027", phase: "SUMMER BREAK", location: "SALA GEN C / MILANO" },
-  { title: "Gen C Day/Night Meet #02", level: 1, category: "Community", image: meetImage, start: "2027-06-12", date: "SABATO 12 GIUGNO 2027", phase: "SUMMER BREAK", location: "MILANO / IT" },
-  { title: "Miniature Club / Mostra di modellismo", level: 1, category: "Creative Art", image: miniatureEventImage, start: "2027-06-19", date: "19 — 20 GIUGNO 2027", phase: "SUMMER BREAK", location: "MILANO / IT" },
-  { title: "Collectors Talk #01", level: 2, category: "Culture", image: collectorsTalkImage, start: "2027-06-25", date: "VENERDÌ 25 GIUGNO 2027", phase: "SUMMER BREAK", location: "MILANO / IT" },
-  { title: "Driving & Hot Lap Experience", level: 3, category: "Motorsport", image: drivingImage, start: "2027-06-26", date: "SABATO 26 GIUGNO 2027", phase: "SUMMER BREAK", location: "MONZA / IT" },
-  { title: "Gen C Motorbike Summer Meet", level: 1, category: "Community", image: motorbikeImage, start: "2027-07-03", date: "SABATO 3 LUGLIO 2027", phase: "SUMMER BREAK", location: "MILANO / IT" },
-  { title: "Exhibition Space: Monza — Temple of Speed", level: 1, category: "Culture", image: carDesignImage, start: "2027-09-01", date: "1 — 30 SETTEMBRE 2027", phase: "BACK ON TRACK", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Monza — Temple of Speed", level: 2, category: "Culture", image: guidedTourImage, start: "2027-09-01", date: "1 — 30 SETTEMBRE 2027", phase: "BACK ON TRACK", location: "SALA GEN C / MILANO" },
-  { title: "F1 Pit Lane Experience", level: 3, category: "Motorsport", image: pitLaneImage, start: "2027-09-03", date: "3 — 5 SETTEMBRE 2027", phase: "BACK ON TRACK", location: "MONZA / IT" },
-  { title: "Gen C Cinema #02", level: 2, category: "Culture", image: cinemaImage, start: "2027-09-10", date: "VENERDÌ 10 SETTEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Sim Racing Day #06", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-09-18", date: "SABATO 18 SETTEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Garage Session #02", level: 2, category: "Experiences", image: garageImage, start: "2027-09-25", date: "SABATO 25 SETTEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Gen C Day/Night Meet #03", level: 1, category: "Community", image: meetImage, start: "2027-10-09", date: "SABATO 9 OTTOBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "ACI Racing Weekend Pit Lane Experience", level: 3, category: "Motorsport", image: pitLaneImage, start: "2027-10-16", date: "16 — 17 OTTOBRE 2027", phase: "BACK ON TRACK", location: "LOCATION TBA" },
-  { title: "Sim Racing Day #07", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-10-23", date: "SABATO 23 OTTOBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Gen C Open Call", level: 1, category: "Design", image: openCallImage, start: "2027-10-30", date: "SABATO 30 OTTOBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Guida Sicura", level: 3, category: "Motorsport", image: safeDrivingImage, start: "2027-11-06", date: "SABATO 6 NOVEMBRE 2027", phase: "BACK ON TRACK", location: "LOCATION TBA" },
-  { title: "Collectors Talk #02", level: 2, category: "Culture", image: collectorsTalkImage, start: "2027-11-12", date: "VENERDÌ 12 NOVEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Sim Racing Day #08", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-11-20", date: "SABATO 20 NOVEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Design Lab #02", level: 2, category: "Design", image: designLabImage, start: "2027-11-27", date: "SABATO 27 NOVEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Exhibition Space: Gen C Open Call — The Exhibition", level: 1, category: "Culture", image: openCallImage, start: "2027-12-01", date: "1 — 31 DICEMBRE 2027", phase: "BACK ON TRACK", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Gen C Open Call — The Exhibition", level: 2, category: "Culture", image: guidedTourImage, start: "2027-12-01", date: "1 — 31 DICEMBRE 2027", phase: "BACK ON TRACK", location: "SALA GEN C / MILANO" },
-  { title: "Factory Experience", level: 2, category: "Experiences", image: factoryImage, start: "2027-12-11", date: "SABATO 11 DICEMBRE 2027", phase: "BACK ON TRACK", location: "LOCATION TBA" },
-  { title: "Sim Racing Day #09", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-12-18", date: "SABATO 18 DICEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
-  { title: "Gen C Closing Party", level: 1, category: "Community", image: meetImage, start: "2027-12-19", date: "DOMENICA 19 DICEMBRE 2027", phase: "BACK ON TRACK", location: "MILANO / IT" },
+  { title: "Gen C Opening Party", level: 1, category: "Community", image: meetImage, start: "2027-01-15", date: "VENERDÌ 15 GENNAIO 2027", location: "MILANO / IT" },
+  { title: "Exhibition Space: Lamborghini — The Icon", level: 1, category: "Culture", image: carDesignImage, start: "2027-01-16", end: "2027-02-07", date: "16 GENNAIO — 7 FEBBRAIO 2027", location: "SALA GEN C / MILANO" },
+  { title: "Visita guidata: Lamborghini — The Icon", level: 2, category: "Culture", image: guidedTourImage, start: "2027-01-16", end: "2027-02-07", date: "16 GENNAIO — 7 FEBBRAIO 2027", location: "SALA GEN C / MILANO" },
+  { title: "Sim Racing Day #01", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-01-23", date: "SABATO 23 GENNAIO 2027", location: "MILANO / IT" },
+  { title: "Sim Racing Day #02", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-02-13", date: "SABATO 13 FEBBRAIO 2027", location: "MILANO / IT" },
+  { title: "Gen C Day Meet #01", level: 1, category: "Community", image: meetImage, start: "2027-02-27", date: "SABATO 27 FEBBRAIO 2027", location: "MILANO / IT" },
+  { title: "Garage Session #01", level: 2, category: "Experiences", image: garageImage, start: "2027-03-06", date: "SABATO 6 MARZO 2027", location: "MILANO / IT" },
+  { title: "Sim Racing Day #03", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-03-20", date: "SABATO 20 MARZO 2027", location: "MILANO / IT" },
+  { title: "Exhibition Space: From Sketch to Supercar", level: 1, category: "Culture", image: miniatureEventImage, start: "2027-04-01", end: "2027-04-30", date: "1 — 30 APRILE 2027", location: "SALA GEN C / MILANO" },
+  { title: "Visita guidata: From Sketch to Supercar", level: 2, category: "Culture", image: guidedTourImage, start: "2027-04-01", end: "2027-04-30", date: "1 — 30 APRILE 2027", location: "SALA GEN C / MILANO" },
+  { title: "Gen C Cinema #01", level: 2, category: "Culture", image: cinemaImage, start: "2027-04-09", date: "VENERDÌ 9 APRILE 2027", location: "MILANO / IT" },
+  { title: "ACM x PolimiRun al Circuito di Monza", level: 1, category: "Community", image: pitLaneImage, start: "2027-04-11", date: "DOMENICA 11 APRILE 2027", location: "MONZA / IT" },
+  { title: "Sim Racing Day #04", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-04-17", date: "SABATO 17 APRILE 2027", location: "MILANO / IT" },
+  { title: "Design Lab #01", level: 2, category: "Design", image: designLabImage, start: "2027-04-24", date: "SABATO 24 APRILE 2027", location: "MILANO / IT" },
+  { title: "Sim Racing Day #05", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-05-15", date: "SABATO 15 MAGGIO 2027", location: "MILANO / IT" },
+  { title: "Private Collection Tour", level: 3, category: "Experiences", image: privateCollectionImage, start: "2027-05-29", date: "SABATO 29 MAGGIO 2027", location: "LOCATION TBA" },
+  { title: "Exhibition Space: Speed Is a Style", level: 1, category: "Culture", image: currentExhibitionImage, start: "2027-06-01", end: "2027-06-30", date: "1 — 30 GIUGNO 2027", location: "SALA GEN C / MILANO" },
+  { title: "Visita guidata: Speed Is a Style", level: 2, category: "Culture", image: guidedTourImage, start: "2027-06-01", end: "2027-06-30", date: "1 — 30 GIUGNO 2027", location: "SALA GEN C / MILANO" },
+  { title: "Gen C Day/Night Meet #02", level: 1, category: "Community", image: meetImage, start: "2027-06-12", date: "SABATO 12 GIUGNO 2027", location: "MILANO / IT" },
+  { title: "Miniature Club / Mostra di modellismo", level: 1, category: "Creative Art", image: miniatureEventImage, start: "2027-06-19", end: "2027-06-20", date: "19 — 20 GIUGNO 2027", location: "MILANO / IT" },
+  { title: "Collectors Talk #01", level: 2, category: "Culture", image: collectorsTalkImage, start: "2027-06-25", date: "VENERDÌ 25 GIUGNO 2027", location: "MILANO / IT" },
+  { title: "Driving & Hot Lap Experience", level: 3, category: "Motorsport", image: drivingImage, start: "2027-06-26", date: "SABATO 26 GIUGNO 2027", location: "MONZA / IT" },
+  { title: "Gen C Motorbike Summer Meet", level: 1, category: "Community", image: motorbikeImage, start: "2027-07-03", date: "SABATO 3 LUGLIO 2027", location: "MILANO / IT" },
+  { title: "Exhibition Space: Monza — Temple of Speed", level: 1, category: "Culture", image: carDesignImage, start: "2027-09-01", end: "2027-09-30", date: "1 — 30 SETTEMBRE 2027", location: "SALA GEN C / MILANO" },
+  { title: "Visita guidata: Monza — Temple of Speed", level: 2, category: "Culture", image: guidedTourImage, start: "2027-09-01", end: "2027-09-30", date: "1 — 30 SETTEMBRE 2027", location: "SALA GEN C / MILANO" },
+  { title: "F1 Pit Lane Experience", level: 3, category: "Motorsport", image: pitLaneImage, start: "2027-09-03", end: "2027-09-05", date: "3 — 5 SETTEMBRE 2027", location: "MONZA / IT" },
+  { title: "Gen C Cinema #02", level: 2, category: "Culture", image: cinemaImage, start: "2027-09-10", date: "VENERDÌ 10 SETTEMBRE 2027", location: "MILANO / IT" },
+  { title: "Sim Racing Day #06", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-09-18", date: "SABATO 18 SETTEMBRE 2027", location: "MILANO / IT" },
+  { title: "Garage Session #02", level: 2, category: "Experiences", image: garageImage, start: "2027-09-25", date: "SABATO 25 SETTEMBRE 2027", location: "MILANO / IT" },
+  { title: "Gen C Day/Night Meet #03", level: 1, category: "Community", image: meetImage, start: "2027-10-09", date: "SABATO 9 OTTOBRE 2027", location: "MILANO / IT" },
+  { title: "ACI Racing Weekend Pit Lane Experience", level: 3, category: "Motorsport", image: pitLaneImage, start: "2027-10-16", end: "2027-10-17", date: "16 — 17 OTTOBRE 2027", location: "LOCATION TBA" },
+  { title: "Sim Racing Day #07", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-10-23", date: "SABATO 23 OTTOBRE 2027", location: "MILANO / IT" },
+  { title: "Gen C Open Call", level: 1, category: "Design", image: openCallImage, start: "2027-10-30", date: "SABATO 30 OTTOBRE 2027", location: "MILANO / IT" },
+  { title: "Guida Sicura", level: 3, category: "Motorsport", image: safeDrivingImage, start: "2027-11-06", date: "SABATO 6 NOVEMBRE 2027", location: "LOCATION TBA" },
+  { title: "Collectors Talk #02", level: 2, category: "Culture", image: collectorsTalkImage, start: "2027-11-12", date: "VENERDÌ 12 NOVEMBRE 2027", location: "MILANO / IT" },
+  { title: "Sim Racing Day #08", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-11-20", date: "SABATO 20 NOVEMBRE 2027", location: "MILANO / IT" },
+  { title: "Design Lab #02", level: 2, category: "Design", image: designLabImage, start: "2027-11-27", date: "SABATO 27 NOVEMBRE 2027", location: "MILANO / IT" },
+  { title: "Exhibition Space: Gen C Open Call — The Exhibition", level: 1, category: "Culture", image: openCallImage, start: "2027-12-01", end: "2027-12-31", date: "1 — 31 DICEMBRE 2027", location: "SALA GEN C / MILANO" },
+  { title: "Visita guidata: Gen C Open Call — The Exhibition", level: 2, category: "Culture", image: guidedTourImage, start: "2027-12-01", end: "2027-12-31", date: "1 — 31 DICEMBRE 2027", location: "SALA GEN C / MILANO" },
+  { title: "Factory Experience", level: 2, category: "Experiences", image: factoryImage, start: "2027-12-11", date: "SABATO 11 DICEMBRE 2027", location: "LOCATION TBA" },
+  { title: "Sim Racing Day #09", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-12-18", date: "SABATO 18 DICEMBRE 2027", location: "MILANO / IT" },
+  { title: "Gen C Closing Party", level: 1, category: "Community", image: meetImage, start: "2027-12-19", date: "DOMENICA 19 DICEMBRE 2027", location: "MILANO / IT" },
 ];
 
 const exhibitions = [
@@ -327,6 +329,15 @@ function Arrow() {
   );
 }
 
+function Pin() {
+  return (
+    <svg className="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s7-6.2 7-13a7 7 0 1 0-14 0c0 6.8 7 13 7 13Z" />
+      <circle cx="12" cy="8" r="2.5" />
+    </svg>
+  );
+}
+
 function Logo({ onClick }: { onClick: () => void }) {
   return (
     <button className="logo" onClick={onClick} aria-label="GEN C home">
@@ -524,26 +535,82 @@ function Home({ go }: { go: (p: Page) => void }) {
 function CalendarPage() {
   const [level, setLevel] = useState(0);
   const [selected, setSelected] = useState<CalendarEvent | null>(null);
+  const today = useMemo(() => {
+    const date = new Date();
+    date.setHours(0, 0, 0, 0);
+    return date;
+  }, []);
   const chronologicalEvents = useMemo(
-    () => [...events].sort((a, b) => a.start.localeCompare(b.start)),
-    [],
+    () =>
+      [...events]
+        .filter((event) => new Date(`${event.end || event.start}T23:59:59`) >= today)
+        .sort((a, b) => a.start.localeCompare(b.start)),
+    [today],
   );
   const filtered = chronologicalEvents.filter((event) => !level || event.level === level);
-  const phases = Array.from(new Set(filtered.map((event) => event.phase)));
+  const monthKeys = Array.from(new Set(filtered.map((event) => event.start.slice(0, 7))));
+
+  const getCategory = (event: CalendarEvent) => {
+    if (event.title.includes("Sim Racing")) return "SIM RACING";
+    if (event.title.includes("Meet")) return "MEET";
+    if (event.title.includes("Exhibition")) return "EXHIBITION";
+    if (event.title.includes("Design Lab") || event.title.includes("Garage")) return "WORKSHOP";
+    if (
+      event.title.includes("Pit Lane") ||
+      event.title.includes("Hot Lap") ||
+      event.title.includes("Guida Sicura")
+    )
+      return "TRACK EXPERIENCE";
+    if (event.title.includes("Party") || event.title.includes("PolimiRun")) return "COMMUNITY";
+    return event.category.toUpperCase();
+  };
+
+  const getDescription = (event: CalendarEvent) => {
+    const category = getCategory(event);
+    if (category === "SIM RACING") return "Una sessione competitiva dedicata alla nuova generazione del motorsport digitale.";
+    if (category === "EXHIBITION") return "Automotive culture, design e storia raccontati attraverso una mostra GEN C.";
+    if (category === "TRACK EXPERIENCE") return "Accesso ravvicinato alla pista, alla performance e alla cultura racing.";
+    if (category === "MEET") return "Auto, persone e nuove connessioni: il punto d'incontro della community GEN C.";
+    return "Un'esperienza GEN C costruita per condividere cultura, creatività e passione automotive.";
+  };
+
+  const getVariation = (event: CalendarEvent) => {
+    if (event.level === 3) return "exclusive";
+    if (
+      event.title.includes("Opening") ||
+      event.title.includes("Closing") ||
+      event.title.startsWith("Exhibition Space")
+    )
+      return "featured";
+    return "standard";
+  };
 
   if (selected) {
     return (
-      <section className="refined-event-detail">
+      <section className="calendar-event-detail">
         <img src={selected.image} alt="" />
-        <div className="refined-event-detail-shade" />
-        <div className="refined-event-detail-copy">
-          <button onClick={() => setSelected(null)}>← BACK TO CALENDAR</button>
-          <LevelTag level={selected.level} />
-          <h1>{selected.title}</h1>
-          <div>
-            <span>{selected.date}</span>
-            <span>{selected.location}</span>
-            <span>LEVEL 0{selected.level}</span>
+        <div className="calendar-detail-shade" />
+        <div className="calendar-detail-copy">
+          <button className="calendar-detail-back" onClick={() => setSelected(null)}>
+            ← BACK TO CALENDAR
+          </button>
+          <div className="calendar-detail-main">
+            <div className="calendar-detail-labels">
+              <span>{getCategory(selected)}</span>
+              <LevelTag level={selected.level} />
+            </div>
+            <h1>{selected.title}</h1>
+            <p>{getDescription(selected)}</p>
+            <div className="calendar-detail-data">
+              <div><span>DATE / TIME</span><b>{selected.date} · TIME TBA</b></div>
+              <div><span>LOCATION</span><b><Pin /> {selected.location}</b></div>
+              <div><span>ACCESS</span><b>LEVEL 0{selected.level} · {levelInfo[selected.level].name}</b></div>
+            </div>
+            {selected.registrationOpen ? (
+              <Button>Book your spot</Button>
+            ) : (
+              <button className="event-booking-disabled" disabled>BOOKING TBA</button>
+            )}
           </div>
         </div>
       </section>
@@ -552,48 +619,84 @@ function CalendarPage() {
 
   return (
     <>
-      <section className="refined-page-intro">
-        <span>01 / CALENDAR / 2027</span>
-        <h1>
-          WHAT'S <em>NEXT.</em>
-        </h1>
+      <section className="calendar-hero">
+        <img src={calendarHeroImage} alt="Countach in a pit lane at blue hour" />
+        <div className="calendar-hero-shade" />
+        <div className="calendar-hero-copy">
+          <span>ACM MILANO PRESENTS · SEASON 2027</span>
+          <h1>THE GEN C<br />CALENDAR.</h1>
+          <p>12 MONTHS. COUNTLESS EXPERIENCES. ONE CREW.</p>
+        </div>
       </section>
-      <section className="refined-calendar">
-        <div className="refined-filters">
+
+      <section className="calendar-sessions">
+        <div className="calendar-sessions-heading">
+          <span>SEASON 2027 / UPCOMING</span>
+          <h2>UPCOMING<br /><em>SESSIONS.</em></h2>
+        </div>
+        <div className="calendar-level-filters">
           {[0, 1, 2, 3].map((item) => (
             <button
               className={level === item ? "active" : ""}
               onClick={() => setLevel(item)}
               key={item}
             >
-              {item === 0 ? "ALL EVENTS" : `LEVEL 0${item}`}
+              {item === 0 ? "ALL EVENTS" : `L${item}`}
             </button>
           ))}
         </div>
-        {phases.map((phase) => (
-          <section className="refined-calendar-month" key={phase}>
-            <h2>{phase}</h2>
-            <div className="refined-calendar-grid">
-              {filtered
-                .filter((event) => event.phase === phase)
-                .map((event) => (
-                  <button
-                    className="refined-event"
-                    onClick={() => setSelected(event)}
-                    key={`${event.start}-${event.level}-${event.title}`}
-                  >
-                    <img src={event.image} alt="" />
-                    <div className="refined-event-shade" />
-                    <div>
-                      <LevelTag level={event.level} />
-                      <h2>{event.title}</h2>
-                      <p>{event.date} / {event.location}</p>
-                    </div>
-                  </button>
-                ))}
-            </div>
-          </section>
-        ))}
+
+        {monthKeys.length === 0 ? (
+          <div className="calendar-empty">NO UPCOMING SESSIONS.</div>
+        ) : (
+          monthKeys.map((monthKey) => {
+            const monthLabel = new Intl.DateTimeFormat("en", { month: "long" })
+              .format(new Date(`${monthKey}-01T12:00:00`))
+              .toUpperCase();
+            return (
+              <section className="calendar-month" key={monthKey}>
+                <div className="calendar-month-label">
+                  <span>{monthKey.replace("-", " / ")}</span>
+                  <h3>{monthLabel}</h3>
+                </div>
+                <div className="calendar-card-grid">
+                  {filtered
+                    .filter((event) => event.start.startsWith(monthKey))
+                    .map((event, index) => {
+                      const variation = getVariation(event);
+                      return (
+                        <article
+                          className={`calendar-card ${variation} ${index === 0 ? "month-first" : ""}`}
+                          key={`${event.start}-${event.level}-${event.title}`}
+                        >
+                          <img src={event.image} alt="" />
+                          <div className="calendar-card-shade" />
+                          <div className="calendar-card-top">
+                            <span>{getCategory(event)}</span>
+                            <LevelTag level={event.level} />
+                          </div>
+                          <div className="calendar-card-copy">
+                            <span>{event.date}</span>
+                            <h4>{event.title}</h4>
+                            <p><Pin /> {event.location}</p>
+                            <button onClick={() => setSelected(event)}>
+                              {event.registrationOpen ? "BOOK YOUR SPOT" : "DISCOVER EVENT"}
+                              <Arrow />
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+                </div>
+              </section>
+            );
+          })
+        )}
+      </section>
+
+      <section className="calendar-footer-statement">
+        <span>GEN C · ACM MILANO</span>
+        <h2>FIND YOUR DRIVE.<br /><em>JOIN THE CREW.</em></h2>
       </section>
     </>
   );
