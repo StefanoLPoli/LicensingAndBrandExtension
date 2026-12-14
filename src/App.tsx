@@ -1195,11 +1195,10 @@ function Home({ go }: { go: (p: Page) => void }) {
         <img src={homeCountachImage} alt="Countach at night" />
         <div className="refined-hero-shade" />
         <div className="refined-home-copy">
-          <span>GEN C / GENERAZIONE COUNTACH</span>
-          <h1>
-            THE PASSION
+          <h1 style={{ "margin-top": "-0.5rem" }}>
+            ACI MILANO
             <br />
-            DOESN'T <em>PARK.</em>
+            JUNIOR <em>CLUB</em>
           </h1>
           <div>
             <p>Una nuova generazione. Una nuova cultura automobilistica.</p>
@@ -1515,11 +1514,6 @@ function NewsPage() {
     [articles],
   );
 
-  const featuredArticle = useMemo(
-    () => sortedArticles.find((item) => item.featured) || sortedArticles[0] || null,
-    [sortedArticles],
-  );
-
   const genCUpdates = useMemo(
     () => sortedArticles.filter((item) => item.category === "GEN C UPDATES"),
     [sortedArticles],
@@ -1738,6 +1732,59 @@ function NewsPage() {
 
   return (
     <main className="archive-page news-page-aligned">
+      <section className="archive-intro">
+        <div>
+          <span>GEN C / MAGAZINE</span>
+          <h1>THE NEWS.</h1>
+          <h2>AUTOMOTIVE CULTURE · MOTORSPORT · STORIES.</h2>
+          <p>
+            New cars, motorsport dispatches, design notes and updates from the GEN C community.
+          </p>
+        </div>
+        <img src={homeCountachImage} alt="GEN C editorial cover" />
+      </section>
+
+      <section className="archive-tools calendar-tools" aria-label="News search and category filters">
+        <div className="archive-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search news by title, topic or editorial content..."
+            aria-label="Search news"
+          />
+          {query && <button onClick={() => setQuery("")}>CLEAR</button>}
+          <button
+            type="button"
+            className="news-search-manage"
+            onClick={() => (adminOpen ? setAdminOpen(false) : openCreateForm())}
+          >
+            {adminOpen ? "CLOSE EDITOR" : "+ NEW ARTICLE"}
+          </button>
+        </div>
+
+        <div className="archive-filter-row">
+          <div className="archive-category-filters calendar-level-filters-minimal">
+            {(["ALL NEWS", ...newsCategories] as const).map((cat) => (
+              <button
+                className={selectedCategory === cat ? "active" : ""}
+                onClick={() => setSelectedCategory(cat)}
+                key={cat}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <label>
+            <span>NEWEST FIRST</span>
+          </label>
+        </div>
+      </section>
+
       {adminOpen && (
         <section className="news-admin-panel" aria-label="News article manager">
           <div className="archive-section-label">
@@ -1812,7 +1859,7 @@ function NewsPage() {
                   checked={formFeatured}
                   onChange={(e) => setFormFeatured(e.target.checked)}
                 />
-                <span>SET AS HERO FEATURED STORY</span>
+                <span>HIGHLIGHT ARTICLE</span>
               </label>
 
               <div className="news-form-buttons">
@@ -1858,40 +1905,6 @@ function NewsPage() {
         </section>
       )}
 
-      <section className="archive-tools calendar-tools" aria-label="News search and category filters">
-        <div className="archive-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="m16 16 4 4" />
-          </svg>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search news by title, topic or editorial content..."
-            aria-label="Search news"
-          />
-          {query && <button onClick={() => setQuery("")}>CLEAR</button>}
-        </div>
-
-        <div className="archive-filter-row">
-          <div className="archive-category-filters calendar-level-filters-minimal">
-            {(["ALL NEWS", ...newsCategories] as const).map((cat) => (
-              <button
-                className={selectedCategory === cat ? "active" : ""}
-                onClick={() => setSelectedCategory(cat)}
-                key={cat}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-          <label>
-            <span>NEWEST FIRST</span>
-          </label>
-        </div>
-      </section>
-
       <section className="archive-index calendar-index">
         {filteredArticles.length === 0 ? (
           <div className="archive-empty">
@@ -1925,13 +1938,13 @@ function NewsPage() {
                     </div>
                     <span className="calendar-card-date">{formatNewsDate(article.date)}</span>
                     <h3>{article.title}</h3>
-                    <p className="calendar-card-description">{article.excerpt}</p>
+                    <p className="news-card-summary">{article.excerpt}</p>
                     <button
                       type="button"
-                      className="aligned-card-footer-btn"
+                      className="news-card-cta"
                       onClick={() => setSelectedArticle(article)}
                     >
-                      <span>READ MORE</span>
+                      <span>LEGGI DI PIÙ</span>
                       <Arrow />
                     </button>
                   </div>
@@ -1949,22 +1962,27 @@ function NewsPage() {
               <b>{String(genCUpdates.length).padStart(2, "0")} UPDATES</b>
             </header>
 
-            <div className="news-updates-grid">
+            <div className="calendar-card-grid">
               {genCUpdates.map((update) => (
-                <article className="news-update-card" key={`upd-${update.id}`}>
-                  <span>
-                    {formatNewsDate(update.date)} · {update.category}
-                  </span>
-                  <h3>{update.title}</h3>
-                  <p>{update.excerpt}</p>
-                  <button
-                    type="button"
-                    className="aligned-card-footer-btn"
-                    onClick={() => setSelectedArticle(update)}
-                  >
-                    <span>READ MORE</span>
-                    <Arrow />
-                  </button>
+                <article className="calendar-archive-card news-aligned-card" key={`upd-${update.id}`}>
+                  <img src={update.image} alt={update.title} />
+                  <div>
+                    <div className="calendar-card-meta">
+                      <span>{update.category}</span>
+                      <span>UPDATE</span>
+                    </div>
+                    <span className="calendar-card-date">{formatNewsDate(update.date)}</span>
+                    <h3>{update.title}</h3>
+                    <p className="news-card-summary">{update.excerpt}</p>
+                    <button
+                      type="button"
+                      className="news-card-cta"
+                      onClick={() => setSelectedArticle(update)}
+                    >
+                      <span>LEGGI DI PIÙ</span>
+                      <Arrow />
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>

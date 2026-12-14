@@ -6861,6 +6861,75 @@ html {
       align-items: flex-start;
     }
   }
+  .news-search-manage {
+    padding: 9px 12px;
+    border: 1px solid #ffffff2b;
+    color: #f4f4f1;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .news-search-manage:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  .news-aligned-card > div {
+    min-height: 290px;
+  }
+
+  .news-card-summary {
+    margin: 0 0 22px;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.55;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .news-card-cta {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #ffffff1f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #d8d8d3;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .news-card-cta:hover {
+    color: var(--yellow);
+  }
+
+  .news-card-cta svg {
+    width: 18px;
+  }
+
+  .news-detail-body {
+    padding: 0 8vw 84px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .news-detail-body p {
+    margin: 0 0 22px;
+    color: #c8c8c3;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .news-updates-section {
+    margin-top: 96px;
+  }
 }
 
 /* Keep the minimal calendar rhythm above legacy calendar rules. */

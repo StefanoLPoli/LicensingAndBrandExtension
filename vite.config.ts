@@ -698,7 +698,7 @@ function figmaPublicDirSync(): Plugin {
       const publicDir = server.config.publicDir
       if (!publicDir) return
       const resolvedPublicDir = path.resolve(publicDir)
-      const base = server.config.base || '/'
+      const base = "/stefanolpoli.github.io/"
       const seenFiles = new Set<string>()
       const inFlightSyncs = new Map<string, Promise<void>>()
 
