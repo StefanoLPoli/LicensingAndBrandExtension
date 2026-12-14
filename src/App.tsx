@@ -666,7 +666,9 @@ function CalendarPage() {
                       const variation = getVariation(event);
                       return (
                         <article
-                          className={`calendar-card ${variation} ${index === 0 ? "month-first" : ""}`}
+                          className={`calendar-card ${
+                            event.title === "Gen C Closing Party" ? "standard" : variation
+                          } ${index === 0 ? "month-first" : ""}`}
                           key={`${event.start}-${event.level}-${event.title}`}
                         >
                           <img src={event.image} alt="" />
