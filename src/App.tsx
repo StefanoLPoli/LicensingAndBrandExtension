@@ -582,7 +582,7 @@ const contests: Contest[] = [
 const shopProducts: Product[] = [
   {
     id: "racing-tee",
-    name: "GEN C Racing T-Shirt",
+    name: "Racing T-Shirt",
     category: "Apparel",
     price: 58,
     image: shopApparelFlatlayImage,
@@ -594,7 +594,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "racing-jacket",
-    name: "GEN C Racing Jacket",
+    name: "Racing Jacket",
     category: "Apparel",
     price: 189,
     image: shopApparelFlatlayImage,
@@ -607,7 +607,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "crewneck",
-    name: "GEN C Crewneck",
+    name: "Crewneck",
     category: "Apparel",
     price: 98,
     image: shopApparelFlatlayImage,
@@ -619,7 +619,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "racing-cap",
-    name: "GEN C Racing Cap",
+    name: "Racing Cap",
     category: "Apparel",
     price: 42,
     image: shopAccessoriesImage,
@@ -629,7 +629,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "long-sleeve",
-    name: "GEN C Long Sleeve",
+    name: "Long Sleeve",
     category: "Apparel",
     price: 72,
     image: shopApparelFlatlayImage,
@@ -640,7 +640,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "racing-keychain",
-    name: "GEN C Racing Keychain",
+    name: "Racing Keychain",
     category: "Accessories",
     price: 24,
     image: shopAccessoriesImage,
@@ -663,7 +663,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "racing-socks",
-    name: "GEN C Racing Socks",
+    name: "Racing Socks",
     category: "Accessories",
     price: 22,
     image: shopApparelFlatlayImage,
@@ -675,7 +675,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "track-bag",
-    name: "GEN C Track Bag",
+    name: "Track Bag",
     category: "Accessories",
     price: 112,
     image: shopAccessoriesImage,
@@ -687,7 +687,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "sticker-pack",
-    name: "GEN C Sticker Pack",
+    name: "Sticker Pack",
     category: "Accessories",
     price: 16,
     image: shopCollectiblesDisplayImage,
@@ -697,7 +697,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "driver-cards",
-    name: "GEN C Driver Cards",
+    name: "Driver Cards",
     category: "Collectibles",
     price: 28,
     image: shopCollectiblesDisplayImage,
@@ -707,7 +707,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "racing-posters",
-    name: "GEN C Racing Posters",
+    name: "Racing Posters",
     category: "Collectibles",
     price: 35,
     image: shopCollectiblesDisplayImage,
@@ -716,7 +716,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "paddock-pass",
-    name: "GEN C Paddock Pass",
+    name: "Paddock Pass",
     category: "Collectibles",
     price: 26,
     image: shopCollectiblesDisplayImage,
@@ -727,7 +727,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "collectible-pins",
-    name: "GEN C Collectible Pins",
+    name: "Collectible Pins",
     category: "Collectibles",
     price: 32,
     image: shopCollectiblesDisplayImage,
@@ -738,7 +738,7 @@ const shopProducts: Product[] = [
   },
   {
     id: "miniature-collection",
-    name: "GEN C Miniature Collection",
+    name: "Miniature Collection",
     category: "Collectibles",
     price: 145,
     image: shopCollectibleImage,
@@ -1378,15 +1378,20 @@ function GarageProductCard({ product, onOpen }: { product: Product; onOpen: (pro
     <article className={`garage-product-card ${product.category === "Limited Editions" ? "limited" : ""}`}>
       <button onClick={() => onOpen(product)} aria-label={`View ${product.name}`}>
         <img src={product.image} alt={product.name} />
+        <img src={product.alternateImage} alt="" />
         <div className="garage-product-shade" />
         <div className="garage-product-top">
           <span>{product.category}</span>
           {product.badge && <b>{product.badge}</b>}
         </div>
         <div className="garage-product-copy">
-          <h3>{product.name}</h3>
-          <p>€{product.price} · DEMO PRICE</p>
-          <span>VIEW PRODUCT <Arrow /></span>
+          <div>
+            <h3>{product.name}</h3>
+            <p>€{product.price}</p>
+          </div>
+          <span aria-hidden="true">
+            <Arrow />
+          </span>
         </div>
       </button>
     </article>
@@ -1559,7 +1564,7 @@ function ShopPage() {
               {detail.badge && <b>{detail.badge}</b>}
             </div>
             <h1>{detail.name}</h1>
-            <strong>€{detail.price} · DEMO PRICE</strong>
+            <strong>€{detail.price}</strong>
             <p>{detail.description}</p>
             {detail.sizes && (
               <div className="garage-option-selector">
@@ -1627,7 +1632,7 @@ function ShopPage() {
           ))}
         </div>
         <div className="cart-footer">
-          <div><span>SUBTOTAL / DEMO</span><b>€{subtotal}</b></div>
+          <div><span>SUBTOTAL</span><b>€{subtotal}</b></div>
           <button disabled={cartItems.length === 0}>CHECKOUT PROTOTYPE <Arrow /></button>
           <small>No real payment, inventory or commercial transaction.</small>
         </div>
