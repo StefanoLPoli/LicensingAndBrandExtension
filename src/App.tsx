@@ -1132,6 +1132,8 @@ function Home({ go }: { go: (p: Page) => void }) {
 
 function CalendarPage() {
   const [level, setLevel] = useState(0);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState<CalendarEvent | null>(null);
   const today = useMemo(() => {
     const date = new Date();
@@ -1145,9 +1147,6 @@ function CalendarPage() {
         .sort((a, b) => a.start.localeCompare(b.start)),
     [today],
   );
-  const filtered = chronologicalEvents.filter((event) => !level || event.level === level);
-  const monthKeys = Array.from(new Set(filtered.map((event) => event.start.slice(0, 7))));
-
   const getCategory = (event: CalendarEvent) => {
     if (event.title.includes("Sim Racing")) return "SIM RACING";
     if (event.title.includes("Meet")) return "MEET";
@@ -1176,51 +1175,66 @@ function CalendarPage() {
     return "Un'esperienza GEN C costruita per condividere cultura, creatività e passione automotive.";
   };
 
-  const getVariation = (event: CalendarEvent) => {
-    if (event.level === 3) return "exclusive";
-    if (
-      event.title.includes("Opening") ||
-      event.title.includes("Closing") ||
-      event.title.startsWith("Exhibition Space")
-    )
-      return "featured";
-    return "standard";
-  };
+  const categories = Array.from(new Set(chronologicalEvents.map(getCategory))).sort();
+  const normalizedQuery = query.trim().toLowerCase();
+  const filtered = chronologicalEvents.filter((event) => {
+    const eventCategory = getCategory(event);
+    return (
+      (!level || event.level === level) &&
+      (category === "All" || eventCategory === category) &&
+      (!normalizedQuery ||
+        `${event.title} ${eventCategory} ${event.location} ${getDescription(event)}`
+          .toLowerCase()
+          .includes(normalizedQuery))
+    );
+  });
+  const monthKeys = Array.from(new Set(filtered.map((event) => event.start.slice(0, 7))));
 
   if (selected) {
     return (
-      <section className="calendar-event-detail">
-        <img src={selected.image} alt="" />
-        <div className="calendar-detail-shade" />
-        <div className="calendar-detail-copy">
-          <button className="calendar-detail-back" onClick={() => setSelected(null)}>
-            ← BACK TO CALENDAR
-          </button>
-          <div className="calendar-detail-main">
+      <main className="archive-detail calendar-detail-minimal">
+        <button className="archive-back" onClick={() => setSelected(null)}>
+          ← BACK TO CALENDAR
+        </button>
+        <header className="archive-detail-header">
+          <div>
             <div className="calendar-detail-labels">
               <span>{getCategory(selected)}</span>
               <LevelTag level={selected.level} />
             </div>
             <h1>{selected.title}</h1>
-            <p>{getDescription(selected)}</p>
-            <div className="calendar-detail-data">
-              <div>
-                <span>DATE / TIME</span>
-                <b>{selected.date} · TIME TBA</b>
-              </div>
-              <div>
-                <span>LOCATION</span>
-                <b>
-                  <Pin /> {selected.location}
-                </b>
-              </div>
-              <div>
-                <span>ACCESS</span>
-                <b>
-                  LEVEL 0{selected.level} · {levelInfo[selected.level].name}
-                </b>
-              </div>
+          </div>
+          <dl>
+            <div>
+              <dt>DATE / TIME</dt>
+              <dd>{selected.date} · TIME TBA</dd>
             </div>
+            <div>
+              <dt>LOCATION</dt>
+              <dd>{selected.location}</dd>
+            </div>
+          </dl>
+        </header>
+
+        <figure className="archive-detail-lead">
+          <img src={selected.image} alt={selected.title} />
+        </figure>
+
+        <section className="archive-detail-intro calendar-detail-intro">
+          <span>THE SESSION</span>
+          <p>{getDescription(selected)}</p>
+        </section>
+
+        <section className="calendar-detail-access">
+          <div>
+            <span>ACCESS LEVEL</span>
+            <LevelTag level={selected.level} />
+            <p>
+              LEVEL 0{selected.level} · {levelInfo[selected.level].name}
+            </p>
+          </div>
+          <div>
+            <span>BOOKING STATUS</span>
             {selected.registrationOpen ? (
               <Button>Book your spot</Button>
             ) : (
@@ -1229,79 +1243,117 @@ function CalendarPage() {
               </button>
             )}
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
     );
   }
 
   return (
-    <>
-      <section className="calendar-sessions">
-        <div className="calendar-sessions-heading">
-          <span>SEASON 2027 / UPCOMING</span>
-          <h2>
-            UPCOMING
-            <br />
-            <em>SESSIONS.</em>
-          </h2>
+    <main className="archive-page calendar-page-minimal">
+      <section className="archive-intro calendar-intro">
+        <div>
+          <span>GEN C / SEASON 2027</span>
+          <h1>THE CALENDAR.</h1>
+          <h2>EVERY EVENT. EVERY EXPERIENCE. ONE SEASON.</h2>
+          <p>Explore the complete GEN C programme and find your next session with the crew.</p>
         </div>
-        <div className="calendar-level-filters">
-          {[0, 1, 2, 3].map((item) => (
-            <button
-              className={level === item ? "active" : ""}
-              onClick={() => setLevel(item)}
-              key={item}
-            >
-              {item === 0 ? "ALL EVENTS" : `L${item}`}
-            </button>
-          ))}
-        </div>
+        <img src={calendarHeroImage} alt="" />
+      </section>
 
+      <section className="archive-tools calendar-tools" aria-label="Calendar search and filters">
+        <div className="archive-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search events, experiences or locations..."
+            aria-label="Search the calendar"
+          />
+          {query && <button onClick={() => setQuery("")}>CLEAR</button>}
+        </div>
+        <div className="archive-filter-row">
+          <div className="archive-category-filters calendar-level-filters-minimal">
+            {[0, 1, 2, 3].map((item) => (
+              <button
+                className={level === item ? "active" : ""}
+                onClick={() => setLevel(item)}
+                key={item}
+              >
+                {item === 0 ? "ALL LEVELS" : `LEVEL 0${item}`}
+              </button>
+            ))}
+          </div>
+          <label>
+            <span>CATEGORY</span>
+            <select value={category} onChange={(event) => setCategory(event.target.value)}>
+              <option value="All">ALL CATEGORIES</option>
+              {categories.map((item) => (
+                <option value={item} key={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section className="archive-index calendar-index">
         {monthKeys.length === 0 ? (
-          <div className="calendar-empty">NO UPCOMING SESSIONS.</div>
+          <div className="archive-empty">
+            <h2>NO SESSIONS FOUND.</h2>
+            <p>Try a different search, level or category.</p>
+            <button
+              onClick={() => {
+                setQuery("");
+                setLevel(0);
+                setCategory("All");
+              }}
+            >
+              RESET FILTERS
+            </button>
+          </div>
         ) : (
           monthKeys.map((monthKey) => {
             const monthLabel = new Intl.DateTimeFormat("en", { month: "long" })
               .format(new Date(`${monthKey}-01T12:00:00`))
               .toUpperCase();
+            const monthEvents = filtered.filter((event) => event.start.startsWith(monthKey));
             return (
-              <section className="calendar-month" key={monthKey}>
-                <div className="calendar-month-label">
+              <section className="archive-year calendar-month-minimal" key={monthKey}>
+                <header>
+                  <h2>{monthLabel}</h2>
                   <span>{monthKey.replace("-", " / ")}</span>
-                  <h3>{monthLabel}</h3>
-                </div>
+                  <b>{String(monthEvents.length).padStart(2, "0")} SESSIONS</b>
+                </header>
                 <div className="calendar-card-grid">
-                  {filtered
-                    .filter((event) => event.start.startsWith(monthKey))
-                    .map((event, index) => {
-                      const variation = getVariation(event);
-                      return (
-                        <article
-                          className={`calendar-card ${
-                            event.title === "Gen C Closing Party" ? "standard" : variation
-                          } ${index === 0 ? "month-first" : ""}`}
-                          key={`${event.start}-${event.level}-${event.title}`}
-                        >
-                          <img src={event.image} alt="" />
-                          <div className="calendar-card-shade" />
-                          <div className="calendar-card-top">
-                            <span>{getCategory(event)}</span>
-                            <LevelTag level={event.level} />
-                          </div>
-                          <div className="calendar-card-copy">
-                            <span>{event.date}</span>
-                            <h4>{event.title}</h4>
-                            <p>
-                              <Pin /> {event.location}
-                            </p>
-                            <button onClick={() => setSelected(event)}>
-                              {event.registrationOpen ? "BOOK YOUR SPOT" : "DISCOVER EVENT"}
-                              <Arrow />
-                            </button>
-                          </div>
-                        </article>
-                      );
-                    })}
+                  {monthEvents.map((event) => (
+                    <button
+                      className={`calendar-archive-card l${event.level}`}
+                      key={`${event.start}-${event.level}-${event.title}`}
+                      onClick={() => setSelected(event)}
+                    >
+                      <img src={event.image} alt="" />
+                      <div>
+                        <div className="calendar-card-meta">
+                          <span>{getCategory(event)}</span>
+                          <LevelTag level={event.level} />
+                        </div>
+                        <span className="calendar-card-date">{event.date}</span>
+                        <h3>{event.title}</h3>
+                        <p className="calendar-card-description">{getDescription(event)}</p>
+                        <p className="calendar-card-location">
+                          <Pin /> {event.location}
+                        </p>
+                        <b>
+                          {event.registrationOpen ? "BOOK YOUR SPOT" : "VIEW EVENT"} <Arrow />
+                        </b>
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </section>
             );
@@ -1309,15 +1361,11 @@ function CalendarPage() {
         )}
       </section>
 
-      <section className="calendar-footer-statement">
+      <footer className="archive-footer calendar-footer-minimal">
+        <h2>FIND YOUR DRIVE. JOIN THE CREW.</h2>
         <span>GEN C · ACM MILANO</span>
-        <h2>
-          FIND YOUR DRIVE.
-          <br />
-          <em>JOIN THE CREW.</em>
-        </h2>
-      </section>
-    </>
+      </footer>
+    </main>
   );
 }
 
