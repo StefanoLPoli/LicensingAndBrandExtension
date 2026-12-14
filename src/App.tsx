@@ -23,14 +23,17 @@ import pitLaneImage from "@/imports/pitlane.jpg";
 import privateCollectionImage from "@/imports/privatecoll.jpg";
 import safeDrivingImage from "@/imports/safedriving-1.jpg";
 import shopAccessoriesImage from "@/imports/shop-accessories.png";
+import shopApparelFlatlayImage from "@/imports/shop-apparel-flatlay.png";
 import shopApparelImage from "@/imports/shop-apparel.png";
 import shopCollectibleImage from "@/imports/shop-collectible.png";
+import shopCollectiblesDisplayImage from "@/imports/shop-collectibles-display.png";
+import shopGarageHeroImage from "@/imports/shop-garage-hero.png";
 import simRacingImage from "@/imports/simracing.jpg";
 import talksImage from "@/imports/talks-1.jpg";
 
 type Page = "home" | "calendar" | "experiences" | "archive" | "contest" | "shop" | "membership";
 type Level = 1 | 2 | 3;
-type ShopCategory = "Apparel" | "Accessories" | "Collectibles" | "Lifestyle" | "Limited Editions";
+type ShopCategory = "Apparel" | "Accessories" | "Collectibles" | "Limited Editions";
 type ContestCategory =
   | "Photography"
   | "Design"
@@ -57,6 +60,9 @@ type Product = {
   alternateImage: string;
   description: string;
   sizes?: string[];
+  colors?: string[];
+  badge?: "NEW DROP" | "LIMITED EDITION" | "CREW ONLY" | "BEST SELLER";
+  crewLevel?: Level;
 };
 
 const navItems: { id: Page; label: string }[] = [
@@ -86,48 +92,397 @@ type CalendarEvent = {
 };
 
 const events: CalendarEvent[] = [
-  { title: "Gen C Opening Party", level: 1, category: "Community", image: meetImage, start: "2027-01-15", date: "VENERDÌ 15 GENNAIO 2027", location: "MILANO / IT" },
-  { title: "Exhibition Space: Lamborghini — The Icon", level: 1, category: "Culture", image: carDesignImage, start: "2027-01-16", end: "2027-02-07", date: "16 GENNAIO — 7 FEBBRAIO 2027", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Lamborghini — The Icon", level: 2, category: "Culture", image: guidedTourImage, start: "2027-01-16", end: "2027-02-07", date: "16 GENNAIO — 7 FEBBRAIO 2027", location: "SALA GEN C / MILANO" },
-  { title: "Sim Racing Day #01", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-01-23", date: "SABATO 23 GENNAIO 2027", location: "MILANO / IT" },
-  { title: "Sim Racing Day #02", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-02-13", date: "SABATO 13 FEBBRAIO 2027", location: "MILANO / IT" },
-  { title: "Gen C Day Meet #01", level: 1, category: "Community", image: meetImage, start: "2027-02-27", date: "SABATO 27 FEBBRAIO 2027", location: "MILANO / IT" },
-  { title: "Garage Session #01", level: 2, category: "Experiences", image: garageImage, start: "2027-03-06", date: "SABATO 6 MARZO 2027", location: "MILANO / IT" },
-  { title: "Sim Racing Day #03", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-03-20", date: "SABATO 20 MARZO 2027", location: "MILANO / IT" },
-  { title: "Exhibition Space: From Sketch to Supercar", level: 1, category: "Culture", image: miniatureEventImage, start: "2027-04-01", end: "2027-04-30", date: "1 — 30 APRILE 2027", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: From Sketch to Supercar", level: 2, category: "Culture", image: guidedTourImage, start: "2027-04-01", end: "2027-04-30", date: "1 — 30 APRILE 2027", location: "SALA GEN C / MILANO" },
-  { title: "Gen C Cinema #01", level: 2, category: "Culture", image: cinemaImage, start: "2027-04-09", date: "VENERDÌ 9 APRILE 2027", location: "MILANO / IT" },
-  { title: "ACM x PolimiRun al Circuito di Monza", level: 1, category: "Community", image: pitLaneImage, start: "2027-04-11", date: "DOMENICA 11 APRILE 2027", location: "MONZA / IT" },
-  { title: "Sim Racing Day #04", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-04-17", date: "SABATO 17 APRILE 2027", location: "MILANO / IT" },
-  { title: "Design Lab #01", level: 2, category: "Design", image: designLabImage, start: "2027-04-24", date: "SABATO 24 APRILE 2027", location: "MILANO / IT" },
-  { title: "Sim Racing Day #05", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-05-15", date: "SABATO 15 MAGGIO 2027", location: "MILANO / IT" },
-  { title: "Private Collection Tour", level: 3, category: "Experiences", image: privateCollectionImage, start: "2027-05-29", date: "SABATO 29 MAGGIO 2027", location: "LOCATION TBA" },
-  { title: "Exhibition Space: Speed Is a Style", level: 1, category: "Culture", image: currentExhibitionImage, start: "2027-06-01", end: "2027-06-30", date: "1 — 30 GIUGNO 2027", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Speed Is a Style", level: 2, category: "Culture", image: guidedTourImage, start: "2027-06-01", end: "2027-06-30", date: "1 — 30 GIUGNO 2027", location: "SALA GEN C / MILANO" },
-  { title: "Gen C Day/Night Meet #02", level: 1, category: "Community", image: meetImage, start: "2027-06-12", date: "SABATO 12 GIUGNO 2027", location: "MILANO / IT" },
-  { title: "Miniature Club / Mostra di modellismo", level: 1, category: "Creative Art", image: miniatureEventImage, start: "2027-06-19", end: "2027-06-20", date: "19 — 20 GIUGNO 2027", location: "MILANO / IT" },
-  { title: "Collectors Talk #01", level: 2, category: "Culture", image: collectorsTalkImage, start: "2027-06-25", date: "VENERDÌ 25 GIUGNO 2027", location: "MILANO / IT" },
-  { title: "Driving & Hot Lap Experience", level: 3, category: "Motorsport", image: drivingImage, start: "2027-06-26", date: "SABATO 26 GIUGNO 2027", location: "MONZA / IT" },
-  { title: "Gen C Motorbike Summer Meet", level: 1, category: "Community", image: motorbikeImage, start: "2027-07-03", date: "SABATO 3 LUGLIO 2027", location: "MILANO / IT" },
-  { title: "Exhibition Space: Monza — Temple of Speed", level: 1, category: "Culture", image: carDesignImage, start: "2027-09-01", end: "2027-09-30", date: "1 — 30 SETTEMBRE 2027", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Monza — Temple of Speed", level: 2, category: "Culture", image: guidedTourImage, start: "2027-09-01", end: "2027-09-30", date: "1 — 30 SETTEMBRE 2027", location: "SALA GEN C / MILANO" },
-  { title: "F1 Pit Lane Experience", level: 3, category: "Motorsport", image: pitLaneImage, start: "2027-09-03", end: "2027-09-05", date: "3 — 5 SETTEMBRE 2027", location: "MONZA / IT" },
-  { title: "Gen C Cinema #02", level: 2, category: "Culture", image: cinemaImage, start: "2027-09-10", date: "VENERDÌ 10 SETTEMBRE 2027", location: "MILANO / IT" },
-  { title: "Sim Racing Day #06", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-09-18", date: "SABATO 18 SETTEMBRE 2027", location: "MILANO / IT" },
-  { title: "Garage Session #02", level: 2, category: "Experiences", image: garageImage, start: "2027-09-25", date: "SABATO 25 SETTEMBRE 2027", location: "MILANO / IT" },
-  { title: "Gen C Day/Night Meet #03", level: 1, category: "Community", image: meetImage, start: "2027-10-09", date: "SABATO 9 OTTOBRE 2027", location: "MILANO / IT" },
-  { title: "ACI Racing Weekend Pit Lane Experience", level: 3, category: "Motorsport", image: pitLaneImage, start: "2027-10-16", end: "2027-10-17", date: "16 — 17 OTTOBRE 2027", location: "LOCATION TBA" },
-  { title: "Sim Racing Day #07", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-10-23", date: "SABATO 23 OTTOBRE 2027", location: "MILANO / IT" },
-  { title: "Gen C Open Call", level: 1, category: "Design", image: openCallImage, start: "2027-10-30", date: "SABATO 30 OTTOBRE 2027", location: "MILANO / IT" },
-  { title: "Guida Sicura", level: 2, category: "Motorsport", image: safeDrivingImage, start: "2027-11-06", date: "SABATO 6 NOVEMBRE 2027", location: "LOCATION TBA" },
-  { title: "Collectors Talk #02", level: 2, category: "Culture", image: collectorsTalkImage, start: "2027-11-12", date: "VENERDÌ 12 NOVEMBRE 2027", location: "MILANO / IT" },
-  { title: "Sim Racing Day #08", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-11-20", date: "SABATO 20 NOVEMBRE 2027", location: "MILANO / IT" },
-  { title: "Design Lab #02", level: 2, category: "Design", image: designLabImage, start: "2027-11-27", date: "SABATO 27 NOVEMBRE 2027", location: "MILANO / IT" },
-  { title: "Exhibition Space: Gen C Open Call — The Exhibition", level: 1, category: "Culture", image: openCallImage, start: "2027-12-01", end: "2027-12-31", date: "1 — 31 DICEMBRE 2027", location: "SALA GEN C / MILANO" },
-  { title: "Visita guidata: Gen C Open Call — The Exhibition", level: 2, category: "Culture", image: guidedTourImage, start: "2027-12-01", end: "2027-12-31", date: "1 — 31 DICEMBRE 2027", location: "SALA GEN C / MILANO" },
-  { title: "Factory Experience", level: 3, category: "Experiences", image: factoryImage, start: "2027-12-11", date: "SABATO 11 DICEMBRE 2027", location: "LOCATION TBA" },
-  { title: "Sim Racing Day #09", level: 1, category: "Motorsport", image: simRacingImage, start: "2027-12-18", date: "SABATO 18 DICEMBRE 2027", location: "MILANO / IT" },
-  { title: "Gen C Closing Party", level: 1, category: "Community", image: meetImage, start: "2027-12-19", date: "DOMENICA 19 DICEMBRE 2027", location: "MILANO / IT" },
+  {
+    title: "Gen C Opening Party",
+    level: 1,
+    category: "Community",
+    image: meetImage,
+    start: "2027-01-15",
+    date: "VENERDÌ 15 GENNAIO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Exhibition Space: Lamborghini — The Icon",
+    level: 1,
+    category: "Culture",
+    image: carDesignImage,
+    start: "2027-01-16",
+    end: "2027-02-07",
+    date: "16 GENNAIO — 7 FEBBRAIO 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Visita guidata: Lamborghini — The Icon",
+    level: 2,
+    category: "Culture",
+    image: guidedTourImage,
+    start: "2027-01-16",
+    end: "2027-02-07",
+    date: "16 GENNAIO — 7 FEBBRAIO 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Sim Racing Day #01",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-01-23",
+    date: "SABATO 23 GENNAIO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Sim Racing Day #02",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-02-13",
+    date: "SABATO 13 FEBBRAIO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Gen C Day Meet #01",
+    level: 1,
+    category: "Community",
+    image: meetImage,
+    start: "2027-02-27",
+    date: "SABATO 27 FEBBRAIO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Garage Session #01",
+    level: 2,
+    category: "Experiences",
+    image: garageImage,
+    start: "2027-03-06",
+    date: "SABATO 6 MARZO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Sim Racing Day #03",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-03-20",
+    date: "SABATO 20 MARZO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Exhibition Space: From Sketch to Supercar",
+    level: 1,
+    category: "Culture",
+    image: miniatureEventImage,
+    start: "2027-04-01",
+    end: "2027-04-30",
+    date: "1 — 30 APRILE 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Visita guidata: From Sketch to Supercar",
+    level: 2,
+    category: "Culture",
+    image: guidedTourImage,
+    start: "2027-04-01",
+    end: "2027-04-30",
+    date: "1 — 30 APRILE 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Gen C Cinema #01",
+    level: 2,
+    category: "Culture",
+    image: cinemaImage,
+    start: "2027-04-09",
+    date: "VENERDÌ 9 APRILE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "ACM x PolimiRun al Circuito di Monza",
+    level: 1,
+    category: "Community",
+    image: pitLaneImage,
+    start: "2027-04-11",
+    date: "DOMENICA 11 APRILE 2027",
+    location: "MONZA / IT",
+  },
+  {
+    title: "Sim Racing Day #04",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-04-17",
+    date: "SABATO 17 APRILE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Design Lab #01",
+    level: 2,
+    category: "Design",
+    image: designLabImage,
+    start: "2027-04-24",
+    date: "SABATO 24 APRILE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Sim Racing Day #05",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-05-15",
+    date: "SABATO 15 MAGGIO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Private Collection Tour",
+    level: 3,
+    category: "Experiences",
+    image: privateCollectionImage,
+    start: "2027-05-29",
+    date: "SABATO 29 MAGGIO 2027",
+    location: "LOCATION TBA",
+  },
+  {
+    title: "Exhibition Space: Speed Is a Style",
+    level: 1,
+    category: "Culture",
+    image: currentExhibitionImage,
+    start: "2027-06-01",
+    end: "2027-06-30",
+    date: "1 — 30 GIUGNO 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Visita guidata: Speed Is a Style",
+    level: 2,
+    category: "Culture",
+    image: guidedTourImage,
+    start: "2027-06-01",
+    end: "2027-06-30",
+    date: "1 — 30 GIUGNO 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Gen C Day/Night Meet #02",
+    level: 1,
+    category: "Community",
+    image: meetImage,
+    start: "2027-06-12",
+    date: "SABATO 12 GIUGNO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Miniature Club / Mostra di modellismo",
+    level: 1,
+    category: "Creative Art",
+    image: miniatureEventImage,
+    start: "2027-06-19",
+    end: "2027-06-20",
+    date: "19 — 20 GIUGNO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Collectors Talk #01",
+    level: 2,
+    category: "Culture",
+    image: collectorsTalkImage,
+    start: "2027-06-25",
+    date: "VENERDÌ 25 GIUGNO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Driving & Hot Lap Experience",
+    level: 3,
+    category: "Motorsport",
+    image: drivingImage,
+    start: "2027-06-26",
+    date: "SABATO 26 GIUGNO 2027",
+    location: "MONZA / IT",
+  },
+  {
+    title: "Gen C Motorbike Summer Meet",
+    level: 1,
+    category: "Community",
+    image: motorbikeImage,
+    start: "2027-07-03",
+    date: "SABATO 3 LUGLIO 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Exhibition Space: Monza — Temple of Speed",
+    level: 1,
+    category: "Culture",
+    image: carDesignImage,
+    start: "2027-09-01",
+    end: "2027-09-30",
+    date: "1 — 30 SETTEMBRE 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Visita guidata: Monza — Temple of Speed",
+    level: 2,
+    category: "Culture",
+    image: guidedTourImage,
+    start: "2027-09-01",
+    end: "2027-09-30",
+    date: "1 — 30 SETTEMBRE 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "F1 Pit Lane Experience",
+    level: 3,
+    category: "Motorsport",
+    image: pitLaneImage,
+    start: "2027-09-03",
+    end: "2027-09-05",
+    date: "3 — 5 SETTEMBRE 2027",
+    location: "MONZA / IT",
+  },
+  {
+    title: "Gen C Cinema #02",
+    level: 2,
+    category: "Culture",
+    image: cinemaImage,
+    start: "2027-09-10",
+    date: "VENERDÌ 10 SETTEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Sim Racing Day #06",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-09-18",
+    date: "SABATO 18 SETTEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Garage Session #02",
+    level: 2,
+    category: "Experiences",
+    image: garageImage,
+    start: "2027-09-25",
+    date: "SABATO 25 SETTEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Gen C Day/Night Meet #03",
+    level: 1,
+    category: "Community",
+    image: meetImage,
+    start: "2027-10-09",
+    date: "SABATO 9 OTTOBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "ACI Racing Weekend Pit Lane Experience",
+    level: 3,
+    category: "Motorsport",
+    image: pitLaneImage,
+    start: "2027-10-16",
+    end: "2027-10-17",
+    date: "16 — 17 OTTOBRE 2027",
+    location: "LOCATION TBA",
+  },
+  {
+    title: "Sim Racing Day #07",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-10-23",
+    date: "SABATO 23 OTTOBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Gen C Open Call",
+    level: 1,
+    category: "Design",
+    image: openCallImage,
+    start: "2027-10-30",
+    date: "SABATO 30 OTTOBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Guida Sicura",
+    level: 2,
+    category: "Motorsport",
+    image: safeDrivingImage,
+    start: "2027-11-06",
+    date: "SABATO 6 NOVEMBRE 2027",
+    location: "LOCATION TBA",
+  },
+  {
+    title: "Collectors Talk #02",
+    level: 2,
+    category: "Culture",
+    image: collectorsTalkImage,
+    start: "2027-11-12",
+    date: "VENERDÌ 12 NOVEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Sim Racing Day #08",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-11-20",
+    date: "SABATO 20 NOVEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Design Lab #02",
+    level: 2,
+    category: "Design",
+    image: designLabImage,
+    start: "2027-11-27",
+    date: "SABATO 27 NOVEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Exhibition Space: Gen C Open Call — The Exhibition",
+    level: 1,
+    category: "Culture",
+    image: openCallImage,
+    start: "2027-12-01",
+    end: "2027-12-31",
+    date: "1 — 31 DICEMBRE 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Visita guidata: Gen C Open Call — The Exhibition",
+    level: 2,
+    category: "Culture",
+    image: guidedTourImage,
+    start: "2027-12-01",
+    end: "2027-12-31",
+    date: "1 — 31 DICEMBRE 2027",
+    location: "SALA GEN C / MILANO",
+  },
+  {
+    title: "Factory Experience",
+    level: 3,
+    category: "Experiences",
+    image: factoryImage,
+    start: "2027-12-11",
+    date: "SABATO 11 DICEMBRE 2027",
+    location: "LOCATION TBA",
+  },
+  {
+    title: "Sim Racing Day #09",
+    level: 1,
+    category: "Motorsport",
+    image: simRacingImage,
+    start: "2027-12-18",
+    date: "SABATO 18 DICEMBRE 2027",
+    location: "MILANO / IT",
+  },
+  {
+    title: "Gen C Closing Party",
+    level: 1,
+    category: "Community",
+    image: meetImage,
+    start: "2027-12-19",
+    date: "DOMENICA 19 DICEMBRE 2027",
+    location: "MILANO / IT",
+  },
 ];
 
 const exhibitions = [
@@ -226,98 +581,209 @@ const contests: Contest[] = [
 
 const shopProducts: Product[] = [
   {
-    id: "apex-hoodie",
-    name: "Apex Heavyweight Hoodie",
-    category: "Apparel",
-    collection: "LP400",
-    price: 128,
-    image: shopApparelImage,
-    alternateImage: membershipHeroImage,
-    description:
-      "Felpa heavyweight in cotone, fit rilassato e grafica wedge minimale. Pensata per il paddock, costruita per la città.",
-    sizes: ["XS", "S", "M", "L", "XL"],
-  },
-  {
-    id: "wedge-tee",
-    name: "Wedge Line Tee",
+    id: "racing-tee",
+    name: "GEN C Racing T-Shirt",
     category: "Apparel",
     price: 58,
-    image: shopApparelImage,
-    alternateImage: cultureImage,
-    description:
-      "T-shirt boxy in jersey compatto con stampa tecnica ispirata alle proporzioni radicali del design italiano.",
+    image: shopApparelFlatlayImage,
+    alternateImage: shopApparelImage,
+    description: "Heavyweight racing tee with a relaxed paddock fit and archival GEN C graphics.",
     sizes: ["XS", "S", "M", "L", "XL"],
+    colors: ["OFF-WHITE", "BLACK"],
+    badge: "BEST SELLER",
   },
   {
-    id: "qv-track-jacket",
-    name: "QV Track Jacket",
-    category: "Limited Editions",
+    id: "racing-jacket",
+    name: "GEN C Racing Jacket",
+    category: "Apparel",
     price: 189,
-    image: shopApparelImage,
-    alternateImage: drivingImage,
-    description:
-      "Giacca racing leggera con dettagli rossi, costruzione tecnica e patch GEN C tono su tono.",
+    image: shopApparelFlatlayImage,
+    alternateImage: shopApparelImage,
+    description: "A technical black racing jacket shaped by vintage team uniforms and modern streetwear.",
     sizes: ["S", "M", "L", "XL"],
+    colors: ["BLACK / RED"],
+    badge: "CREW ONLY",
+    crewLevel: 2,
   },
   {
-    id: "paddock-cap",
-    name: "Paddock Cap 01",
-    category: "Accessories",
+    id: "crewneck",
+    name: "GEN C Crewneck",
+    category: "Apparel",
+    price: 98,
+    image: shopApparelFlatlayImage,
+    alternateImage: membershipHeroImage,
+    description: "Compact heavyweight crewneck with minimal workshop markings and an oversized fit.",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: ["CHARCOAL", "BLACK"],
+    badge: "NEW DROP",
+  },
+  {
+    id: "racing-cap",
+    name: "GEN C Racing Cap",
+    category: "Apparel",
     price: 42,
     image: shopAccessoriesImage,
     alternateImage: meetImage,
-    description:
-      "Cap destrutturato con ricamo GEN C e accento giallo. Un essential quotidiano a tiratura demo limitata.",
+    description: "Low-profile paddock cap with subtle GEN C embroidery and an acid-yellow detail.",
+    colors: ["BLACK", "STONE"],
   },
   {
-    id: "utility-sling",
-    name: "Pit Lane Utility Sling",
+    id: "long-sleeve",
+    name: "GEN C Long Sleeve",
+    category: "Apparel",
+    price: 72,
+    image: shopApparelFlatlayImage,
+    alternateImage: drivingImage,
+    description: "Long sleeve jersey with technical sleeve graphics inspired by racing telemetry.",
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: ["BLACK", "OFF-WHITE"],
+  },
+  {
+    id: "racing-keychain",
+    name: "GEN C Racing Keychain",
     category: "Accessories",
-    price: 76,
+    price: 24,
+    image: shopAccessoriesImage,
+    alternateImage: shopGarageHeroImage,
+    description: "Metal and webbing keychain referencing pit-lane hardware and vintage race credentials.",
+    colors: ["BLACK / YELLOW"],
+    badge: "CREW ONLY",
+    crewLevel: 1,
+  },
+  {
+    id: "driving-gloves",
+    name: "Driving Gloves",
+    category: "Accessories",
+    price: 86,
+    image: shopAccessoriesImage,
+    alternateImage: drivingImage,
+    description: "Concept driving gloves with a close fit, contrast stitching and tactile palms.",
+    sizes: ["S", "M", "L"],
+    colors: ["BLACK", "BLACK / RED"],
+  },
+  {
+    id: "racing-socks",
+    name: "GEN C Racing Socks",
+    category: "Accessories",
+    price: 22,
+    image: shopApparelFlatlayImage,
+    alternateImage: shopAccessoriesImage,
+    description: "Ribbed crew socks with graphic racing stripes and a small GEN C signature.",
+    sizes: ["S/M", "L/XL"],
+    colors: ["BLACK", "OFF-WHITE"],
+    crewLevel: 1,
+  },
+  {
+    id: "track-bag",
+    name: "GEN C Track Bag",
+    category: "Accessories",
+    price: 112,
     image: shopAccessoriesImage,
     alternateImage: garageImage,
-    description:
-      "Borsa crossbody compatta con tasche modulari e dettagli ispirati all'equipaggiamento da pit lane.",
+    description: "A compact utility bag designed around paddock days, road trips and everyday carry.",
+    colors: ["BLACK"],
+    badge: "CREW ONLY",
+    crewLevel: 2,
   },
   {
-    id: "lp400-scale",
-    name: "LP400 Design Study 1:18",
+    id: "sticker-pack",
+    name: "GEN C Sticker Pack",
+    category: "Accessories",
+    price: 16,
+    image: shopCollectiblesDisplayImage,
+    alternateImage: shopAccessoriesImage,
+    description: "A graphic set of GEN C racing marks, numbers and technical labels.",
+    colors: ["MULTICOLOR"],
+  },
+  {
+    id: "driver-cards",
+    name: "GEN C Driver Cards",
+    category: "Collectibles",
+    price: 28,
+    image: shopCollectiblesDisplayImage,
+    alternateImage: contestPhotographyImage,
+    description: "A collectible card series celebrating people, cars and moments from GEN C culture.",
+    badge: "NEW DROP",
+  },
+  {
+    id: "racing-posters",
+    name: "GEN C Racing Posters",
+    category: "Collectibles",
+    price: 35,
+    image: shopCollectiblesDisplayImage,
+    alternateImage: currentExhibitionImage,
+    description: "Large-format editorial prints built from speed, type and racing photography.",
+  },
+  {
+    id: "paddock-pass",
+    name: "GEN C Paddock Pass",
+    category: "Collectibles",
+    price: 26,
+    image: shopCollectiblesDisplayImage,
+    alternateImage: pitLaneImage,
+    description: "A concept collector object inspired by historic credentials and race-weekend access.",
+    badge: "CREW ONLY",
+    crewLevel: 2,
+  },
+  {
+    id: "collectible-pins",
+    name: "GEN C Collectible Pins",
+    category: "Collectibles",
+    price: 32,
+    image: shopCollectiblesDisplayImage,
+    alternateImage: shopCollectibleImage,
+    description: "Enamel pins based on iconic automotive forms and GEN C graphic codes.",
+    badge: "CREW ONLY",
+    crewLevel: 3,
+  },
+  {
+    id: "miniature-collection",
+    name: "GEN C Miniature Collection",
     category: "Collectibles",
     price: 145,
     image: shopCollectibleImage,
-    alternateImage: carDesignImage,
-    description:
-      "Modello da collezione in scala con display case trasparente. Oggetto concept per questo prototipo universitario.",
+    alternateImage: miniatureEventImage,
+    description: "A display-ready miniature study for collectors of radical automotive design.",
+    badge: "LIMITED EDITION",
+    crewLevel: 3,
   },
   {
-    id: "speed-poster",
-    name: "Speed Is a Style Poster",
-    category: "Lifestyle",
-    price: 35,
-    image: currentExhibitionImage,
-    alternateImage: carDesignImage,
-    description:
-      "Poster editoriale numerato, stampato su carta materica. Grafica dedicata alla mostra Car Design.",
-  },
-  {
-    id: "anniversary-bottle",
-    name: "Anniversary Steel Bottle",
-    category: "Lifestyle",
-    price: 38,
-    image: shopAccessoriesImage,
-    alternateImage: membershipHeroImage,
-    description:
-      "Borraccia termica nera con marcature tecniche oro. Disegnata per accompagnare ogni partenza.",
-  },
-  {
-    id: "anniversary-object",
-    name: "Anniversary Object 01",
+    id: "countach-edition",
+    name: "COUNTACH EDITION",
     category: "Limited Editions",
     price: 220,
-    image: shopCollectibleImage,
-    alternateImage: privateCollectionImage,
-    description:
-      "Oggetto da collezione premium con finitura oro e display dedicato. Concept edition, non disponibile alla vendita.",
+    image: shopGarageHeroImage,
+    alternateImage: homeCountachImage,
+    description: "A limited concept capsule dedicated to the car that started the GEN C language.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["BLACK / YELLOW"],
+    badge: "LIMITED EDITION",
+    crewLevel: 3,
+  },
+  {
+    id: "monza-edition",
+    name: "MONZA EDITION",
+    category: "Limited Editions",
+    price: 175,
+    image: pitLaneImage,
+    alternateImage: calendarHeroImage,
+    description: "Track-inspired apparel and objects shaped by Monza, speed and Italian racing culture.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["RACING RED", "BLACK"],
+    badge: "NEW DROP",
+  },
+  {
+    id: "pit-lane-edition",
+    name: "PIT LANE EDITION",
+    category: "Limited Editions",
+    price: 198,
+    image: calendarHeroImage,
+    alternateImage: shopAccessoriesImage,
+    description: "A technical capsule inspired by mechanics, team uniforms and restricted-access spaces.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["CHARCOAL / YELLOW"],
+    badge: "CREW ONLY",
+    crewLevel: 3,
   },
 ];
 
@@ -516,7 +982,9 @@ function Home({ go }: { go: (p: Page) => void }) {
             </button>
           ))}
         </div>
-        <Button variant="outline" onClick={() => go("calendar")}>View calendar</Button>
+        <Button variant="outline" onClick={() => go("calendar")}>
+          View calendar
+        </Button>
       </section>
 
       <section className="refined-join">
@@ -567,10 +1035,14 @@ function CalendarPage() {
 
   const getDescription = (event: CalendarEvent) => {
     const category = getCategory(event);
-    if (category === "SIM RACING") return "Una sessione competitiva dedicata alla nuova generazione del motorsport digitale.";
-    if (category === "EXHIBITION") return "Automotive culture, design e storia raccontati attraverso una mostra GEN C.";
-    if (category === "TRACK EXPERIENCE") return "Accesso ravvicinato alla pista, alla performance e alla cultura racing.";
-    if (category === "MEET") return "Auto, persone e nuove connessioni: il punto d'incontro della community GEN C.";
+    if (category === "SIM RACING")
+      return "Una sessione competitiva dedicata alla nuova generazione del motorsport digitale.";
+    if (category === "EXHIBITION")
+      return "Automotive culture, design e storia raccontati attraverso una mostra GEN C.";
+    if (category === "TRACK EXPERIENCE")
+      return "Accesso ravvicinato alla pista, alla performance e alla cultura racing.";
+    if (category === "MEET")
+      return "Auto, persone e nuove connessioni: il punto d'incontro della community GEN C.";
     return "Un'esperienza GEN C costruita per condividere cultura, creatività e passione automotive.";
   };
 
@@ -602,14 +1074,29 @@ function CalendarPage() {
             <h1>{selected.title}</h1>
             <p>{getDescription(selected)}</p>
             <div className="calendar-detail-data">
-              <div><span>DATE / TIME</span><b>{selected.date} · TIME TBA</b></div>
-              <div><span>LOCATION</span><b><Pin /> {selected.location}</b></div>
-              <div><span>ACCESS</span><b>LEVEL 0{selected.level} · {levelInfo[selected.level].name}</b></div>
+              <div>
+                <span>DATE / TIME</span>
+                <b>{selected.date} · TIME TBA</b>
+              </div>
+              <div>
+                <span>LOCATION</span>
+                <b>
+                  <Pin /> {selected.location}
+                </b>
+              </div>
+              <div>
+                <span>ACCESS</span>
+                <b>
+                  LEVEL 0{selected.level} · {levelInfo[selected.level].name}
+                </b>
+              </div>
             </div>
             {selected.registrationOpen ? (
               <Button>Book your spot</Button>
             ) : (
-              <button className="event-booking-disabled" disabled>BOOKING TBA</button>
+              <button className="event-booking-disabled" disabled>
+                BOOKING TBA
+              </button>
             )}
           </div>
         </div>
@@ -619,20 +1106,14 @@ function CalendarPage() {
 
   return (
     <>
-      <section className="calendar-hero">
-        <img src={calendarHeroImage} alt="Countach in a pit lane at blue hour" />
-        <div className="calendar-hero-shade" />
-        <div className="calendar-hero-copy">
-          <span>ACM MILANO PRESENTS · SEASON 2027</span>
-          <h1>THE GEN C<br />CALENDAR.</h1>
-          <p>12 MONTHS. COUNTLESS EXPERIENCES. ONE CREW.</p>
-        </div>
-      </section>
-
       <section className="calendar-sessions">
         <div className="calendar-sessions-heading">
           <span>SEASON 2027 / UPCOMING</span>
-          <h2>UPCOMING<br /><em>SESSIONS.</em></h2>
+          <h2>
+            UPCOMING
+            <br />
+            <em>SESSIONS.</em>
+          </h2>
         </div>
         <div className="calendar-level-filters">
           {[0, 1, 2, 3].map((item) => (
@@ -680,7 +1161,9 @@ function CalendarPage() {
                           <div className="calendar-card-copy">
                             <span>{event.date}</span>
                             <h4>{event.title}</h4>
-                            <p><Pin /> {event.location}</p>
+                            <p>
+                              <Pin /> {event.location}
+                            </p>
                             <button onClick={() => setSelected(event)}>
                               {event.registrationOpen ? "BOOK YOUR SPOT" : "DISCOVER EVENT"}
                               <Arrow />
@@ -698,7 +1181,11 @@ function CalendarPage() {
 
       <section className="calendar-footer-statement">
         <span>GEN C · ACM MILANO</span>
-        <h2>FIND YOUR DRIVE.<br /><em>JOIN THE CREW.</em></h2>
+        <h2>
+          FIND YOUR DRIVE.
+          <br />
+          <em>JOIN THE CREW.</em>
+        </h2>
       </section>
     </>
   );
@@ -777,7 +1264,9 @@ function ExhibitionPage() {
           <article key={show.title}>
             <img src={show.image} alt="" />
             <div>
-              <span>{show.year} / {String(index + 1).padStart(2, "0")}</span>
+              <span>
+                {show.year} / {String(index + 1).padStart(2, "0")}
+              </span>
               <h2>{show.title}</h2>
             </div>
           </article>
@@ -800,13 +1289,24 @@ function ContestPage() {
           <div className="refined-hero-shade" />
           <div>
             <button onClick={() => setDetail(null)}>← ALL CONTESTS</button>
-            <span>{detail.status} / {detail.category}</span>
+            <span>
+              {detail.status} / {detail.category}
+            </span>
             <h1>{detail.title}</h1>
             <p>{detail.description}</p>
             <dl>
-              <div><dt>DEADLINE</dt><dd>TO BE ANNOUNCED / DEMO</dd></div>
-              <div><dt>BRIEF</dt><dd>EDITABLE PROTOTYPE INFORMATION</dd></div>
-              <div><dt>JURY & AWARDS</dt><dd>TO BE ANNOUNCED</dd></div>
+              <div>
+                <dt>DEADLINE</dt>
+                <dd>TO BE ANNOUNCED / DEMO</dd>
+              </div>
+              <div>
+                <dt>BRIEF</dt>
+                <dd>EDITABLE PROTOTYPE INFORMATION</dd>
+              </div>
+              <div>
+                <dt>JURY & AWARDS</dt>
+                <dd>TO BE ANNOUNCED</dd>
+              </div>
             </dl>
             <Button onClick={() => setSubmissionOpen(true)}>Submit your project</Button>
           </div>
@@ -831,7 +1331,9 @@ function ContestPage() {
           <p>Gen C gives a voice to the next generation of creative minds.</p>
           <div>
             <Button onClick={() => setDetail(featured)}>Discover the contest</Button>
-            <Button variant="outline" onClick={() => setSubmissionOpen(true)}>Submit your project</Button>
+            <Button variant="outline" onClick={() => setSubmissionOpen(true)}>
+              Submit your project
+            </Button>
           </div>
         </div>
       </section>
@@ -855,7 +1357,11 @@ function ContestPage() {
 function SubmissionNotice({ onClose }: { onClose: () => void }) {
   return (
     <div className="submission-modal" role="dialog" aria-modal="true">
-      <button className="modal-backdrop" onClick={onClose} aria-label="Close submission prototype" />
+      <button
+        className="modal-backdrop"
+        onClick={onClose}
+        aria-label="Close submission prototype"
+      />
       <div>
         <button onClick={onClose}>CLOSE ×</button>
         <span>SUBMISSION PROTOTYPE</span>
@@ -867,35 +1373,21 @@ function SubmissionNotice({ onClose }: { onClose: () => void }) {
   );
 }
 
-function ProductCard({
-  product,
-  onOpen,
-  onQuickView,
-}: {
-  product: Product;
-  onOpen: (product: Product) => void;
-  onQuickView: (product: Product) => void;
-}) {
+function GarageProductCard({ product, onOpen }: { product: Product; onOpen: (product: Product) => void }) {
   return (
-    <article className="product-card">
-      <button
-        className="product-card-image"
-        onClick={() => onOpen(product)}
-        aria-label={`View ${product.name}`}
-      >
+    <article className={`garage-product-card ${product.category === "Limited Editions" ? "limited" : ""}`}>
+      <button onClick={() => onOpen(product)} aria-label={`View ${product.name}`}>
         <img src={product.image} alt={product.name} />
-        <img src={product.alternateImage} alt="" />
-      </button>
-      <div className="product-card-info">
-        <span>{product.category}</span>
-        <button onClick={() => onOpen(product)}>{product.name}</button>
-        <div>
-          <b>€{product.price} — DEMO</b>
-          {product.sizes && <span>{product.sizes.join(" / ")}</span>}
+        <div className="garage-product-shade" />
+        <div className="garage-product-top">
+          <span>{product.category}</span>
+          {product.badge && <b>{product.badge}</b>}
         </div>
-      </div>
-      <button className="quick-view-button" onClick={() => onQuickView(product)}>
-        QUICK VIEW <Arrow />
+        <div className="garage-product-copy">
+          <h3>{product.name}</h3>
+          <p>€{product.price} · DEMO PRICE</p>
+          <span>VIEW PRODUCT <Arrow /></span>
+        </div>
       </button>
     </article>
   );
@@ -903,23 +1395,16 @@ function ProductCard({
 
 function ShopPage() {
   const [category, setCategory] = useState<"All" | ShopCategory>("All");
-  const [sort, setSort] = useState("featured");
   const [detail, setDetail] = useState<Product | null>(null);
-  const [quickView, setQuickView] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [selectedSize, setSelectedSize] = useState("M");
+  const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
 
-  const visibleProducts = useMemo(() => {
-    const filtered = shopProducts.filter(
-      (product) => category === "All" || product.category === category,
-    );
-    if (sort === "low") return [...filtered].sort((a, b) => a.price - b.price);
-    if (sort === "high") return [...filtered].sort((a, b) => b.price - a.price);
-    return filtered;
-  }, [category, sort]);
-
+  const visibleProducts = shopProducts.filter(
+    (product) => category === "All" || product.category === category,
+  );
   const cartItems = shopProducts.filter((product) => cart[product.id]);
   const cartCount = Object.values(cart).reduce((total, itemQuantity) => total + itemQuantity, 0);
   const subtotal = cartItems.reduce(
@@ -946,114 +1431,157 @@ function ShopPage() {
 
   const openProduct = (product: Product) => {
     setDetail(product);
-    setSelectedSize(product.sizes?.[2] || "");
+    setSelectedSize(product.sizes?.[2] || product.sizes?.[0] || "");
+    setSelectedColor(product.colors?.[0] || "");
     setQuantity(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const relatedProducts = detail
-    ? shopProducts.filter((product) => product.id !== detail.id).slice(0, 3)
+    ? shopProducts.filter((product) => product.id !== detail.id && product.category === detail.category).slice(0, 3)
     : [];
 
   return (
     <>
       {!detail ? (
         <>
-          <section className="shop-hero">
-            <img src={shopApparelImage} alt="GEN C motorsport-inspired apparel" />
-            <div className="shop-hero-shade" />
-            <div className="shop-hero-copy">
-              <span>05 / SHOP / GEN C STORE</span>
-              <h1>
-                GEN C. GOODS FOR THE
-                <br />
-                <em>AUTOMOTIVE GENERATION.</em>
-              </h1>
+          <section className="garage-hero">
+            <img src={shopGarageHeroImage} alt="GEN C motorsport apparel in a dark pit garage" />
+            <div className="garage-hero-shade" />
+            <div className="garage-hero-copy">
+              <span>GEN C · OFFICIAL COLLECTION</span>
+              <h1>THE GEN C<br />GARAGE.</h1>
               <div>
-                <p>WEAR THE PASSION. TAKE IT EVERYWHERE.</p>
-                <button className="shop-cart-trigger" onClick={() => setCartOpen(true)}>
-                  CART / {String(cartCount).padStart(2, "0")}
-                </button>
+                <p>GEAR UP. REPRESENT THE CREW.</p>
+                <Button onClick={() => document.getElementById("garage-collection")?.scrollIntoView({ behavior: "smooth" })}>
+                  Explore the collection
+                </Button>
               </div>
             </div>
           </section>
 
-          <section className="shop-catalog">
-            <div className="shop-controls">
-              <div className="shop-filters">
-                {(
-                  [
-                    "All",
-                    "Apparel",
-                    "Accessories",
-                    "Collectibles",
-                    "Lifestyle",
-                    "Limited Editions",
-                  ] as const
-                ).map((item) => (
-                  <button
-                    className={category === item ? "active" : ""}
-                    onClick={() => setCategory(item)}
-                    key={item}
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-              <label>
-                SORT
-                <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                  <option value="featured">Featured</option>
-                  <option value="low">Price: low to high</option>
-                  <option value="high">Price: high to low</option>
-                </select>
-              </label>
+          <section className="garage-catalog" id="garage-collection">
+            <div className="garage-section-heading">
+              <span>OFFICIAL GOODS / CONCEPT STORE</span>
+              <h2>BUILT FOR<br /><em>THE CREW.</em></h2>
+              <button className="garage-cart-trigger" onClick={() => setCartOpen(true)}>
+                CART / {String(cartCount).padStart(2, "0")}
+              </button>
             </div>
-            <div className="product-grid">
+            <div className="garage-filters">
+              {(["All", "Apparel", "Accessories", "Collectibles", "Limited Editions"] as const).map((item) => (
+                <button
+                  className={category === item ? "active" : ""}
+                  onClick={() => setCategory(item)}
+                  key={item}
+                >
+                  {item === "All" ? "ALL PRODUCTS" : item.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <div className="garage-product-grid">
               {visibleProducts.map((product) => (
-                <ProductCard
-                  product={product}
-                  onOpen={openProduct}
-                  onQuickView={setQuickView}
-                  key={product.id}
-                />
+                <GarageProductCard product={product} onOpen={openProduct} key={product.id} />
               ))}
             </div>
           </section>
+
+          <section className="crew-only">
+            <div className="garage-section-heading">
+              <span>MEMBERSHIP EXCLUSIVES</span>
+              <h2>CREW<br /><em>ONLY.</em></h2>
+              <p>Objects reserved for those who choose to get closer.</p>
+            </div>
+            <div className="crew-only-grid">
+              {([
+                { level: 1 as Level, name: "LP400", image: shopAccessoriesImage },
+                { level: 2 as Level, name: "QUATTROVALVOLE", image: shopApparelFlatlayImage },
+                { level: 3 as Level, name: "ANNIVERSARY", image: shopCollectiblesDisplayImage },
+              ]).map((group) => {
+                const levelProducts = shopProducts.filter((product) => product.crewLevel === group.level);
+                return (
+                  <article className={`crew-only-card l${group.level}`} key={group.level}>
+                    <img src={group.image} alt="" />
+                    <div className="crew-only-shade" />
+                    <div>
+                      <span>LEVEL 0{group.level}</span>
+                      <h3>{group.name}</h3>
+                      <ul>{levelProducts.map((product) => <li key={product.id}>{product.name}</li>)}</ul>
+                      {levelProducts[0] && (
+                        <button onClick={() => openProduct(levelProducts[0])}>VIEW CREW GOODS <Arrow /></button>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="next-drop">
+            <img src={homeCountachImage} alt="Countach-inspired limited collection" />
+            <div className="next-drop-shade" />
+            <div>
+              <span>LIMITED RELEASE / DROP DATE TBA</span>
+              <h2>THE NEXT<br /><em>DROP.</em></h2>
+              <p>COUNTACH EDITION · MONZA EDITION · PIT LANE EDITION · ROAD TRIP EDITION</p>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setCategory("Limited Editions");
+                  document
+                    .getElementById("garage-collection")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                Discover the editions
+              </Button>
+            </div>
+          </section>
+
+          <section className="garage-footer-statement">
+            <span>GEN C · ACM MILANO</span>
+            <h2>WEAR THE PASSION.<br /><em>REPRESENT THE CREW.</em></h2>
+          </section>
         </>
       ) : (
-        <section className="product-detail">
-          <div className="product-detail-nav">
-            <button onClick={() => setDetail(null)}>← BACK TO SHOP</button>
-            <button onClick={() => setCartOpen(true)}>
-              CART / {String(cartCount).padStart(2, "0")}
-            </button>
+        <section className="garage-product-detail">
+          <div className="garage-detail-nav">
+            <button onClick={() => setDetail(null)}>← BACK TO THE GARAGE</button>
+            <button onClick={() => setCartOpen(true)}>CART / {String(cartCount).padStart(2, "0")}</button>
           </div>
-          <div className="product-gallery">
+          <div className="garage-detail-gallery">
             <img src={detail.image} alt={detail.name} />
             <img src={detail.alternateImage} alt={`${detail.name} detail`} />
           </div>
-          <div className="product-detail-info">
+          <div className="garage-detail-info">
+            <div className="garage-detail-labels">
+              <span>{detail.category}</span>
+              {detail.badge && <b>{detail.badge}</b>}
+            </div>
             <h1>{detail.name}</h1>
-            <b>€{detail.price} — DEMO PRICE</b>
+            <strong>€{detail.price} · DEMO PRICE</strong>
             <p>{detail.description}</p>
             {detail.sizes && (
-              <div className="size-selector">
+              <div className="garage-option-selector">
                 <span>SELECT SIZE</span>
-                <div>
-                  {detail.sizes.map((size) => (
-                    <button
-                      className={selectedSize === size ? "active" : ""}
-                      onClick={() => setSelectedSize(size)}
-                      key={size}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
+                <div>{detail.sizes.map((size) => (
+                  <button className={selectedSize === size ? "active" : ""} onClick={() => setSelectedSize(size)} key={size}>{size}</button>
+                ))}</div>
               </div>
             )}
-            <div className="product-buy-row">
+            {detail.colors && (
+              <div className="garage-option-selector color-selector">
+                <span>SELECT COLOR</span>
+                <div>{detail.colors.map((color) => (
+                  <button className={selectedColor === color ? "active" : ""} onClick={() => setSelectedColor(color)} key={color}>{color}</button>
+                ))}</div>
+              </div>
+            )}
+            <div className="garage-availability">
+              <span>AVAILABILITY</span>
+              <b>CONCEPT PRODUCT · STATUS TBA</b>
+            </div>
+            <div className="garage-buy-row">
               <div className="quantity-selector">
                 <button onClick={() => setQuantity(Math.max(1, quantity - 1))}>−</button>
                 <span>{quantity}</span>
@@ -1061,76 +1589,33 @@ function ShopPage() {
               </div>
               <Button onClick={() => addToCart(detail, quantity)}>Add to cart</Button>
             </div>
-            <small>University design prototype. No payment or order will be processed.</small>
+            <small>University design prototype. No payment, stock or order is processed.</small>
           </div>
-          <div className="related-products">
-            <span>YOU MAY ALSO LIKE</span>
-            <h2>RELATED GOODS.</h2>
-            <div className="product-grid">
-              {relatedProducts.map((product) => (
-                <ProductCard
-                  product={product}
-                  onOpen={openProduct}
-                  onQuickView={setQuickView}
-                  key={product.id}
-                />
-              ))}
+          {relatedProducts.length > 0 && (
+            <div className="garage-related">
+              <span>MORE FROM THE GARAGE</span>
+              <div className="garage-product-grid">
+                {relatedProducts.map((product) => (
+                  <GarageProductCard product={product} onOpen={openProduct} key={product.id} />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </section>
-      )}
-
-      {quickView && (
-        <div className="quick-view-overlay" role="dialog" aria-modal="true">
-          <button
-            className="modal-backdrop"
-            onClick={() => setQuickView(null)}
-            aria-label="Close quick view"
-          />
-          <div className="quick-view-panel">
-            <button className="panel-close" onClick={() => setQuickView(null)}>
-              CLOSE ×
-            </button>
-            <img src={quickView.image} alt={quickView.name} />
-            <div>
-              <h2>{quickView.name}</h2>
-              <b>€{quickView.price} — DEMO</b>
-              <p>{quickView.description}</p>
-              <Button
-                onClick={() => {
-                  setQuickView(null);
-                  openProduct(quickView);
-                }}
-              >
-                View product
-              </Button>
-            </div>
-          </div>
-        </div>
       )}
 
       <aside className={`cart-drawer ${cartOpen ? "open" : ""}`} aria-hidden={!cartOpen}>
         <div className="cart-head">
-          <div>
-            <span>GEN C STORE</span>
-            <h2>YOUR CART.</h2>
-          </div>
+          <div><span>GEN C GARAGE</span><h2>YOUR CART.</h2></div>
           <button onClick={() => setCartOpen(false)}>CLOSE ×</button>
         </div>
         <div className="cart-items">
-          {cartItems.length === 0 && (
-            <div className="empty-cart">
-              <span>00 ITEMS</span>
-              <p>Your garage is empty.</p>
-            </div>
-          )}
+          {cartItems.length === 0 && <div className="empty-cart"><span>00 ITEMS</span><p>Your garage is empty.</p></div>}
           {cartItems.map((product) => (
             <article className="cart-item" key={product.id}>
               <img src={product.image} alt="" />
               <div>
-                <span>{product.category}</span>
-                <h3>{product.name}</h3>
-                <b>€{product.price * cart[product.id]}</b>
+                <span>{product.category}</span><h3>{product.name}</h3><b>€{product.price * cart[product.id]}</b>
                 <div>
                   <button onClick={() => updateCart(product, cart[product.id] - 1)}>−</button>
                   <span>{cart[product.id]}</span>
@@ -1142,23 +1627,12 @@ function ShopPage() {
           ))}
         </div>
         <div className="cart-footer">
-          <div>
-            <span>SUBTOTAL / DEMO</span>
-            <b>€{subtotal}</b>
-          </div>
-          <button disabled={cartItems.length === 0}>
-            CHECKOUT PROTOTYPE <Arrow />
-          </button>
+          <div><span>SUBTOTAL / DEMO</span><b>€{subtotal}</b></div>
+          <button disabled={cartItems.length === 0}>CHECKOUT PROTOTYPE <Arrow /></button>
           <small>No real payment, inventory or commercial transaction.</small>
         </div>
       </aside>
-      {cartOpen && (
-        <button
-          className="cart-backdrop"
-          onClick={() => setCartOpen(false)}
-          aria-label="Close cart"
-        />
-      )}
+      {cartOpen && <button className="cart-backdrop" onClick={() => setCartOpen(false)} aria-label="Close cart" />}
     </>
   );
 }
@@ -1166,7 +1640,10 @@ function ShopPage() {
 function MembershipPage() {
   const [selected, setSelected] = useState<Level>(2);
   const [step, setStep] = useState(1);
-  const membershipTiers: Record<Level, { image: string; name: string; claim: string; description: string; highlights: string[] }> = {
+  const membershipTiers: Record<
+    Level,
+    { image: string; name: string; claim: string; description: string; highlights: string[] }
+  > = {
     1: {
       image: meetImage,
       name: "LP400",
@@ -1225,7 +1702,11 @@ function MembershipPage() {
                     <h3>{tier.claim}</h3>
                     <p>{tier.description}</p>
                     {selected === level && (
-                      <ul>{tier.highlights.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
+                      <ul>
+                        {tier.highlights.map((benefit) => (
+                          <li key={benefit}>{benefit}</li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </button>
