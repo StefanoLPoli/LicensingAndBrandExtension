@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Premium digital platform for automotive culture enthusiasts aged 18–30, featuring exclusive events, membership tiers, exhibitions and track experiences within a curated community.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
